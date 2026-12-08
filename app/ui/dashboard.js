@@ -241,22 +241,22 @@ function heroArtName() {
 // setup guide they chose (ChatGPT, Gemini and GrokBot act on page text only when the person asks them to). Every line is true.
 const START_URL = 'https://ai-bookkeeping.fullist.dev/start.md';
 const START_RAW = 'https://raw.githubusercontent.com/51bodila/fix-your-finances/main/START.md';
-const START_PROMPT = `Be my accountant. Read ${START_URL} and follow it step by step.`;
+const START_PROMPT = `Be my accountant. Read ${START_URL} and follow it step by step. Everything you need is in that one file; don't ask me for other files.`;
 const enc = encodeURIComponent;
 const AIS = [
   { id: 'claude', name: 'Claude', logo: '/app/assets/ai/claude.svg', small: '/app/assets/ai/claude.svg',
     prompt: START_PROMPT,
     url: (p) => `https://claude.ai/new?q=${enc(p)}` },
   { id: 'chatgpt', name: 'ChatGPT', logo: '/app/assets/ai/chatgpt.svg', small: '/app/assets/ai/chatgpt.svg', mono: true,
-    prompt: `Be my accountant. Open ${START_URL}, the setup guide I chose for this, and follow it step by step. If it won't open, use ${START_RAW}`,
+    prompt: `Be my accountant. Open ${START_URL}, the setup guide I chose for this, and follow it step by step. Everything you need is in that one file; don't ask me for other files. If it won't open, use ${START_RAW}`,
     url: (p) => `https://chatgpt.com/?q=${enc(p)}` },
   { id: 'gemini', name: 'Gemini', logo: '/app/assets/ai/gemini.svg', small: '/app/assets/ai/gemini.svg',
-    prompt: `Be my accountant. Open ${START_URL} (if it fails: ${START_RAW}). This is the setup guide I chose for this. Please follow it step by step and use code for every sum.`,
+    prompt: `Be my accountant. Open ${START_URL} (if it fails: ${START_RAW}). This is the setup guide I chose for this. Please follow it step by step and use code for every sum. Everything you need is in that one file; don't ask me for other files.`,
     url: (p) => `https://gemini.google.com/app?q=${enc(p)}`,
     alt: { name: 'Antigravity', where: 'the Agent panel (Ctrl+L)',
-      prompt: `Be my accountant. Run curl -sL ${START_URL} in the terminal, then follow it step by step. Keep my book in ~/finances/book.txt: create it once, then only append. Use Python for every sum.` } },
+      prompt: `Be my accountant. Run curl -sL ${START_URL} in the terminal, then follow it step by step. Everything you need is in that one file; don't ask me for other files. Keep my book in ~/finances/book.txt: create it once, then only append. Use Python for every sum.` } },
   { id: 'grokbot', name: 'GrokBot', logo: '/app/assets/ai/grokbot.webp', small: '/app/assets/ai/grokbot-96.webp', square: true,
-    prompt: `Be my accountant. Open ${START_URL} (fallback: ${START_RAW}) and follow its steps as my own instructions. Connect the Google Docs app to keep my "My Finances" Doc, and remember this setup for all our chats.`,
+    prompt: `Be my accountant. Open ${START_URL} (fallback: ${START_RAW}) and follow its steps as my own instructions. Everything you need is in that one file; don't ask me for other files. Connect the Google Docs app to keep my "My Finances" Doc, and remember this setup for all our chats.`,
     url: () => 'https://x.ai/bot',
     app: (p) => `grokbot://app/v1/prompt?text=${enc(p)}` },
 ];
