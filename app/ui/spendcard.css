@@ -61,8 +61,10 @@
 .sc__col.is-active .sc__stack { filter: saturate(1.2) brightness(1.04); }
 .sc__cap-m { position: absolute; left: 0; right: 0; margin: 0 auto; width: min(24px, calc(100% - 3px)); height: 4px; border-radius: 2px; background: var(--pace); transform-origin: bottom; }
 .sc__col.is-off .sc__stack::after { content: ''; position: absolute; left: -3px; right: -3px; top: 14px; height: 3px; background: var(--card); transform: skewY(-14deg); }
-.sc__off { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); font-size: var(--fs-2xs); font-weight: var(--w-medium); color: var(--ink-2); white-space: nowrap; pointer-events: none; }
+.sc__off { position: absolute; left: 50%; bottom: calc(100% + 6px); transform: translateX(-50%); line-height: 1; font-size: var(--fs-2xs); font-weight: var(--w-medium); color: var(--ink-2); white-space: nowrap; pointer-events: none; }
 .sc__col.is-off:first-child .sc__off { left: 0; transform: none; }
+/* an over-plan cap sits 4-8px above a clipped bar: lift the amount clear of it so the cap never reads as a strike-through */
+.sc__col.is-off:has(.sc__cap-m) .sc__off { bottom: calc(100% + 13px); }
 .sc__total { position: absolute; left: 50%; transform: translateX(-50%); font-size: var(--fs-2xs); font-weight: var(--w-medium); color: var(--ink-2); white-space: nowrap; pointer-events: none; }
 .sc__col.is-future .sc__fdot { position: absolute; left: 50%; bottom: 0; width: 3px; height: 3px; margin-left: -1.5px; border-radius: 50%; background: var(--ink-4); opacity: 0.7; }
 .sc__col.is-empty .sc__bar { opacity: 0; }

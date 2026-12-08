@@ -212,7 +212,6 @@ function view({ photo, name, currency }) {
       <section class="card home-limits" aria-labelledby="hl-t">
         <h2 class="home-h2" id="hl-t">What it can’t do</h2>
         <ul class="home-limits__list" role="list">
-          <li><b>Only monobank syncs by itself.</b> For any other bank, send Claude a statement once a month.</li>
           <li><b>Apple Pay can’t write into the icon on iPhone.</b> Card spends arrive through a synced bank.</li>
           <li><b>Taxes are an estimate</b> by your country’s rules, not tax advice.</li>
           <li><b>Not financial advice.</b> No tips, no promises about returns.</li>
@@ -237,7 +236,6 @@ function view({ photo, name, currency }) {
 const FAQ = [
   { q: 'Is it free?', a: 'Yes. The dashboard and the calculators are free. You only need your own Claude subscription.' },
   { q: 'What about taxes?', a: 'Claude estimates them by your country’s rules and shows how much to put aside each month. It’s an estimate, not tax advice.' },
-  { q: 'Which banks sync by themselves?', a: 'monobank, for now. For any other bank, send Claude a statement once a month and it adds every line.' },
   { q: 'What if I delete the app?', a: 'Your book stays in your Google Drive. Install the dashboard again and connect the same Doc.' },
   { q: 'What if I stop using Claude?', a: 'Your book is plain text in your own Google Doc. It’s yours: read it, copy it, or open it with any other AI.' },
 ];

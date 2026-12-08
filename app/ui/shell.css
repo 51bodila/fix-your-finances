@@ -265,3 +265,29 @@ body.has-sheet .follow, body:has(.sheet-layer:not([hidden])) .follow { opacity: 
 @media (min-width: 1700px) {
   .rail { top: 24px; height: calc(100dvh - 48px); } /* matches the wider frame inset at this size */
 }
+
+/* ----------------------------------- page mist ----------------------------------- */
+/* The owner's background (app/assets/bg-mist.webp): soft green light behind the white frame that drifts very slowly.
+   Two copies: one drifts, a mirrored one fades in and out, so the mist seems to shift. Light theme, wide screens only
+   (on a phone the frame is the whole screen); with reduced motion it stays still. Only transform and opacity animate. */
+@media (min-width: 900px) {
+  html:not([data-theme='dark']) body { background: transparent; }
+  html:not([data-theme='dark'])::before,
+  html:not([data-theme='dark'])::after {
+    content: ''; position: fixed; inset: -6%; z-index: -1; pointer-events: none;
+    background: url('/app/assets/bg-mist.webp') center / cover no-repeat;
+  }
+  html:not([data-theme='dark'])::after { opacity: 0; transform: scaleX(-1); }
+}
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  html:not([data-theme='dark'])::before { animation: mist-drift 46s ease-in-out infinite alternate; will-change: transform; }
+  html:not([data-theme='dark'])::after { animation: mist-swap 29s ease-in-out infinite alternate; will-change: transform, opacity; }
+}
+@keyframes mist-drift {
+  from { transform: translate3d(-2%, -1.5%, 0) scale(1.03); }
+  to { transform: translate3d(2%, 1.5%, 0) scale(1.1); }
+}
+@keyframes mist-swap {
+  from { opacity: 0; transform: scaleX(-1) translate3d(-2%, 1%, 0) scale(1.08); }
+  to { opacity: 0.5; transform: scaleX(-1) translate3d(2%, -1%, 0) scale(1.02); }
+}
