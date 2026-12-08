@@ -94,7 +94,7 @@
 
 /* Card layout: top row pinned, strip pinned to the bottom, nothing in the strip is ever truncated. */
 .hero--art-folder.hero { justify-content: flex-start; }
-@media (max-width: 899.98px) { .hero--art-folder.hero { min-height: 340px; height: clamp(340px, calc(100svh - var(--hero-top, 296px) - 146px), 560px); } }  /* first view: the strip must end above the quick-add + tab dock */
+@media (max-width: 899.98px) { .hero--art-folder.hero { min-height: 340px; height: clamp(340px, calc(100svh - var(--hero-top, 296px) - 82px - var(--dock-h, 64px)), 560px); } }  /* first view: the strip must end above the quick-add + tab dock */
 .hero--art-folder .hero__strip { margin-top: auto; }
 .hero--art-folder .hero__stat { flex-direction: column; align-items: flex-start; gap: 8px; }
 .hero--art-folder .hero__stat dt { white-space: normal; overflow: visible; text-overflow: clip; }

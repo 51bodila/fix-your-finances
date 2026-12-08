@@ -49,9 +49,6 @@ body[data-route='dashboard'] { --dock-h: 64px; }
 /* ----------------------------------- greeting + quick add ----------------------------------- */
 .dash-head { display: grid; gap: 14px; }
 .dash-head__title { font-size: clamp(2.25rem, 1.4rem + 2.4vw, 3.5rem); font-weight: var(--w-light); letter-spacing: -0.025em; line-height: 1.05; }
-.dash-head__finding { margin-top: 8px; font-size: 1rem; color: var(--ink-2); max-width: 52ch; text-wrap: pretty; }
-.dash-head__finding b { color: var(--ink); font-weight: var(--w-bold); }
-.dash-head__finding b.neg { color: var(--neg); }
 @media (min-width: 900px) {
   .dash-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 28px; }
 }
@@ -75,12 +72,8 @@ body[data-route='dashboard'] { --dock-h: 64px; }
 .qa__msg { font-size: var(--fs-sm); color: var(--ink-2); }
 .qa__msg:empty { display: none; }
 .qa__msg[data-tone='error'] { color: var(--neg); }
-.qa__chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
-.qa__chips::-webkit-scrollbar { display: none; }
-.qa__chips .chip { background: var(--card); border: 1px solid var(--line); max-width: 100%; min-width: 0; flex-shrink: 0; }
 @media (min-width: 900px) {
   .qa { width: min(560px, 46vw); }
-  .qa__chips { justify-content: flex-end; flex-wrap: wrap; max-height: 36px; overflow: hidden; padding: 0 2px 2px; }
   .qa__msg { padding-left: 18px; }
 }
 @media (max-width: 899.98px) {
@@ -94,11 +87,8 @@ body[data-route='dashboard'] { --dock-h: 64px; }
   .qa__bar { height: 52px; background: color-mix(in srgb, var(--glass-solid) 94%, transparent); -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-depth); }
   .qa__go { height: 52px; width: 52px; padding: 0; justify-content: center; border-radius: 50%; }
   .qa__go span { display: none; }
-  .qa__chips { display: none; order: -1; padding: 2px; }
-  .qa__chips .chip { background: var(--glass-bg-strong); -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%); }
   .qa__msg { order: -2; justify-self: start; padding: 8px 14px; border-radius: 16px; background: var(--glass-bg-strong); box-shadow: var(--glass-depth); }
   body.is-typing .qa { transform: translateY(calc(var(--tabbar-h) + var(--tabbar-gap) - var(--kb, 0px))); }
-  body.is-typing .qa__chips:not([hidden]) { display: flex; }
   .dash-head__title { font-size: 2.25rem; }
 }
 
@@ -194,7 +184,7 @@ body[data-route='dashboard'] { --dock-h: 64px; }
 .hero__stat .num__minor { display: none; }
 @media (max-width: 899.98px) {
   /* first view: the Left / Today / Spent strip must end above the quick-add + tab dock (~138px) */
-  .hero { min-height: 340px; height: clamp(340px, calc(100svh - var(--hero-top, 296px) - 146px), 560px); }
+  .hero { min-height: 340px; height: clamp(340px, calc(100svh - var(--hero-top, 296px) - 82px - var(--dock-h, 64px)), 560px); }
   .hero__photo { height: 90%; }
   .hero__strip { padding: 8px 10px; gap: 4px; }
   .hero__stat { flex-direction: column; align-items: flex-start; gap: 0; padding: 2px 4px; }
@@ -620,3 +610,38 @@ body[data-route='dashboard'] { --dock-h: 64px; }
 .dash:has(.ai-start) .ai-quick--nav { display: none; }
 /* lead: the phone top-bar copy of the AI icons sits outside .dash, so the rule above missed it */
 body:has(.ai-start) .ai-quick--top { display: none; }
+
+/* ----------------------------------- "just tell your AI": quick add crossed out ----------------------------------- */
+/* The owner (9 Dec): typing by hand isn't the point, so the quick-add row is struck through with a red marker and
+   a note says what to do instead. The row still works for anyone who types: the stroke never takes a click, and it
+   steps aside once something is typed. Drawn once on load (stroke-dashoffset), still with reduced motion. */
+.qa { --marker: #d8352a; } /* on a phone the dock is position: fixed, which also anchors the stroke */
+.qa__row { position: relative; }
+.qa-mark { position: absolute; left: -10px; right: -10px; top: -6px; bottom: -6px; width: calc(100% + 20px); height: calc(100% + 12px); z-index: 2; overflow: visible; pointer-events: none; transition: opacity 160ms ease; }
+.qa-mark path { fill: none; stroke: var(--marker); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.qa-mark__p1 { stroke-width: 5; opacity: 0.92; }
+.qa-mark__p2 { stroke-width: 2.5; opacity: 0.7; }
+.qa-note { display: flex; align-items: center; gap: 8px; color: var(--marker); font-size: 1.125rem; font-weight: var(--w-medium); line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; transform: rotate(-2deg); transform-origin: left center; pointer-events: none; transition: opacity 160ms ease; }
+.qa-note__arrow { width: 40px; height: 26px; flex: none; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+/* the field gets focus on load on a computer, so the stroke steps aside only once something is typed */
+.qa:has(.qa__input:not(:placeholder-shown)) .qa-mark, .qa:has(.qa__input:not(:placeholder-shown)) .qa-note { opacity: 0; }
+@media (min-width: 900px) {
+  /* the note sits right after the row, wherever the row really ends */
+  .qa { width: auto; justify-self: start; grid-template-columns: auto auto; column-gap: 18px; align-items: center; }
+  .qa__row { width: min(560px, 46vw); }
+  .qa-note { grid-column: 2; grid-row: 1; width: max-content; max-width: 230px; }
+  .qa__msg { grid-column: 1 / -1; }
+}
+@media (max-width: 899.98px) {
+  body[data-route='dashboard'] { --dock-h: 92px; } /* the note above the dock is part of it: the page and the follow card leave room */
+  .qa-note { order: -1; justify-self: start; gap: 6px; padding-left: 12px; font-size: 0.9375rem; }
+  .qa-note__arrow { width: 24px; height: 16px; transform: rotate(-90deg) scaleY(-1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qa-mark path { animation: qa-draw 520ms cubic-bezier(0.25, 0.8, 0.3, 1) 250ms backwards; }
+  .qa-mark__p2 { animation-delay: 620ms; animation-duration: 380ms; }
+  .qa-note { animation: qa-note-in 320ms var(--ease-out) 820ms backwards; }
+  .qa-note__arrow path { animation: qa-draw 360ms var(--ease-out) 900ms backwards; }
+}
+@keyframes qa-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes qa-note-in { from { opacity: 0; transform: rotate(-2deg) translateX(-6px); } }

@@ -394,7 +394,6 @@ export async function mountDashboard(el, opts) {
       <div class="dash-head__hello">
         <h1 class="t-display dash-head__title">${book.isDemo ? 'Entire bookkeeping inside your AI.' : firstName ? `Welcome, ${esc(firstName)}` : 'Welcome'}</h1>
         ${book.isDemo ? `<div class="ai-start" role="group" aria-label="Start with your AI"><span class="ai-start__label">Start with your AI</span>${AIS.map((a) => `<button type="button" class="ai-start__btn" data-ai="${a.id}" aria-label="Copy prompt and open ${a.name}">${aiLogo(a, true)}<span>${a.name}</span></button>`).join('')}</div>` : ''}
-        <p class="dash-head__finding" data-finding></p>
       </div>
       <form class="qa" data-dock autocomplete="off">
         <div class="qa__row">
@@ -405,8 +404,9 @@ export async function mountDashboard(el, opts) {
           </div>
           <label class="pill-select qa__month"><span class="sr-only">Month to show</span><select data-month-pick></select>${ICONS.chev}</label>
           <button class="btn btn--primary qa__go" type="submit">${ICONS.plus}<span>Add</span></button>
+          <svg class="qa-mark" data-strike aria-hidden="true" focusable="false"><path class="qa-mark__p1" pathLength="1"/><path class="qa-mark__p2" pathLength="1"/></svg>
         </div>
-        <div class="qa__chips" data-chips aria-label="Frequent spends, one tap adds"></div>
+        <p class="qa-note"><svg class="qa-note__arrow" viewBox="0 0 44 28" aria-hidden="true" focusable="false"><path pathLength="1" d="M41 6.5c-6.5 9.8-17.2 15.6-33.6 13.4"/><path pathLength="1" d="M14.2 13.4 7.4 19.9l8.1 3.6"/></svg><span>Just tell your AI what you spent.</span></p>
         <p class="qa__msg" id="qa-msg" role="status" aria-live="polite"></p>
       </form>
     </header>
@@ -439,7 +439,6 @@ export async function mountDashboard(el, opts) {
   const form = $('.qa');
   const input = $('#qa-input');
   const msg = $('.qa__msg');
-  const chipsEl = $('[data-chips]');
   let msgTimer;
   const say = (text, tone) => {
     clearTimeout(msgTimer);
@@ -469,21 +468,21 @@ export async function mountDashboard(el, opts) {
     if (addText(v)) input.value = '';
   });
   input.addEventListener('input', () => { if (msg.dataset.tone === 'error') say(''); });
-  chipsEl.addEventListener('pointerdown', (e) => { if (e.target.closest('.chip')) e.preventDefault(); }); // keep the keyboard up on phones
-  chipsEl.addEventListener('click', (e) => {
-    const c = e.target.closest('.chip');
-    if (c) addText(c.dataset.text);
-  });
-  function renderChips() {
-    let chips = [];
-    try { chips = book.chips(6) || []; } catch {}
-    chipsEl.innerHTML = chips.map((c) => {
-      const amt = (c.text.match(/[\d.,]+(?:\s*[a-z]{3})?\s*$/i) || [''])[0].trim();
-      return `<button type="button" class="chip" data-text="${esc(c.text)}" aria-label="Add ${esc(c.text)}">${esc(c.label)} <span class="num">${esc(amt)}</span></button>`;
-    }).join('');
-    chipsEl.hidden = !chips.length;
+  // The quick-add row is crossed out with a red marker (the owner, 9 Dec: "just tell your AI what you spent").
+  // The stroke is built at the row's real size so it never stretches, and redrawn when the row resizes.
+  const strike = $('[data-strike]');
+  function drawStrike() {
+    const box = strike.getBoundingClientRect();
+    const w = Math.round(box.width), h = Math.round(box.height);
+    if (!w || !h) return;
+    const f = (n) => n.toFixed(1);
+    const y0 = h * 0.6, y1 = h * 0.4; // a quick hand stroke climbs a little
+    strike.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    strike.querySelector('.qa-mark__p1').setAttribute('d', `M6 ${f(y0)}C${f(w * 0.3)} ${f(y0 - 4)} ${f(w * 0.62)} ${f(y1 + 5)} ${w - 6} ${f(y1)}`);
+    strike.querySelector('.qa-mark__p2').setAttribute('d', `M${f(w * 0.05)} ${f(y0 + 5)}C${f(w * 0.36)} ${f(y0 + 1)} ${f(w * 0.66)} ${f(y1 + 8)} ${f(w * 0.92)} ${f(y1 + 3)}`);
   }
-  renderChips();
+  drawStrike();
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(drawStrike); ro.observe(strike); offs.push(() => ro.disconnect()); }
 
   /* ---------------------------------------------------------------- month dropdown */
   function renderMonthPick() {
@@ -506,17 +505,7 @@ export async function mountDashboard(el, opts) {
 
   /* ---------------------------------------------------------------- header text */
   function renderHead() {
-    renderMonthPick();
-    const f = $('[data-finding]');
-    const left = s.left, c = cur();
-    const daysLeft = s.isCurrent ? daysIn(s.month) - (+today().slice(8, 10)) + 1 : 0;
-    const over = s.byCategory.filter((x) => x.limit != null && x.amount > x.limit).sort((a, b) => (b.amount - b.limit) - (a.amount - a.limit))[0];
-    let text;
-    if (left < 0) text = `You are <b class="neg">${money(-left, c, { whole: true })} over</b> ${s.leftBasis === 'plan' ? 'your plan' : 'what came in'} this month.`;
-    else if (s.isCurrent && daysLeft > 0) text = `You can spend about <b>${money(Math.floor(left / daysLeft), c, { whole: true })} a day</b> for the ${daysLeft === 1 ? 'last day' : `${daysLeft} days left`} of ${monthName(s.month)}.`;
-    else text = `${monthName(s.month)} closed with <b>${money(left, c, { whole: true })}</b> left.`;
-    if (over) text += ` ${esc(over.name)} is ${money(over.amount - over.limit, c, { whole: true })} over its limit.`;
-    f.innerHTML = text;
+    renderMonthPick(); // the "You can spend about $X a day" line is gone (the owner, 9 Dec): the head is the title, the AIs and quick add
   }
   renderHead();
 
@@ -1242,7 +1231,6 @@ export async function mountDashboard(el, opts) {
     st = book.state();
     s = book.summary(viewMonth);
     renderHead();
-    renderChips();
     for (const k in built) if (k === tab || k === 'month') built[k].update?.(true);
     for (const k in built) if (k !== tab && k !== 'month') delete built[k]; // rebuilt fresh when opened again
   });
