@@ -68,7 +68,7 @@ Build the first lines from their answers (the format is in section 7). No preset
 4. `category` lines; `type=income` for income; `taxable=no` for gifts, refunds and family money. `limit=` only if they gave a number.
 5. `rule` lines for words you can already map (`rule | match=netflix | category=subscriptions`).
 6. `goal` line if they have one.
-7. Statements: one `op` line per row; moves between their own accounts are ONE `transfer` line (never income or spending). Add trading lines only if they trade.
+7. Statements: one `op` line per row (exact shape in section 7, e.g. `op | 2026-12-02 | -54.20 EUR | lidl | cat=groceries | acc=card | src=import | id=a1b2c3`); moves between their own accounts are ONE `transfer` line (never income or spending). Add trading lines only if they trade.
 
 Path A: search their Drive for a Doc titled `My Finances` first. Found: read it and continue, never make a second one. Not found: create it (Claude: Drive connector, create file, title `My Finances`, content type `text/plain`, content = the lines; Drive turns it into a Google Doc). Then add lines only at the end (Claude: Docs connector, batch update, one `insertText` at `endOfSegmentLocation: {}`, text ending with a newline). Never rewrite or reorder the Doc: the dashboard writes to it too. If your tool would rewrite the whole Doc, use Path B instead.
 
@@ -104,6 +104,8 @@ Optional, once: suggest a Project or saved instruction so every money chat start
 ## 7. The book format (FORMAT v1, short)
 
 One line = one event. Fields separated by ` | ` (space, pipe, space). Positional fields first, then `key=value`. Only ever ADD lines at the end. Every line ends with a newline. No Markdown in the book.
+
+**Copy these shapes exactly.** Every spend or income is an `op` line: `op | DATE | AMOUNT CURRENCY | what | cat=... | acc=... | src=... | id=...`. There is no `transaction`, `expense` or `income` line type and no `amount=` key: the dashboard only fully understands the shapes below. Check every line you write against the example before you write it.
 
 ```
 # My Finances (written by your AI and the app, format: fix-your-finances FORMAT v1)

@@ -78,10 +78,54 @@ const KNOWN = {
   rule: ['match', 'category', 'cat', 'acc', 'account', 'src'],
 };
 
+// Assistants sometimes invent their own spending lines ("transaction | date=... | amount=-25 | note=..."):
+// read them as ops instead of losing the money. Writers still write `op` lines (FORMAT.md).
+const LOOSE_OP = new Set(['transaction', 'tx', 'txn', 'expense', 'income', 'spend', 'spending', 'spent', 'payment', 'purchase', 'earned', 'entry', 'record']);
+const OUT_WORDS = new Set(['expense', 'spend', 'spending', 'spent', 'payment', 'purchase']);
+const IN_WORDS = new Set(['income', 'earned']);
+const NUM = /^([+-])?\s*(\d[\d\s]*(?:[.,]\d+)?)$/;
+function looseId(seg, line) {
+  let h = 2166136261;
+  const str = line + '|' + seg;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return ('x' + h.toString(36) + '00000').slice(0, 6);
+}
+function looseOp(type, rest, line, raw, ctx) {
+  const kv = {}, pos = [];
+  for (const r of rest) { const m = /^([A-Za-z_][A-Za-z0-9_]*)\s*=\s*([\s\S]*)$/.exec(r); if (m) kv[m[1].toLowerCase()] = m[2].trim(); else if (r) pos.push(r); }
+  let dateStr = kv.date || kv.day || pos.find((x) => DATE.test(x));
+  if (!dateStr) throw bad(`${type} needs a date`);
+  if (kv.time && /^\d\d:\d\d$/.test(kv.time) && dateStr.length === 10) dateStr += ' ' + kv.time;
+  const ev = { type: 'op', line, raw, loose: true, ...checkDate(dateStr) };
+  let amtStr = kv.amount || kv.sum || kv.value || kv.total || pos.find((x) => x !== dateStr && (AMT.test(x) || NUM.test(x)));
+  if (!amtStr) throw bad(`${type} needs an amount`);
+  let a;
+  if (AMT.test(amtStr)) a = amount(amtStr);
+  else {
+    const m = NUM.exec(amtStr);
+    if (!m) throw bad(`bad amount "${amtStr}"`);
+    const cur = String(kv.currency || kv.cur || ctx.currency || 'USD').toUpperCase();
+    a = { minor: toMinor((m[1] === '-' ? '-' : '') + m[2].replace(/\s/g, '').replace(',', '.'), cur), currency: cur };
+  }
+  const kind = String(kv.type || kv.kind || '').toLowerCase();
+  if ((OUT_WORDS.has(type) || OUT_WORDS.has(kind)) && a.minor > 0) a.minor = -a.minor;
+  if ((IN_WORDS.has(type) || IN_WORDS.has(kind)) && a.minor < 0) a.minor = -a.minor;
+  ev.amount = a.minor; ev.currency = a.currency;
+  ev.desc = kv.desc || kv.description || kv.note || kv.memo || kv.merchant || kv.title || pos.filter((x) => x !== dateStr && x !== amtStr).join(' ') || '';
+  const cat = kv.cat || kv.category; if (cat) ev.cat = cat;
+  const acc = kv.acc || kv.account; if (acc) ev.acc = acc;
+  ev.src = kv.src || 'import';
+  ev.id = kv.id && /^[a-z0-9]{6}$/.test(kv.id) ? kv.id : looseId(raw, line);
+  return ev;
+}
+
 function parseSeg(seg, line, ctx) {
   const parts = seg.split(' | ').map((x) => x.trim());
   const type = parts[0].toLowerCase();
   const unknown = (error) => ({ type: 'unknown', line, raw: seg, error });
+  if (LOOSE_OP.has(type)) {
+    try { return looseOp(type, parts.slice(1), line, seg, ctx); } catch (e) { if (e && e.bookError) return unknown(e.message); throw e; }
+  }
   if (!TYPES.has(type)) return unknown(`unknown line type "${parts[0].slice(0, 30)}"`);
   try {
     const ev = build(type, parts.slice(1), line, seg, ctx);

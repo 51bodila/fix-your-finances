@@ -596,3 +596,34 @@ testR('review: other ISO codes are read, not booked in the main currency', () =>
   assertR.equal(quickParseR('lunch 20000 kzt', ctx).event.currency, 'KZT');
   assertR.equal(quickParseR('coffee 4', ctx).event.currency, 'EUR');
 });
+
+// ---- 2026-12-09: a real book written by another assistant used its own "transaction" lines; the money must still count ----
+import { parse as parseL } from '../parse.js';
+import { replay as replayL } from '../replay.js';
+import { monthSummary as monthSummaryL } from '../summary.js';
+import testL from 'node:test';
+import assertL from 'node:assert/strict';
+testL('loose lines: "transaction | date= | amount=" books are read as ops (ChatGPT, 2026-12-09)', () => {
+  const book = [
+    '\# My Finances (written by your AI and the app, format: fix-your-finances FORMAT v1)', '',
+    'profile | country=BG | currency=EUR | tax\_country=BG | tax\_reserve=15% | created=2026-12-09 | lang=ru', '',
+    'account | id=card | name=Карта | type=card | currency=EUR', '',
+    'category | id=income | name=Доход | type=income', 'category | id=rent | name=Аренда | type=expense',
+    'transaction | date=2026-12-01 | account=card | category=income | amount=2500 | note=client payment',
+    'transaction | date=2026-12-02 | account=card | category=rent | amount=-650 | note=rent',
+    'expense | 2026-12-03 | 85 | groceries',
+    'income | date=2026-12-04 | amount=100.50 EUR | note=refund',
+    'transaction | amount=-5 | note=no date',
+  ].join('\n');
+  const ev = parseL(book);
+  const ops = ev.filter((e) => e.type === 'op');
+  assertL.equal(ops.length, 4);
+  assertL.equal(ev.filter((e) => e.type === 'unknown').length, 1); // the line without a date
+  assertL.ok(ops.every((o) => /^[a-z0-9]{6}$/.test(o.id) && o.currency === 'EUR'));
+  assertL.equal(ops[2].amount, -8500); // "expense" with a positive number is money out
+  const s = monthSummaryL(replayL(ev), '2026-12', { today: '2026-12-09' });
+  assertL.equal(s.income, 260050);
+  assertL.equal(s.spent, 73500);
+  const ids = new Set(ops.map((o) => o.id)); assertL.equal(ids.size, 4);
+  assertL.deepEqual(parseL(book).filter((e) => e.type === 'op').map((o) => o.id), ops.map((o) => o.id)); // stable ids across reloads
+});
