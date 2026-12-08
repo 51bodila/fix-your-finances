@@ -425,7 +425,38 @@ async function withRates(text, make) {
   const { now, later } = await ratesFor(text, engine);
   const book = make(createBook, now);
   later?.then((table) => { if (table) book.setRates(table); });
+  watchMissingRates(book);
   return book;
+}
+
+// A line in a currency the book has no rate for yet (quick add "taxi 120 uah" on a EUR book) would not count until
+// a reload. After any change that leaves rates missing, load them the same way boot does (debounced), so the line
+// counts within a second. The same set of days and currencies is asked for once, so being offline never loops.
+function watchMissingRates(book) {
+  let timer = 0, busy = false, lastKey = '';
+  book.on('change', () => {
+    clearTimeout(timer);
+    timer = setTimeout(async () => {
+      if (busy) return;
+      let missing = [];
+      try { missing = book.summary().missingRates || []; } catch { return; }
+      if (!missing.length) return;
+      busy = true;
+      try {
+        const { loadRates, ratesNeeded } = await import('/app/lib/rates.js');
+        const need = ratesNeeded(book.state());
+        const key = `${need.currencies.join(',')}|${need.dates.join(',')}`;
+        if (need.currencies.length < 2 || key === lastKey) return;
+        lastKey = key;
+        const table = await loadRates({ ...need, cache: state.store?.settings, today: ymdLocal(new Date()) });
+        if (table) book.setRates(table);
+      } catch (e) {
+        console.warn('rates: could not load for the new line', e);
+      } finally {
+        busy = false;
+      }
+    }, 250);
+  });
 }
 
 // 3) Alex's demo: shifted so its last month is this month. Writes go nowhere.

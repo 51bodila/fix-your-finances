@@ -290,8 +290,11 @@ export async function mountSettings(el, ctx) {
   }
   drawYou();
   youBody.addEventListener('submit', (e) => {
+    if (!e.target.closest('[data-name-form]')) return;
     e.preventDefault();
+    const before = (ctx.prefs.get('name') || '').trim();
     const v = youBody.querySelector('#set-name').value.trim();
+    if (!v && !before) return; // no name on this device: nothing to remove, so no toast
     ctx.prefs.set('name', v || null);
     ctx.toast(v ? `Saved. Hi, ${v}.` : 'Name removed', { tone: 'ok' });
   });
