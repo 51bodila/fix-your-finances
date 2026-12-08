@@ -1,0 +1,691 @@
+# My Finances (written by Claude and the app, format: fix-your-finances FORMAT v1)
+profile | country=GB | currency=GBP | tax_country=GB | tax_reserve=0% | name=Sam | tz=Europe/London | created=2026-06-01
+account | id=current | name=Current account | type=bank | currency=GBP
+account | id=savings | name=Easy access savings | type=savings | currency=GBP
+account | id=exchange | name=Crypto exchange | type=exchange | currency=USDT
+account | id=broker | name=Stock broker | type=broker | currency=USD
+category | id=rent | name=Rent | type=expense | limit=1450 | icon=🏠
+category | id=bills | name=Bills | type=expense | limit=200 | icon=💡
+category | id=groceries | name=Groceries | type=expense | limit=300 | icon=🛒
+category | id=eatout | name=Eating out | type=expense | limit=220 | icon=🍝
+category | id=coffee | name=Coffee | type=expense | limit=45 | icon=☕
+category | id=transport | name=Transport | type=expense | limit=170 | icon=🚇
+category | id=subs | name=Subscriptions | type=expense | limit=40 | icon=📺
+category | id=health | name=Health & gym | type=expense | limit=70 | icon=💪
+category | id=fun | name=Fun | type=expense | limit=140 | icon=🎟
+category | id=shopping | name=Shopping | type=expense | limit=150 | icon=🧥
+category | id=travel | name=Travel | type=expense | icon=🧳
+category | id=salary | name=Salary | type=income | icon=💷
+category | id=interest | name=Interest | type=income | icon=🏦
+category | id=dividends | name=Dividends | type=income | icon=📈
+rule | match=coffee | category=coffee
+rule | match=flat white | category=coffee
+rule | match=lunch | category=eatout
+rule | match=dinner | category=eatout
+rule | match=meal deal | category=eatout
+rule | match=pub | category=fun
+rule | match=tube | category=transport
+rule | match=groceries | category=groceries
+rule | match=rent | category=rent
+rule | match=council tax | category=bills
+rule | match=energy | category=bills
+rule | match=gym | category=health
+rule | match=salary | category=salary
+rule | match=dividend | category=dividends
+goal | id=deposit | name=Flat deposit | target=25000 GBP | acc=savings | by=2028-06
+rate | 2026-06-01 | USD/GBP=0.7450 | src=claude
+rate | 2026-06-01 | USDT/GBP=0.7452 | src=claude
+op | 2026-06-01 | -1450.00 GBP | Rent | cat=rent | acc=current | src=bank | id=kwa7jb
+op | 2026-06-01 | -128.00 GBP | Council tax | cat=bills | acc=current | src=bank | id=w5vb1v
+op | 2026-06-01 | -49.00 GBP | Gym membership | cat=health | acc=current | src=bank | id=r47wxt
+op | 2026-06-01 07:40 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=pv5wxy
+op | 2026-06-01 19:46 | -48.89 GBP | gig tickets | cat=fun | acc=current | src=app | id=67iqyg
+balance | 2026-06-01 | account=current | 5120.71 GBP | src=claude
+balance | 2026-06-01 | account=savings | 6500.00 GBP | src=claude
+op | 2026-06-02 08:05 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=sp5rmy
+transfer | 2026-06-02 | 1200.00 GBP | from=current | to=exchange | to_amount=1600.54 USDT | src=claude | id=89nhjr
+transfer | 2026-06-02 | 1500.00 GBP | from=current | to=broker | to_amount=2000.67 USD | src=claude | id=sa25yd
+op | 2026-06-02 13:38 | -11.17 GBP | noodles | cat=eatout | acc=current | src=app | id=46859k
+op | 2026-06-02 14:03 | -19.24 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=lmrr03
+op | 2026-06-02 19:47 | -14.41 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=09anlq
+op | 2026-06-03 12:32 | -7.90 GBP | lunch | cat=eatout | acc=current | src=app | id=6ffnxa
+pnl | 2026-06-03 19:38 | -119.66 USDT | ETHUSDT perp | fee=2.89 USDT | acc=exchange | class=futures | src=import | id=wizb6t
+op | 2026-06-03 19:58 | -18.45 GBP | pub | cat=fun | acc=current | src=app | id=1bhukw
+op | 2026-06-04 | -11.99 GBP | Music subscription | cat=subs | acc=current | src=bank | id=s7ervu
+op | 2026-06-04 07:53 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=q9paos
+trade | 2026-06-04 16:49 | BUY | BTC | 0.00250 | price=105177.04 USDT | fee=0.26 USDT | acc=exchange | class=crypto | src=import | id=b14hao
+op | 2026-06-04 19:11 | -30.21 GBP | pub | cat=fun | acc=current | src=app | id=g63oxk
+op | 2026-06-04 20:14 | -7.27 GBP | snacks | cat=groceries | acc=current | src=app | id=we8nd8
+op | 2026-06-05 09:30 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=yzhsl0
+op | 2026-06-05 19:08 | -12.21 GBP | snacks | cat=groceries | acc=current | src=app | id=hekmna
+op | 2026-06-05 21:15 | -45.10 GBP | curry | cat=eatout | acc=current | src=app | id=mahfvf
+op | 2026-06-06 20:38 | -43.33 GBP | curry | cat=eatout | acc=current | src=app | id=yrb83n
+op | 2026-06-07 10:48 | -67.20 GBP | groceries | cat=groceries | acc=current | src=app | id=3lozx6
+trade | 2026-06-07 12:34 | BUY | SOL | 0.77 | price=150.99 USDT | fee=0.12 USDT | acc=exchange | class=crypto | src=import | id=dv7bti
+rate | 2026-06-08 | USD/GBP=0.7515 | src=claude
+rate | 2026-06-08 | USDT/GBP=0.7517 | src=claude
+op | 2026-06-08 | -31.94 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=benbar
+op | 2026-06-08 08:22 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=j9bwm7
+op | 2026-06-08 12:27 | -8.50 GBP | noodles | cat=eatout | acc=current | src=app | id=mp2457
+pnl | 2026-06-08 17:11 | +156.73 USDT | BTCUSDT perp | fee=1.29 USDT | acc=exchange | class=futures | src=import | id=3teft4
+op | 2026-06-09 09:18 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=q8kzkf
+op | 2026-06-09 13:01 | -11.34 GBP | lunch | cat=eatout | acc=current | src=app | id=n6e798
+op | 2026-06-09 16:42 | -13.17 GBP | books | cat=shopping | acc=current | src=app | id=xlmkj6
+op | 2026-06-10 08:55 | -3.90 GBP | flat white | cat=coffee | acc=current | src=app | id=mpogbs
+op | 2026-06-10 12:26 | -7.10 GBP | noodles | cat=eatout | acc=current | src=app | id=qa8aag
+trade | 2026-06-10 12:48 | BUY | ETH | 0.1184 | price=2585.18 USDT | fee=0.31 USDT | acc=exchange | class=crypto | src=import | id=ccbmqx
+op | 2026-06-10 21:08 | -14.21 GBP | cinema | cat=fun | acc=current | src=app | id=1o5zic
+op | 2026-06-11 | -10.99 GBP | Video streaming | cat=subs | acc=current | src=bank | id=8gvyky
+op | 2026-06-11 12:16 | -8.25 GBP | lunch | cat=eatout | acc=current | src=app | id=ec3lmk
+op | 2026-06-12 | -52.40 GBP | Energy bill | cat=bills | acc=current | src=bank | id=ycc4hl
+op | 2026-06-12 07:53 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=tm2hv1
+op | 2026-06-12 19:53 | -27.09 GBP | dinner | cat=eatout | acc=current | src=app | id=rb5awl
+op | 2026-06-13 08:50 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=9h8wkk
+op | 2026-06-14 13:36 | -11.14 GBP | noodles | cat=eatout | acc=current | src=app | id=8yaf32
+trade | 2026-06-14 19:01 | SELL | BTC | 0.00170 | price=124843.99 USDT | fee=0.21 USDT | acc=exchange | class=crypto | src=import | id=k8rgpr
+rate | 2026-06-15 | USD/GBP=0.7509 | src=claude
+rate | 2026-06-15 | USDT/GBP=0.7511 | src=claude
+op | 2026-06-15 | -32.47 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=5z2ye1
+trade | 2026-06-15 07:45 | SELL | ETH | 0.0754 | price=2616.30 USDT | fee=0.20 USDT | acc=exchange | class=crypto | src=import | id=jf775d
+op | 2026-06-16 19:36 | -16.50 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=lxgaqs
+trade | 2026-06-17 15:54 | SELL | ETH | 0.0214 | price=2784.45 USDT | fee=0.06 USDT | acc=exchange | class=crypto | src=import | id=6jhauc
+op | 2026-06-18 18:01 | -15.28 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=co6kvj
+op | 2026-06-18 18:03 | -12.37 GBP | books | cat=shopping | acc=current | src=app | id=r1ev4t
+op | 2026-06-18 20:47 | -7.00 GBP | five-a-side football | cat=fun | acc=current | src=app | id=oyaqze
+op | 2026-06-19 | -9.99 GBP | News subscription | cat=subs | acc=current | src=bank | id=y24xmp
+op | 2026-06-19 12:18 | -7.19 GBP | pharmacy | cat=health | acc=current | src=app | id=1tpzwi
+op | 2026-06-19 19:43 | -14.42 GBP | cinema | cat=fun | acc=current | src=app | id=zj9d4z
+trade | 2026-06-19 22:12 | BUY | BTC | 0.00109 | price=119713.41 USDT | fee=0.13 USDT | acc=exchange | class=crypto | src=import | id=t8wuc9
+op | 2026-06-20 | -18.00 GBP | Phone plan | cat=bills | acc=current | src=bank | id=3pse90
+op | 2026-06-20 12:46 | -42.03 GBP | groceries | cat=groceries | acc=current | src=app | id=x1sy1i
+op | 2026-06-20 14:23 | -9.36 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=l7wz32
+op | 2026-06-21 13:39 | -7.14 GBP | noodles | cat=eatout | acc=current | src=app | id=vzskx1
+rate | 2026-06-22 | USD/GBP=0.7473 | src=claude
+rate | 2026-06-22 | USDT/GBP=0.7475 | src=claude
+op | 2026-06-22 | -38.58 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=muxmx0
+op | 2026-06-22 08:21 | -3.90 GBP | flat white | cat=coffee | acc=current | src=app | id=1vkynl
+op | 2026-06-22 12:33 | -7.53 GBP | meal deal | cat=eatout | acc=current | src=app | id=e3rybf
+op | 2026-06-23 | -2.99 GBP | Cloud storage | cat=subs | acc=current | src=bank | id=6i1iym
+op | 2026-06-23 08:57 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=qpv584
+op | 2026-06-23 13:27 | -7.36 GBP | noodles | cat=eatout | acc=current | src=app | id=epb32x
+op | 2026-06-23 18:50 | -17.94 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=rr6g8q
+trade | 2026-06-23 18:55 | SELL | BTC | 0.00061 | price=118621.54 USDT | fee=0.07 USDT | acc=exchange | class=crypto | src=import | id=uvfek5
+op | 2026-06-24 09:20 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=zw15pd
+op | 2026-06-24 18:33 | -15.66 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=zxxzy6
+op | 2026-06-25 09:28 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=2xkswc
+trade | 2026-06-25 17:57 | SELL | SOL | 0.32 | price=164.06 USDT | fee=0.05 USDT | acc=exchange | class=crypto | src=import | id=abpuz7
+op | 2026-06-25 19:46 | -9.96 GBP | snacks | cat=groceries | acc=current | src=app | id=0e79uf
+op | 2026-06-25 21:01 | -14.60 GBP | cinema | cat=fun | acc=current | src=app | id=0zfxma
+op | 2026-06-26 | +4180.00 GBP | Salary | cat=salary | acc=current | src=bank | id=r2a173
+transfer | 2026-06-27 | 600.00 GBP | from=current | to=savings | src=app | id=6syk16
+op | 2026-06-27 14:57 | -11.35 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=echzzm
+op | 2026-06-27 19:54 | -7.00 GBP | five-a-side football | cat=fun | acc=current | src=app | id=bowo6q
+op | 2026-06-28 10:40 | -62.83 GBP | groceries | cat=groceries | acc=current | src=app | id=yqwmeh
+op | 2026-06-28 13:15 | -7.63 GBP | noodles | cat=eatout | acc=current | src=app | id=56jifc
+rate | 2026-06-29 | USD/GBP=0.7368 | src=claude
+rate | 2026-06-29 | USDT/GBP=0.7370 | src=claude
+op | 2026-06-29 | -34.38 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=0h1hdh
+op | 2026-06-29 18:42 | -87.09 GBP | trainers | cat=shopping | acc=current | src=app | id=no8zrn
+rate | 2026-06-30 | USD/GBP=0.7345 | src=claude
+rate | 2026-06-30 | USDT/GBP=0.7347 | src=claude
+rate | 2026-06-30 | BTC/GBP=86332.28 | src=claude
+rate | 2026-06-30 | ETH/GBP=2295.01 | src=claude
+rate | 2026-06-30 | SOL/GBP=118.78 | src=claude
+rate | 2026-06-30 | AAPL/GBP=149.15 | src=claude
+rate | 2026-06-30 | NVDA/GBP=131.67 | src=claude
+rate | 2026-06-30 | MSFT/GBP=351.84 | src=claude
+rate | 2026-06-30 | VOO/GBP=406.13 | src=claude
+op | 2026-06-30 18:13 | -17.88 GBP | snacks | cat=groceries | acc=current | src=app | id=z2rvn8
+op | 2026-06-30 | +28.88 GBP | Interest | cat=interest | acc=savings | src=bank | id=cxo0wn
+balance | 2026-06-30 | account=current | 4938.02 GBP | src=bank
+balance | 2026-06-30 | account=savings | 7128.88 GBP | src=bank
+op | 2026-07-01 | -1450.00 GBP | Rent | cat=rent | acc=current | src=bank | id=h95kef
+op | 2026-07-01 | -128.00 GBP | Council tax | cat=bills | acc=current | src=bank | id=x18954
+op | 2026-07-01 | -49.00 GBP | Gym membership | cat=health | acc=current | src=bank | id=u0nto8
+transfer | 2026-07-01 | 600.00 GBP | from=current | to=exchange | to_amount=814.13 USDT | src=claude | id=j1axl4
+transfer | 2026-07-01 | 500.00 GBP | from=current | to=broker | to_amount=678.44 USD | src=claude | id=g4yuov
+op | 2026-07-01 09:18 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=jx1rwp
+pnl | 2026-07-01 19:19 | +59.19 USDT | SOLUSDT perp | fee=1.50 USDT | acc=exchange | class=futures | src=import | id=s0oh6o
+op | 2026-07-02 08:12 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=4xhlr7
+op | 2026-07-02 12:29 | -7.53 GBP | meal deal | cat=eatout | acc=current | src=app | id=0i6kiu
+pnl | 2026-07-02 13:01 | +188.89 USDT | SOLUSDT perp | fee=1.83 USDT | acc=exchange | class=futures | src=import | id=v1wnxv
+trade | 2026-07-02 15:15 | BUY | NVDA | 2.37 | price=176.44 USD | fee=1.00 USD | acc=broker | class=stock | src=import | id=y6pl1a
+op | 2026-07-03 07:47 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=mn7aie
+op | 2026-07-03 20:22 | -36.98 GBP | dinner with the team | cat=eatout | acc=current | src=app | id=jssuhc
+op | 2026-07-04 | -11.99 GBP | Music subscription | cat=subs | acc=current | src=bank | id=ie8iyc
+op | 2026-07-04 08:09 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=rxzc3d
+trade | 2026-07-04 13:19 | BUY | ETH | 0.1629 | price=3759.56 USDT | fee=0.61 USDT | acc=exchange | class=crypto | src=import | id=t5cwe3
+op | 2026-07-04 19:10 | -24.45 GBP | dinner with the team | cat=eatout | acc=current | src=app | id=tb1s6w
+op | 2026-07-04 20:01 | -21.13 GBP | comedy night | cat=fun | acc=current | src=app | id=4w67fs
+op | 2026-07-05 17:26 | -24.84 GBP | books | cat=shopping | acc=current | src=app | id=nd6jc3
+rate | 2026-07-06 | USD/GBP=0.7355 | src=claude
+rate | 2026-07-06 | USDT/GBP=0.7357 | src=claude
+op | 2026-07-06 | -37.94 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=snjx2o
+op | 2026-07-06 08:32 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=i0zkze
+op | 2026-07-06 13:02 | -9.04 GBP | noodles | cat=eatout | acc=current | src=app | id=rysbko
+pnl | 2026-07-07 13:22 | +202.01 USDT | SOLUSDT perp | fee=2.19 USDT | acc=exchange | class=futures | src=import | id=a31569
+op | 2026-07-08 08:03 | -3.60 GBP | flat white | cat=coffee | acc=current | src=app | id=18xfzz
+pnl | 2026-07-08 08:43 | -23.58 USDT | ETHUSDT perp | fee=4.90 USDT | acc=exchange | class=futures | src=import | id=zkp8fk
+op | 2026-07-08 12:32 | -11.42 GBP | pharmacy | cat=health | acc=current | src=app | id=01lazp
+op | 2026-07-08 18:21 | -8.87 GBP | groceries | cat=groceries | acc=current | src=app | id=g9nhjv
+op | 2026-07-09 08:47 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=e4hy9b
+op | 2026-07-09 12:29 | -60.57 GBP | headphones | cat=shopping | acc=current | src=app | id=t50gos
+op | 2026-07-09 13:13 | -9.48 GBP | noodles | cat=eatout | acc=current | src=app | id=dme8v5
+trade | 2026-07-10 18:52 | BUY | BTC | 0.00323 | price=115600.65 USDT | fee=0.37 USDT | acc=exchange | class=crypto | src=import | id=dman83
+op | 2026-07-10 19:14 | -25.14 GBP | dinner | cat=eatout | acc=current | src=app | id=cfj2iy
+op | 2026-07-11 | -10.99 GBP | Video streaming | cat=subs | acc=current | src=bank | id=3btplr
+op | 2026-07-11 12:25 | -48.24 GBP | groceries | cat=groceries | acc=current | src=app | id=gpzfj3
+op | 2026-07-12 | -52.40 GBP | Energy bill | cat=bills | acc=current | src=bank | id=yxiin8
+op | 2026-07-12 10:50 | -50.94 GBP | groceries | cat=groceries | acc=current | src=app | id=s7eci5
+rate | 2026-07-13 | USD/GBP=0.7285 | src=claude
+rate | 2026-07-13 | USDT/GBP=0.7287 | src=claude
+op | 2026-07-13 | -39.02 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=scwh9e
+op | 2026-07-13 08:40 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=yx7vpp
+op | 2026-07-13 18:39 | -4.91 GBP | pharmacy | cat=health | acc=current | src=app | id=hi14dg
+op | 2026-07-13 19:04 | -16.86 GBP | comedy night | cat=fun | acc=current | src=app | id=zddijs
+trade | 2026-07-13 23:26 | BUY | ETH | 0.0439 | price=3840.54 USDT | fee=0.17 USDT | acc=exchange | class=crypto | src=import | id=fryajk
+op | 2026-07-14 09:18 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=pz3arn
+pnl | 2026-07-15 09:21 | -22.64 USDT | ETHUSDT perp | fee=3.18 USDT | acc=exchange | class=futures | src=import | id=46kt90
+trade | 2026-07-16 19:50 | BUY | MSFT | 1.09 | price=505.13 USD | fee=1.00 USD | acc=broker | class=stock | src=import | id=k0qnkf
+op | 2026-07-17 19:03 | -18.00 GBP | comedy night | cat=fun | acc=current | src=app | id=652f51
+op | 2026-07-17 19:23 | -13.72 GBP | groceries | cat=groceries | acc=current | src=app | id=pwunfs
+op | 2026-07-18 18:49 | -20.10 GBP | pub | cat=fun | acc=current | src=app | id=ul7hy3
+op | 2026-07-19 | -9.99 GBP | News subscription | cat=subs | acc=current | src=bank | id=dhgt5t
+rate | 2026-07-20 | USD/GBP=0.7309 | src=claude
+rate | 2026-07-20 | USDT/GBP=0.7311 | src=claude
+op | 2026-07-20 | -18.00 GBP | Phone plan | cat=bills | acc=current | src=bank | id=p3xf3x
+op | 2026-07-20 | -33.64 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=6kr5q6
+op | 2026-07-21 08:48 | -3.60 GBP | flat white | cat=coffee | acc=current | src=app | id=pbc2vg
+trade | 2026-07-21 15:21 | SELL | BTC | 0.00292 | price=114917.30 USDT | fee=0.34 USDT | acc=exchange | class=crypto | src=import | id=w5utdm
+trade | 2026-07-22 14:30 | BUY | NVDA | 3.72 | price=168.92 USD | fee=1.00 USD | acc=broker | class=stock | src=import | id=m0t8m5
+pnl | 2026-07-22 16:16 | +134.20 USDT | BTCUSDT perp | fee=3.84 USDT | acc=exchange | class=futures | src=import | id=fjbe5f
+op | 2026-07-23 | -2.99 GBP | Cloud storage | cat=subs | acc=current | src=bank | id=kpjy8i
+op | 2026-07-23 07:53 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=xbnc7k
+op | 2026-07-23 12:16 | -6.66 GBP | lunch | cat=eatout | acc=current | src=app | id=2ofg6t
+pnl | 2026-07-23 18:41 | +60.62 USDT | SOLUSDT perp | fee=2.57 USDT | acc=exchange | class=futures | src=import | id=ixmzpx
+op | 2026-07-23 20:47 | -19.60 GBP | comedy night | cat=fun | acc=current | src=app | id=ktjpty
+op | 2026-07-24 19:03 | -29.86 GBP | dinner | cat=eatout | acc=current | src=app | id=hm65l4
+op | 2026-07-25 11:06 | -60.13 GBP | groceries | cat=groceries | acc=current | src=app | id=e0wvnv
+op | 2026-07-25 20:48 | -26.54 GBP | pizza | cat=eatout | acc=current | src=app | id=5wr6w9
+op | 2026-07-26 11:17 | -49.92 GBP | groceries | cat=groceries | acc=current | src=app | id=f4yxzo
+op | 2026-07-26 13:35 | -7.39 GBP | meal deal | cat=eatout | acc=current | src=app | id=409xk1
+rate | 2026-07-27 | USD/GBP=0.7264 | src=claude
+rate | 2026-07-27 | USDT/GBP=0.7266 | src=claude
+op | 2026-07-27 | -42.63 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=mgz416
+op | 2026-07-27 07:58 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=otxij5
+pnl | 2026-07-27 19:35 | -41.35 USDT | BTCUSDT perp | fee=3.43 USDT | acc=exchange | class=futures | src=import | id=r1cf5b
+op | 2026-07-27 19:36 | -16.03 GBP | groceries | cat=groceries | acc=current | src=app | id=jshife
+op | 2026-07-28 | +4180.00 GBP | Salary | cat=salary | acc=current | src=bank | id=szmitz
+op | 2026-07-28 09:16 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=cvut22
+transfer | 2026-07-29 | 500.00 GBP | from=current | to=savings | src=app | id=z83ekz
+trade | 2026-07-29 09:16 | BUY | BTC | 0.00427 | price=102942.28 USDT | fee=0.44 USDT | acc=exchange | class=crypto | src=import | id=4x5q4y
+op | 2026-07-29 12:53 | -8.01 GBP | lunch | cat=eatout | acc=current | src=app | id=6gtztq
+op | 2026-07-29 18:35 | -11.59 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=tg97cd
+trade | 2026-07-30 12:12 | BUY | SOL | 1.37 | price=246.60 USDT | fee=0.34 USDT | acc=exchange | class=crypto | src=import | id=d6jvao
+rate | 2026-07-31 | USD/GBP=0.7285 | src=claude
+rate | 2026-07-31 | USDT/GBP=0.7287 | src=claude
+rate | 2026-07-31 | BTC/GBP=74224.88 | src=claude
+rate | 2026-07-31 | ETH/GBP=2998.21 | src=claude
+rate | 2026-07-31 | SOL/GBP=182.56 | src=claude
+rate | 2026-07-31 | AAPL/GBP=157.09 | src=claude
+rate | 2026-07-31 | NVDA/GBP=120.36 | src=claude
+rate | 2026-07-31 | MSFT/GBP=356.33 | src=claude
+rate | 2026-07-31 | VOO/GBP=423.07 | src=claude
+op | 2026-07-31 08:25 | -3.60 GBP | flat white | cat=coffee | acc=current | src=app | id=0vsk33
+op | 2026-07-31 20:34 | -42.82 GBP | dinner | cat=eatout | acc=current | src=app | id=ailmyb
+op | 2026-07-31 | +25.73 GBP | Interest | cat=interest | acc=savings | src=bank | id=7j3fyq
+balance | 2026-07-31 | account=current | 4889.66 GBP | src=bank
+balance | 2026-07-31 | account=savings | 7654.61 GBP | src=bank
+op | 2026-08-01 | -1450.00 GBP | Rent | cat=rent | acc=current | src=bank | id=hhdxme
+op | 2026-08-01 | -128.00 GBP | Council tax | cat=bills | acc=current | src=bank | id=1vay4k
+op | 2026-08-01 | -49.00 GBP | Gym membership | cat=health | acc=current | src=bank | id=m8aumi
+op | 2026-08-01 20:10 | -36.42 GBP | curry | cat=eatout | acc=current | src=app | id=lwp921
+op | 2026-08-02 12:53 | -11.35 GBP | lunch | cat=eatout | acc=current | src=app | id=76bddf
+rate | 2026-08-03 | USD/GBP=0.7242 | src=claude
+rate | 2026-08-03 | USDT/GBP=0.7244 | src=claude
+op | 2026-08-03 | -35.58 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=1knau9
+transfer | 2026-08-03 | 500.00 GBP | from=current | to=exchange | to_amount=686.96 USDT | src=claude | id=cf9v42
+op | 2026-08-03 12:16 | -10.44 GBP | noodles | cat=eatout | acc=current | src=app | id=4mhvwb
+op | 2026-08-03 13:31 | -11.58 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=9vdjzk
+op | 2026-08-04 | -11.99 GBP | Music subscription | cat=subs | acc=current | src=bank | id=bilhyy
+op | 2026-08-05 09:27 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=pul8xs
+trade | 2026-08-06 10:59 | BUY | BTC | 0.00179 | price=109327.15 USDT | fee=0.20 USDT | acc=exchange | class=crypto | src=import | id=9hlms9
+trade | 2026-08-06 17:41 | BUY | VOO | 0.34 | price=592.08 USD | fee=1.00 USD | acc=broker | class=fund | src=import | id=hcwk8t
+op | 2026-08-07 08:43 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=k5u1oa
+pnl | 2026-08-07 08:43 | -107.17 USDT | SOLUSDT perp | fee=2.02 USDT | acc=exchange | class=futures | src=import | id=rnb7wp
+op | 2026-08-08 09:03 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=v08tm4
+op | 2026-08-08 12:53 | -46.58 GBP | groceries | cat=groceries | acc=current | src=app | id=bafxtg
+op | 2026-08-08 20:41 | -39.81 GBP | dinner with the team | cat=eatout | acc=current | src=app | id=frlfkk
+op | 2026-08-09 12:09 | -67.28 GBP | groceries | cat=groceries | acc=current | src=app | id=ibt0vx
+op | 2026-08-09 13:22 | -9.64 GBP | meal deal | cat=eatout | acc=current | src=app | id=pdp6bg
+trade | 2026-08-09 18:58 | BUY | ETH | 0.0324 | price=4351.05 USDT | fee=0.14 USDT | acc=exchange | class=crypto | src=import | id=3gs5zl
+rate | 2026-08-10 | USD/GBP=0.7284 | src=claude
+rate | 2026-08-10 | USDT/GBP=0.7286 | src=claude
+op | 2026-08-10 | -38.82 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=mclyc0
+pnl | 2026-08-10 14:10 | +91.84 USDT | ETHUSDT perp | fee=5.97 USDT | acc=exchange | class=futures | src=import | id=yyj1ep
+op | 2026-08-10 16:03 | -36.35 GBP | shirt | cat=shopping | acc=current | src=app | id=21ved6
+op | 2026-08-11 | -10.99 GBP | Video streaming | cat=subs | acc=current | src=bank | id=qav9yg
+op | 2026-08-11 07:40 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=h2s5cm
+pnl | 2026-08-11 20:54 | -159.25 USDT | ETHUSDT perp | fee=2.02 USDT | acc=exchange | class=futures | src=import | id=zbpukw
+op | 2026-08-12 | -52.40 GBP | Energy bill | cat=bills | acc=current | src=bank | id=ywh1sw
+op | 2026-08-12 08:27 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=2brg0q
+op | 2026-08-12 12:38 | -9.49 GBP | lunch | cat=eatout | acc=current | src=app | id=wgbmnh
+op | 2026-08-13 08:29 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=leq6iu
+op | 2026-08-13 13:34 | -9.62 GBP | meal deal | cat=eatout | acc=current | src=app | id=ksawqr
+op | 2026-08-14 08:57 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=esi8gk
+pnl | 2026-08-14 18:12 | +91.39 USDT | BTCUSDT perp | fee=4.45 USDT | acc=exchange | class=futures | src=import | id=8qsu1c
+op | 2026-08-14 19:48 | -25.79 GBP | curry | cat=eatout | acc=current | src=app | id=ooltd0
+op | 2026-08-16 12:27 | -50.99 GBP | groceries | cat=groceries | acc=current | src=app | id=16390b
+op | 2026-08-16 18:32 | -35.68 GBP | gig tickets | cat=fun | acc=current | src=app | id=oi8r89
+pnl | 2026-08-16 19:33 | +72.39 USDT | BTCUSDT perp | fee=5.43 USDT | acc=exchange | class=futures | src=import | id=89qz2z
+rate | 2026-08-17 | USD/GBP=0.7332 | src=claude
+rate | 2026-08-17 | USDT/GBP=0.7334 | src=claude
+op | 2026-08-17 | -38.22 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=suyvml
+op | 2026-08-17 12:38 | -8.88 GBP | lunch | cat=eatout | acc=current | src=app | id=u82rjw
+op | 2026-08-17 19:19 | -5.81 GBP | groceries | cat=groceries | acc=current | src=app | id=md0u27
+op | 2026-08-18 08:20 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=d2eaqk
+trade | 2026-08-18 17:51 | BUY | ETH | 0.0398 | price=3672.74 USDT | fee=0.15 USDT | acc=exchange | class=crypto | src=import | id=isnz2q
+op | 2026-08-19 | -9.99 GBP | News subscription | cat=subs | acc=current | src=bank | id=bk9znj
+op | 2026-08-20 | -18.00 GBP | Phone plan | cat=bills | acc=current | src=bank | id=yw8nza
+op | 2026-08-21 09:00 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=wp5nou
+op | 2026-08-21 16:35 | -14.83 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=86kjgm
+op | 2026-08-21 21:04 | -7.00 GBP | five-a-side football | cat=fun | acc=current | src=app | id=xhb8j1
+op | 2026-08-23 | -2.99 GBP | Cloud storage | cat=subs | acc=current | src=bank | id=3y46ek
+trade | 2026-08-23 09:36 | SELL | ETH | 0.1094 | price=3613.82 USDT | fee=0.40 USDT | acc=exchange | class=crypto | src=import | id=73ccjt
+op | 2026-08-23 13:32 | -10.06 GBP | lunch | cat=eatout | acc=current | src=app | id=fwlupi
+op | 2026-08-23 19:02 | -35.76 GBP | gig tickets | cat=fun | acc=current | src=app | id=ig0geu
+pnl | 2026-08-23 22:23 | -85.25 USDT | ETHUSDT perp | fee=4.80 USDT | acc=exchange | class=futures | src=import | id=g63x5k
+rate | 2026-08-24 | USD/GBP=0.7281 | src=claude
+rate | 2026-08-24 | USDT/GBP=0.7283 | src=claude
+op | 2026-08-24 | -40.37 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=zrhqj1
+op | 2026-08-24 08:07 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=i6qcxn
+op | 2026-08-24 12:36 | -6.51 GBP | meal deal | cat=eatout | acc=current | src=app | id=5bjt1n
+trade | 2026-08-24 17:07 | BUY | VOO | 0.36 | price=582.81 USD | fee=1.00 USD | acc=broker | class=fund | src=import | id=ky3hw1
+op | 2026-08-24 17:51 | -14.15 GBP | pharmacy | cat=health | acc=current | src=app | id=5v688b
+op | 2026-08-25 08:55 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=78kr25
+op | 2026-08-25 13:12 | -9.84 GBP | noodles | cat=eatout | acc=current | src=app | id=o0lhy8
+op | 2026-08-25 15:45 | -7.18 GBP | pharmacy | cat=health | acc=current | src=app | id=db6qy0
+op | 2026-08-26 09:11 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=28a8b5
+pnl | 2026-08-26 18:35 | +121.17 USDT | ETHUSDT perp | fee=6.13 USDT | acc=exchange | class=futures | src=import | id=5bhrd1
+op | 2026-08-27 08:33 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=u4l8xr
+op | 2026-08-28 | +4180.00 GBP | Salary | cat=salary | acc=current | src=bank | id=6zcrpd
+trade | 2026-08-28 20:57 | BUY | SOL | 0.73 | price=221.71 USDT | fee=0.16 USDT | acc=exchange | class=crypto | src=import | id=fy4570
+transfer | 2026-08-29 | 600.00 GBP | from=current | to=savings | src=app | id=5g08vg
+op | 2026-08-29 10:36 | -51.11 GBP | groceries | cat=groceries | acc=current | src=app | id=g289b0
+op | 2026-08-29 20:02 | -36.35 GBP | gig tickets | cat=fun | acc=current | src=app | id=c4tujz
+op | 2026-08-29 21:27 | -38.16 GBP | pizza | cat=eatout | acc=current | src=app | id=a74ojq
+pnl | 2026-08-29 21:41 | -34.29 USDT | SOLUSDT perp | fee=4.41 USDT | acc=exchange | class=futures | src=import | id=rjk53j
+op | 2026-08-30 11:40 | -62.21 GBP | groceries | cat=groceries | acc=current | src=app | id=yk0ehk
+rate | 2026-08-31 | USD/GBP=0.7288 | src=claude
+rate | 2026-08-31 | USDT/GBP=0.7290 | src=claude
+rate | 2026-08-31 | BTC/GBP=78451.71 | src=claude
+rate | 2026-08-31 | ETH/GBP=2907.90 | src=claude
+rate | 2026-08-31 | SOL/GBP=183.88 | src=claude
+rate | 2026-08-31 | AAPL/GBP=149.78 | src=claude
+rate | 2026-08-31 | NVDA/GBP=116.91 | src=claude
+rate | 2026-08-31 | MSFT/GBP=345.04 | src=claude
+rate | 2026-08-31 | VOO/GBP=422.84 | src=claude
+op | 2026-08-31 | -42.17 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=mu9udf
+op | 2026-08-31 08:21 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=7tk9or
+transfer | 2026-08-31 | 800.00 GBP | from=current | to=broker | to_amount=1092.21 USD | src=claude | id=kav1m4
+op | 2026-08-31 13:17 | -6.62 GBP | meal deal | cat=eatout | acc=current | src=app | id=ehsc4u
+pnl | 2026-08-31 13:39 | -57.87 USDT | ETHUSDT perp | fee=3.84 USDT | acc=exchange | class=futures | src=import | id=djpxvb
+op | 2026-08-31 | +27.70 GBP | Interest | cat=interest | acc=savings | src=bank | id=75n3ue
+balance | 2026-08-31 | account=current | 4473.85 GBP | src=bank
+balance | 2026-08-31 | account=savings | 8282.31 GBP | src=bank
+op | 2026-09-01 | -1450.00 GBP | Rent | cat=rent | acc=current | src=bank | id=xyc973
+op | 2026-09-01 | -128.00 GBP | Council tax | cat=bills | acc=current | src=bank | id=pd82oa
+op | 2026-09-01 | -49.00 GBP | Gym membership | cat=health | acc=current | src=bank | id=sp79ry
+op | 2026-09-01 15:24 | -5.81 GBP | pharmacy | cat=health | acc=current | src=app | id=t66c6b
+trade | 2026-09-01 17:25 | SELL | ETH | 0.1042 | price=4143.46 USDT | fee=0.43 USDT | acc=exchange | class=crypto | src=import | id=z3fh79
+op | 2026-09-03 12:45 | -8.41 GBP | noodles | cat=eatout | acc=current | src=app | id=ccezig
+op | 2026-09-04 | -11.99 GBP | Music subscription | cat=subs | acc=current | src=bank | id=2th4kx
+op | 2026-09-04 08:10 | -3.60 GBP | flat white | cat=coffee | acc=current | src=app | id=avo0jo
+op | 2026-09-04 20:28 | -7.00 GBP | five-a-side football | cat=fun | acc=current | src=app | id=jm76h2
+op | 2026-09-04 21:15 | -40.22 GBP | pizza | cat=eatout | acc=current | src=app | id=5b6s3x
+pnl | 2026-09-04 22:21 | -148.39 USDT | BTCUSDT perp | fee=4.20 USDT | acc=exchange | class=futures | src=import | id=f2bpew
+op | 2026-09-05 11:07 | -69.77 GBP | groceries | cat=groceries | acc=current | src=app | id=vd3a9b
+op | 2026-09-05 13:34 | -23.63 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=yb2amz
+op | 2026-09-06 10:44 | -58.62 GBP | groceries | cat=groceries | acc=current | src=app | id=18dnm2
+op | 2026-09-06 12:53 | -9.51 GBP | meal deal | cat=eatout | acc=current | src=app | id=x4f3s4
+rate | 2026-09-07 | USD/GBP=0.7211 | src=claude
+rate | 2026-09-07 | USDT/GBP=0.7213 | src=claude
+op | 2026-09-07 | -39.65 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=cy0uaq
+op | 2026-09-07 09:25 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=ygns2y
+op | 2026-09-08 08:14 | -3.60 GBP | flat white | cat=coffee | acc=current | src=app | id=guvs7q
+op | 2026-09-08 13:24 | -9.46 GBP | lunch | cat=eatout | acc=current | src=app | id=uqn2yv
+op | 2026-09-09 13:32 | -8.51 GBP | meal deal | cat=eatout | acc=current | src=app | id=ns8tnt
+op | 2026-09-09 19:08 | -14.37 GBP | cinema | cat=fun | acc=current | src=app | id=sh05ey
+op | 2026-09-10 13:13 | -7.94 GBP | noodles | cat=eatout | acc=current | src=app | id=ynnzvv
+op | 2026-09-11 | -10.99 GBP | Video streaming | cat=subs | acc=current | src=bank | id=g4an7z
+op | 2026-09-11 | +0.99 USD | Dividend MSFT | cat=dividends | acc=broker | src=import | id=8ns7oz
+op | 2026-09-11 19:28 | -52.76 GBP | gig tickets | cat=fun | acc=current | src=app | id=4z7trg
+op | 2026-09-11 20:05 | -35.88 GBP | curry | cat=eatout | acc=current | src=app | id=yfsrv1
+op | 2026-09-12 | -52.40 GBP | Energy bill | cat=bills | acc=current | src=bank | id=350k4o
+op | 2026-09-12 20:15 | -28.05 GBP | pub | cat=fun | acc=current | src=app | id=k6e0z6
+op | 2026-09-12 21:23 | -26.05 GBP | dinner with the team | cat=eatout | acc=current | src=app | id=9r9lvg
+op | 2026-09-13 12:53 | -7.64 GBP | meal deal | cat=eatout | acc=current | src=app | id=omcdfo
+op | 2026-09-13 16:59 | -19.07 GBP | books | cat=shopping | acc=current | src=app | id=0mbw22
+rate | 2026-09-14 | USD/GBP=0.7171 | src=claude
+rate | 2026-09-14 | USDT/GBP=0.7173 | src=claude
+op | 2026-09-14 | -42.97 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=zp6596
+pnl | 2026-09-14 08:33 | -123.08 USDT | SOLUSDT perp | fee=5.30 USDT | acc=exchange | class=futures | src=import | id=8tdaf9
+op | 2026-09-14 09:15 | -3.60 GBP | flat white | cat=coffee | acc=current | src=app | id=ys1fxm
+op | 2026-09-14 12:35 | -10.50 GBP | lunch | cat=eatout | acc=current | src=app | id=tktvw6
+op | 2026-09-14 18:29 | -14.52 GBP | groceries | cat=groceries | acc=current | src=app | id=affvka
+trade | 2026-09-15 09:37 | SELL | SOL | 0.67 | price=229.83 USDT | fee=0.15 USDT | acc=exchange | class=crypto | src=import | id=tugwtk
+op | 2026-09-15 13:16 | -8.48 GBP | lunch | cat=eatout | acc=current | src=app | id=0peo3z
+trade | 2026-09-15 18:05 | BUY | VOO | 0.67 | price=574.59 USD | fee=1.00 USD | acc=broker | class=fund | src=import | id=c4kd77
+op | 2026-09-15 19:27 | -14.61 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=yf4etr
+op | 2026-09-16 07:50 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=aypurb
+trade | 2026-09-16 09:02 | BUY | SOL | 1.42 | price=234.85 USDT | fee=0.33 USDT | acc=exchange | class=crypto | src=import | id=1w8hdy
+op | 2026-09-16 20:01 | -48.62 GBP | gig tickets | cat=fun | acc=current | src=app | id=8ep29y
+op | 2026-09-17 09:11 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=c6ld45
+op | 2026-09-17 13:21 | -10.14 GBP | lunch | cat=eatout | acc=current | src=app | id=bt31tq
+op | 2026-09-19 | -9.99 GBP | News subscription | cat=subs | acc=current | src=bank | id=4mewsk
+op | 2026-09-20 | -18.00 GBP | Phone plan | cat=bills | acc=current | src=bank | id=c29jlr
+op | 2026-09-20 10:38 | -43.85 GBP | groceries | cat=groceries | acc=current | src=app | id=t4nisj
+rate | 2026-09-21 | USD/GBP=0.7211 | src=claude
+rate | 2026-09-21 | USDT/GBP=0.7213 | src=claude
+op | 2026-09-21 | -39.97 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=b2dxr2
+op | 2026-09-21 09:28 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=ruhozt
+op | 2026-09-21 12:42 | -8.08 GBP | meal deal | cat=eatout | acc=current | src=app | id=3l5i7c
+trade | 2026-09-21 16:15 | SELL | ETH | 0.0559 | price=4097.00 USDT | fee=0.23 USDT | acc=exchange | class=crypto | src=import | id=b9dts9
+trade | 2026-09-21 18:57 | BUY | MSFT | 0.45 | price=467.33 USD | fee=1.00 USD | acc=broker | class=stock | src=import | id=9soq2m
+op | 2026-09-21 21:15 | -184.00 GBP | train to Amsterdam and back | cat=travel | acc=current | src=claude | id=s60fro
+op | 2026-09-22 08:37 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=kol5wh
+op | 2026-09-22 12:44 | -11.38 GBP | noodles | cat=eatout | acc=current | src=app | id=uur62o
+pnl | 2026-09-22 13:37 | +224.74 USDT | ETHUSDT perp | fee=4.29 USDT | acc=exchange | class=futures | src=import | id=lig4oa
+op | 2026-09-23 | -2.99 GBP | Cloud storage | cat=subs | acc=current | src=bank | id=a5i0nm
+trade | 2026-09-23 08:53 | SELL | BTC | 0.00345 | price=88778.80 USDT | fee=0.31 USDT | acc=exchange | class=crypto | src=import | id=ellm4v
+op | 2026-09-23 13:07 | -9.28 GBP | lunch | cat=eatout | acc=current | src=app | id=jls5hy
+op | 2026-09-24 09:20 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=rpaxny
+op | 2026-09-24 12:26 | -10.53 GBP | lunch | cat=eatout | acc=current | src=app | id=jfdbo0
+trade | 2026-09-24 21:12 | BUY | SOL | 1.34 | price=240.36 USDT | fee=0.32 USDT | acc=exchange | class=crypto | src=import | id=jfsz5i
+op | 2026-09-25 09:29 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=537mt4
+op | 2026-09-26 18:28 | -19.94 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=txugve
+op | 2026-09-27 11:01 | -44.94 GBP | groceries | cat=groceries | acc=current | src=app | id=0tjx9z
+op | 2026-09-27 19:27 | -7.00 GBP | five-a-side football | cat=fun | acc=current | src=app | id=182ujs
+rate | 2026-09-28 | USD/GBP=0.7295 | src=claude
+rate | 2026-09-28 | USDT/GBP=0.7297 | src=claude
+op | 2026-09-28 | -40.46 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=dlxivr
+op | 2026-09-28 | +4180.00 GBP | Salary | cat=salary | acc=current | src=bank | id=z2k1ou
+op | 2026-09-28 12:45 | -8.88 GBP | lunch | cat=eatout | acc=current | src=app | id=wr8ud6
+op | 2026-09-28 15:57 | -9.22 GBP | pharmacy | cat=health | acc=current | src=app | id=87q4o1
+trade | 2026-09-28 16:36 | BUY | AAPL | 1.71 | price=197.10 USD | fee=1.00 USD | acc=broker | class=stock | src=import | id=nm0e45
+op | 2026-09-28 20:09 | -15.80 GBP | snacks | cat=groceries | acc=current | src=app | id=ba6348
+op | 2026-09-28 20:30 | -264.00 GBP | hotel in Amsterdam, 2 nights | cat=travel | acc=current | src=claude | id=o6a8o0
+trade | 2026-09-28 22:23 | SELL | ETH | 0.0164 | price=3411.73 USDT | fee=0.06 USDT | acc=exchange | class=crypto | src=import | id=e1tp5g
+transfer | 2026-09-29 | 500.00 GBP | from=current | to=savings | src=app | id=oozuim
+op | 2026-09-29 17:55 | -52.85 GBP | headphones | cat=shopping | acc=current | src=app | id=1687hx
+op | 2026-09-29 20:34 | -7.00 GBP | five-a-side football | cat=fun | acc=current | src=app | id=5kbf99
+pnl | 2026-09-29 20:38 | -22.47 USDT | BTCUSDT perp | fee=2.44 USDT | acc=exchange | class=futures | src=import | id=9xutft
+rate | 2026-09-30 | USD/GBP=0.7302 | src=claude
+rate | 2026-09-30 | USDT/GBP=0.7304 | src=claude
+rate | 2026-09-30 | BTC/GBP=68115.52 | src=claude
+rate | 2026-09-30 | ETH/GBP=2494.01 | src=claude
+rate | 2026-09-30 | SOL/GBP=154.60 | src=claude
+rate | 2026-09-30 | AAPL/GBP=142.74 | src=claude
+rate | 2026-09-30 | NVDA/GBP=92.86 | src=claude
+rate | 2026-09-30 | MSFT/GBP=355.28 | src=claude
+rate | 2026-09-30 | VOO/GBP=410.10 | src=claude
+op | 2026-09-30 07:45 | -3.90 GBP | flat white | cat=coffee | acc=current | src=app | id=3uxglw
+op | 2026-09-30 | +2.38 USD | Dividend VOO | cat=dividends | acc=broker | src=import | id=s3r84x
+op | 2026-09-30 13:41 | -14.13 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=y2tsbo
+op | 2026-09-30 | +27.20 GBP | Interest | cat=interest | acc=savings | src=bank | id=ephv12
+balance | 2026-09-30 | account=current | 4966.54 GBP | src=bank
+balance | 2026-09-30 | account=savings | 8809.51 GBP | src=bank
+op | 2026-10-01 | -1450.00 GBP | Rent | cat=rent | acc=current | src=bank | id=qg09sl
+op | 2026-10-01 | -128.00 GBP | Council tax | cat=bills | acc=current | src=bank | id=el1fua
+op | 2026-10-01 | -49.00 GBP | Gym membership | cat=health | acc=current | src=bank | id=ynpq7u
+transfer | 2026-10-01 | 600.00 GBP | from=current | to=exchange | to_amount=817.92 USDT | src=claude | id=goprku
+transfer | 2026-10-01 | 400.00 GBP | from=current | to=broker | to_amount=545.28 USD | src=claude | id=pzeock
+op | 2026-10-01 20:04 | -6.43 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=by4jws
+pnl | 2026-10-01 21:40 | +97.50 USDT | BTCUSDT perp | fee=4.71 USDT | acc=exchange | class=futures | src=import | id=qr17sl
+op | 2026-10-02 19:05 | -34.12 GBP | dinner with the team | cat=eatout | acc=current | src=app | id=wuvbf1
+op | 2026-10-03 10:41 | -63.92 GBP | groceries | cat=groceries | acc=current | src=app | id=4y6unh
+op | 2026-10-04 | -11.99 GBP | Music subscription | cat=subs | acc=current | src=bank | id=amzkki
+op | 2026-10-04 12:27 | -10.43 GBP | lunch | cat=eatout | acc=current | src=app | id=obgdfo
+op | 2026-10-04 16:14 | -21.06 GBP | books | cat=shopping | acc=current | src=app | id=rrylk1
+trade | 2026-10-04 18:46 | SELL | BTC | 0.00145 | price=91824.96 USDT | fee=0.13 USDT | acc=exchange | class=crypto | src=import | id=6zzihe
+rate | 2026-10-05 | USD/GBP=0.7310 | src=claude
+rate | 2026-10-05 | USDT/GBP=0.7312 | src=claude
+op | 2026-10-05 | -33.90 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=ab8m65
+op | 2026-10-05 09:28 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=fkcsnl
+op | 2026-10-05 13:02 | -8.00 GBP | noodles | cat=eatout | acc=current | src=app | id=cgmbr7
+op | 2026-10-06 09:18 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=mf7jjm
+op | 2026-10-06 12:55 | -7.15 GBP | lunch | cat=eatout | acc=current | src=app | id=zqoxiw
+pnl | 2026-10-07 12:23 | -97.35 USDT | BTCUSDT perp | fee=1.38 USDT | acc=exchange | class=futures | src=import | id=8co4cd
+op | 2026-10-08 09:22 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=moj4ve
+op | 2026-10-08 13:07 | -7.98 GBP | lunch | cat=eatout | acc=current | src=app | id=q4b2bp
+op | 2026-10-08 16:30 | -50.73 GBP | headphones | cat=shopping | acc=current | src=app | id=j5zvp3
+pnl | 2026-10-08 19:03 | -84.91 USDT | BTCUSDT perp | fee=4.56 USDT | acc=exchange | class=futures | src=import | id=fzypci
+pnl | 2026-10-09 16:24 | +157.89 USDT | BTCUSDT perp | fee=5.83 USDT | acc=exchange | class=futures | src=import | id=bdfvnw
+op | 2026-10-09 19:02 | -10.45 GBP | groceries | cat=groceries | acc=current | src=app | id=1qcqxu
+op | 2026-10-10 20:24 | -35.79 GBP | curry | cat=eatout | acc=current | src=app | id=i3ryzn
+pnl | 2026-10-10 21:27 | -99.00 USDT | BTCUSDT perp | fee=4.86 USDT | acc=exchange | class=futures | src=import | id=2cdbaz
+op | 2026-10-11 | -10.99 GBP | Video streaming | cat=subs | acc=current | src=bank | id=zlvj7g
+trade | 2026-10-11 07:24 | SELL | BTC | 0.00181 | price=100838.16 USDT | fee=0.18 USDT | acc=exchange | class=crypto | src=import | id=z6g5en
+op | 2026-10-11 18:50 | -14.12 GBP | cinema | cat=fun | acc=current | src=app | id=ka85gh
+rate | 2026-10-12 | USD/GBP=0.7338 | src=claude
+rate | 2026-10-12 | USDT/GBP=0.7340 | src=claude
+op | 2026-10-12 | -52.40 GBP | Energy bill | cat=bills | acc=current | src=bank | id=v0vbqo
+op | 2026-10-12 | -32.60 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=qbc2sz
+trade | 2026-10-12 14:39 | BUY | NVDA | 2.17 | price=138.94 USD | fee=1.00 USD | acc=broker | class=stock | src=import | id=84l049
+op | 2026-10-12 20:10 | -14.50 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=un2eih
+op | 2026-10-13 09:24 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=4a6ldm
+op | 2026-10-13 12:52 | -10.74 GBP | noodles | cat=eatout | acc=current | src=app | id=0cju39
+trade | 2026-10-13 20:46 | SELL | VOO | 0.60 | price=570.65 USD | fee=1.00 USD | acc=broker | class=fund | src=import | id=4asd1b
+trade | 2026-10-13 21:51 | BUY | ETH | 0.2607 | price=3279.04 USDT | fee=0.85 USDT | acc=exchange | class=crypto | src=import | id=8ui1fz
+op | 2026-10-14 08:29 | -3.40 GBP | flat white | cat=coffee | acc=current | src=app | id=kcfq3k
+op | 2026-10-14 12:50 | -10.55 GBP | noodles | cat=eatout | acc=current | src=app | id=hqkogl
+op | 2026-10-14 16:26 | -17.73 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=s8xwk9
+op | 2026-10-15 08:12 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=jarbx3
+trade | 2026-10-15 10:42 | SELL | ETH | 0.1512 | price=3092.35 USDT | fee=0.47 USDT | acc=exchange | class=crypto | src=import | id=2xtgkf
+op | 2026-10-15 18:09 | -14.48 GBP | snacks | cat=groceries | acc=current | src=app | id=dhssvd
+rate | 2026-10-16 | EUR/GBP=0.8642 | src=claude
+op | 2026-10-16 19:30 | -12.40 EUR | tram | cat=travel | acc=current | src=app | id=c2r31n
+op | 2026-10-16 21:00 | -56.00 EUR | dinner | cat=travel | acc=current | src=app | id=rv6b8g
+rate | 2026-10-17 | EUR/GBP=0.8648 | src=claude
+op | 2026-10-17 09:30 | -14.50 EUR | breakfast | cat=travel | acc=current | src=app | id=glmuw6
+op | 2026-10-17 11:00 | -25.00 EUR | museum | cat=travel | acc=current | src=app | id=gybap6
+op | 2026-10-17 13:30 | -19.80 EUR | lunch | cat=travel | acc=current | src=app | id=kquhbv
+op | 2026-10-17 15:00 | -14.00 EUR | bike rental | cat=travel | acc=current | src=app | id=8u3ory
+op | 2026-10-17 20:30 | -72.00 EUR | dinner | cat=travel | acc=current | src=app | id=ba296r
+rate | 2026-10-18 | EUR/GBP=0.8651 | src=claude
+op | 2026-10-18 10:00 | -11.50 EUR | coffee and pastry | cat=travel | acc=current | src=app | id=zmed9b
+op | 2026-10-18 12:30 | -33.00 EUR | souvenirs | cat=travel | acc=current | src=app | id=zvcbxm
+op | 2026-10-18 14:00 | -16.90 EUR | lunch | cat=travel | acc=current | src=app | id=ai2zew
+rate | 2026-10-19 | USD/GBP=0.7399 | src=claude
+rate | 2026-10-19 | USDT/GBP=0.7401 | src=claude
+op | 2026-10-19 | -9.99 GBP | News subscription | cat=subs | acc=current | src=bank | id=6kuzbk
+op | 2026-10-19 | -42.44 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=0q2fmb
+op | 2026-10-19 09:01 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=pgd52f
+op | 2026-10-19 13:30 | -8.89 GBP | lunch | cat=eatout | acc=current | src=app | id=b2na46
+op | 2026-10-19 18:52 | -13.71 GBP | groceries | cat=groceries | acc=current | src=app | id=4ejhc5
+op | 2026-10-20 | -18.00 GBP | Phone plan | cat=bills | acc=current | src=bank | id=hwtt0g
+op | 2026-10-20 08:39 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=y8oikb
+pnl | 2026-10-20 15:26 | -60.13 USDT | BTCUSDT perp | fee=2.53 USDT | acc=exchange | class=futures | src=import | id=fo3sq5
+op | 2026-10-21 13:34 | -10.31 GBP | meal deal | cat=eatout | acc=current | src=app | id=zvnbsn
+trade | 2026-10-21 17:38 | BUY | AAPL | 1.58 | price=224.30 USD | fee=1.00 USD | acc=broker | class=stock | src=import | id=tllbbx
+op | 2026-10-21 20:32 | -15.38 GBP | comedy night | cat=fun | acc=current | src=app | id=3r3ygk
+op | 2026-10-22 08:33 | -3.40 GBP | flat white | cat=coffee | acc=current | src=app | id=i2mfoc
+op | 2026-10-22 12:25 | -9.86 GBP | meal deal | cat=eatout | acc=current | src=app | id=dw625f
+op | 2026-10-23 | -2.99 GBP | Cloud storage | cat=subs | acc=current | src=bank | id=t7tv34
+op | 2026-10-23 09:25 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=7jtm7c
+op | 2026-10-23 15:10 | -9.22 GBP | pharmacy | cat=health | acc=current | src=app | id=94m037
+op | 2026-10-23 21:25 | -44.74 GBP | pizza | cat=eatout | acc=current | src=app | id=3ociql
+trade | 2026-10-25 07:32 | BUY | ETH | 0.1626 | price=3261.23 USDT | fee=0.53 USDT | acc=exchange | class=crypto | src=import | id=8x40ev
+op | 2026-10-25 10:39 | -44.10 GBP | groceries | cat=groceries | acc=current | src=app | id=jq73gn
+rate | 2026-10-26 | USD/GBP=0.7466 | src=claude
+rate | 2026-10-26 | USDT/GBP=0.7468 | src=claude
+op | 2026-10-26 | -42.02 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=fyk041
+op | 2026-10-26 08:23 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=2jac97
+op | 2026-10-26 20:17 | -7.00 GBP | five-a-side football | cat=fun | acc=current | src=app | id=h6un5b
+op | 2026-10-27 07:49 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=8xktmz
+op | 2026-10-27 13:12 | -7.05 GBP | lunch | cat=eatout | acc=current | src=app | id=we2ip3
+pnl | 2026-10-27 13:26 | -88.15 USDT | BTCUSDT perp | fee=1.32 USDT | acc=exchange | class=futures | src=import | id=de1apx
+op | 2026-10-27 18:12 | -12.62 GBP | groceries | cat=groceries | acc=current | src=app | id=c248d9
+trade | 2026-10-27 20:29 | BUY | ETH | 0.1705 | price=3151.11 USDT | fee=0.54 USDT | acc=exchange | class=crypto | src=import | id=3juz5a
+op | 2026-10-28 | +4180.00 GBP | Salary | cat=salary | acc=current | src=bank | id=xxj4jp
+op | 2026-10-28 12:15 | -7.66 GBP | lunch | cat=eatout | acc=current | src=app | id=o60jbl
+pnl | 2026-10-28 14:03 | +184.04 USDT | BTCUSDT perp | fee=1.48 USDT | acc=exchange | class=futures | src=import | id=uzn2t6
+op | 2026-10-28 20:12 | -15.78 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=iydoub
+op | 2026-10-28 21:42 | -36.44 GBP | gig tickets | cat=fun | acc=current | src=app | id=b9h2m4
+transfer | 2026-10-29 | 500.00 GBP | from=current | to=savings | src=app | id=a1h2vl
+op | 2026-10-29 13:34 | -10.35 GBP | lunch | cat=eatout | acc=current | src=app | id=5es4sk
+op | 2026-10-29 18:32 | -10.86 GBP | groceries | cat=groceries | acc=current | src=app | id=1g25nd
+trade | 2026-10-29 22:26 | SELL | ETH | 0.1230 | price=3170.77 USDT | fee=0.39 USDT | acc=exchange | class=crypto | src=import | id=1yq5io
+op | 2026-10-30 21:19 | -26.45 GBP | curry | cat=eatout | acc=current | src=app | id=z2wrif
+op | 2026-10-30 21:26 | -16.47 GBP | cinema | cat=fun | acc=current | src=app | id=npc43c
+rate | 2026-10-31 | USD/GBP=0.7518 | src=claude
+rate | 2026-10-31 | USDT/GBP=0.7520 | src=claude
+rate | 2026-10-31 | BTC/GBP=87827.40 | src=claude
+rate | 2026-10-31 | ETH/GBP=2468.45 | src=claude
+rate | 2026-10-31 | SOL/GBP=148.28 | src=claude
+rate | 2026-10-31 | AAPL/GBP=172.57 | src=claude
+rate | 2026-10-31 | NVDA/GBP=129.29 | src=claude
+rate | 2026-10-31 | MSFT/GBP=354.83 | src=claude
+rate | 2026-10-31 | VOO/GBP=440.77 | src=claude
+op | 2026-10-31 07:45 | -3.60 GBP | flat white | cat=coffee | acc=current | src=app | id=100qh4
+op | 2026-10-31 11:45 | -68.93 GBP | groceries | cat=groceries | acc=current | src=app | id=8q3s9w
+op | 2026-10-31 | +24.32 GBP | Interest | cat=interest | acc=savings | src=bank | id=ayslnp
+balance | 2026-10-31 | account=current | 4763.12 GBP | src=bank
+balance | 2026-10-31 | account=savings | 9333.83 GBP | src=bank
+op | 2026-11-01 | -1450.00 GBP | Rent | cat=rent | acc=current | src=bank | id=eh52lj
+op | 2026-11-01 | -128.00 GBP | Council tax | cat=bills | acc=current | src=bank | id=mtsmas
+op | 2026-11-01 | -49.00 GBP | Gym membership | cat=health | acc=current | src=bank | id=e2awzg
+op | 2026-11-01 12:58 | -11.22 GBP | kitchen stuff | cat=shopping | acc=current | src=app | id=dqyvqv
+op | 2026-11-01 20:09 | -7.00 GBP | five-a-side football | cat=fun | acc=current | src=app | id=3m62wh
+rate | 2026-11-02 | USD/GBP=0.7514 | src=claude
+rate | 2026-11-02 | USDT/GBP=0.7516 | src=claude
+op | 2026-11-02 | -33.90 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=2g3grk
+trade | 2026-11-02 11:42 | SELL | BTC | 0.00048 | price=117938.62 USDT | fee=0.06 USDT | acc=exchange | class=crypto | src=import | id=66vxm7
+op | 2026-11-04 | -11.99 GBP | Music subscription | cat=subs | acc=current | src=bank | id=psenca
+trade | 2026-11-04 17:32 | BUY | BTC | 0.00278 | price=110150.25 USDT | fee=0.31 USDT | acc=exchange | class=crypto | src=import | id=zwgvo7
+op | 2026-11-05 12:23 | -6.74 GBP | meal deal | cat=eatout | acc=current | src=app | id=e5lkck
+trade | 2026-11-05 18:46 | BUY | VOO | 0.38 | price=577.74 USD | fee=1.00 USD | acc=broker | class=fund | src=import | id=q8y6tt
+pnl | 2026-11-05 22:35 | -30.43 USDT | BTCUSDT perp | fee=2.76 USDT | acc=exchange | class=futures | src=import | id=mx2ht3
+op | 2026-11-06 07:42 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=yza3st
+trade | 2026-11-07 11:22 | BUY | ETH | 0.0580 | price=3470.66 USDT | fee=0.20 USDT | acc=exchange | class=crypto | src=import | id=p4z6uj
+op | 2026-11-07 19:34 | -40.68 GBP | dinner | cat=eatout | acc=current | src=app | id=aqlm6o
+op | 2026-11-08 11:11 | -53.45 GBP | groceries | cat=groceries | acc=current | src=app | id=jljva2
+op | 2026-11-08 14:41 | -40.40 GBP | shirt | cat=shopping | acc=current | src=app | id=rv5vyi
+rate | 2026-11-09 | USD/GBP=0.7503 | src=claude
+rate | 2026-11-09 | USDT/GBP=0.7505 | src=claude
+op | 2026-11-09 | -31.70 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=1tlkfj
+op | 2026-11-09 09:07 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=wbb7zc
+op | 2026-11-09 19:08 | -36.70 GBP | gig tickets | cat=fun | acc=current | src=app | id=63gav4
+trade | 2026-11-09 19:41 | SELL | BTC | 0.00130 | price=114570.76 USDT | fee=0.15 USDT | acc=exchange | class=crypto | src=import | id=tjpyyo
+op | 2026-11-10 09:29 | -3.40 GBP | coffee | cat=coffee | acc=current | src=app | id=v1lxta
+op | 2026-11-11 | -10.99 GBP | Video streaming | cat=subs | acc=current | src=bank | id=ii2t0k
+op | 2026-11-11 08:07 | -3.90 GBP | flat white | cat=coffee | acc=current | src=app | id=brpoty
+trade | 2026-11-11 18:51 | SELL | AAPL | 2.72 | price=221.67 USD | fee=1.00 USD | acc=broker | class=stock | src=import | id=i9xdva
+op | 2026-11-11 20:01 | -11.24 GBP | snacks | cat=groceries | acc=current | src=app | id=t3sfko
+op | 2026-11-12 | -52.40 GBP | Energy bill | cat=bills | acc=current | src=bank | id=qu0aar
+pnl | 2026-11-12 13:36 | +226.09 USDT | BTCUSDT perp | fee=4.66 USDT | acc=exchange | class=futures | src=import | id=7a4umh
+op | 2026-11-13 08:27 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=d7j9nt
+op | 2026-11-13 | +0.15 USD | Dividend AAPL | cat=dividends | acc=broker | src=import | id=ukdod6
+op | 2026-11-13 20:22 | -13.24 GBP | snacks | cat=groceries | acc=current | src=app | id=dj1383
+op | 2026-11-14 09:01 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=xm15d5
+pnl | 2026-11-14 12:20 | +23.63 USDT | BTCUSDT perp | fee=1.57 USDT | acc=exchange | class=futures | src=import | id=d3edc7
+trade | 2026-11-14 15:50 | SELL | BTC | 0.00094 | price=111650.42 USDT | fee=0.10 USDT | acc=exchange | class=crypto | src=import | id=2yzkfr
+rate | 2026-11-16 | USD/GBP=0.7504 | src=claude
+rate | 2026-11-16 | USDT/GBP=0.7506 | src=claude
+op | 2026-11-16 | -32.97 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=dyvvb7
+trade | 2026-11-16 08:23 | SELL | SOL | 2.32 | price=164.80 USDT | fee=0.38 USDT | acc=exchange | class=crypto | src=import | id=yvjdz0
+op | 2026-11-16 12:32 | -9.19 GBP | lunch | cat=eatout | acc=current | src=app | id=zf91gi
+pnl | 2026-11-16 14:50 | +175.44 USDT | SOLUSDT perp | fee=1.64 USDT | acc=exchange | class=futures | src=import | id=c3nrlx
+op | 2026-11-18 12:19 | -8.96 GBP | meal deal | cat=eatout | acc=current | src=app | id=lbm64j
+op | 2026-11-19 | -9.99 GBP | News subscription | cat=subs | acc=current | src=bank | id=xwx70o
+op | 2026-11-19 07:49 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=7f281y
+op | 2026-11-19 15:04 | -52.17 GBP | headphones | cat=shopping | acc=current | src=app | id=0lhfgf
+pnl | 2026-11-19 15:24 | +23.15 USDT | BTCUSDT perp | fee=2.09 USDT | acc=exchange | class=futures | src=import | id=ivhigj
+op | 2026-11-19 20:27 | -13.61 GBP | groceries | cat=groceries | acc=current | src=app | id=glua0n
+op | 2026-11-20 | -18.00 GBP | Phone plan | cat=bills | acc=current | src=bank | id=pa0m6e
+op | 2026-11-20 20:48 | -38.04 GBP | pizza | cat=eatout | acc=current | src=app | id=db2viq
+op | 2026-11-22 12:41 | -61.27 GBP | groceries | cat=groceries | acc=current | src=app | id=2ikrjl
+op | 2026-11-22 19:45 | -21.31 GBP | comedy night | cat=fun | acc=current | src=app | id=a4g3mt
+rate | 2026-11-23 | USD/GBP=0.7538 | src=claude
+rate | 2026-11-23 | USDT/GBP=0.7540 | src=claude
+op | 2026-11-23 | -2.99 GBP | Cloud storage | cat=subs | acc=current | src=bank | id=25p69f
+op | 2026-11-23 | -38.19 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=asqttk
+op | 2026-11-23 13:03 | -10.55 GBP | meal deal | cat=eatout | acc=current | src=app | id=864bok
+op | 2026-11-24 08:47 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=6bxnws
+op | 2026-11-24 12:31 | -9.84 GBP | lunch | cat=eatout | acc=current | src=app | id=5qry3u
+trade | 2026-11-25 17:23 | BUY | ETH | 0.1697 | price=3228.97 USDT | fee=0.55 USDT | acc=exchange | class=crypto | src=import | id=zz4jkf
+trade | 2026-11-25 20:56 | BUY | BTC | 0.00465 | price=98910.49 USDT | fee=0.46 USDT | acc=exchange | class=crypto | src=import | id=6uhaj1
+op | 2026-11-26 09:24 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=mmrdom
+op | 2026-11-26 12:28 | -9.36 GBP | noodles | cat=eatout | acc=current | src=app | id=440i24
+trade | 2026-11-26 17:13 | BUY | NVDA | 3.71 | price=171.04 USD | fee=1.00 USD | acc=broker | class=stock | src=import | id=1e75rn
+op | 2026-11-26 21:20 | -22.51 GBP | pub | cat=fun | acc=current | src=app | id=hhoxnw
+op | 2026-11-27 | +5680.00 GBP | Salary + bonus | cat=salary | acc=current | src=bank | id=kvserd
+op | 2026-11-27 07:51 | -3.90 GBP | coffee | cat=coffee | acc=current | src=app | id=57ivgd
+op | 2026-11-27 11:43 | -22.03 GBP | books | cat=shopping | acc=current | src=app | id=dzrp57
+op | 2026-11-27 13:29 | -15.54 GBP | pharmacy | cat=health | acc=current | src=app | id=0iy2dx
+op | 2026-11-27 21:19 | -30.44 GBP | dinner with the team | cat=eatout | acc=current | src=app | id=6zn99f
+transfer | 2026-11-28 | 1500.00 GBP | from=current | to=savings | src=app | id=23eah8
+op | 2026-11-28 14:21 | -40.64 GBP | shirt | cat=shopping | acc=current | src=app | id=0fy414
+op | 2026-11-28 18:19 | -5.39 GBP | pharmacy | cat=health | acc=current | src=app | id=5qgarp
+op | 2026-11-28 19:13 | -7.00 GBP | five-a-side football | cat=fun | acc=current | src=app | id=f7ec74
+op | 2026-11-28 20:24 | -33.05 GBP | dinner | cat=eatout | acc=current | src=app | id=lsprfh
+op | 2026-11-29 11:18 | -71.80 GBP | groceries | cat=groceries | acc=current | src=app | id=bjqsbu
+pnl | 2026-11-29 13:18 | -159.70 USDT | ETHUSDT perp | fee=2.22 USDT | acc=exchange | class=futures | src=import | id=gnob6d
+rate | 2026-11-30 | USD/GBP=0.7592 | src=claude
+rate | 2026-11-30 | USDT/GBP=0.7594 | src=claude
+rate | 2026-11-30 | BTC/GBP=79352.34 | src=claude
+rate | 2026-11-30 | ETH/GBP=2462.63 | src=claude
+rate | 2026-11-30 | SOL/GBP=115.86 | src=claude
+rate | 2026-11-30 | AAPL/GBP=183.81 | src=claude
+rate | 2026-11-30 | NVDA/GBP=133.31 | src=claude
+rate | 2026-11-30 | MSFT/GBP=356.32 | src=claude
+rate | 2026-11-30 | VOO/GBP=434.54 | src=claude
+op | 2026-11-30 | -35.93 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=xf6eeo
+transfer | 2026-11-30 | 800.00 GBP | from=current | to=exchange | to_amount=1048.47 USDT | src=claude | id=gagfcy
+transfer | 2026-11-30 | 500.00 GBP | from=current | to=broker | to_amount=655.30 USD | src=claude | id=gdzyby
+op | 2026-11-30 08:47 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=2keb31
+trade | 2026-11-30 17:39 | SELL | BTC | 0.00390 | price=104391.05 USDT | fee=0.41 USDT | acc=exchange | class=crypto | src=import | id=0t1ge6
+op | 2026-11-30 18:16 | -17.44 GBP | snacks | cat=groceries | acc=current | src=app | id=4nf569
+op | 2026-11-30 | +26.10 GBP | Interest | cat=interest | acc=savings | src=bank | id=x0g6od
+balance | 2026-11-30 | account=current | 4975.71 GBP | src=bank
+balance | 2026-11-30 | account=savings | 10859.93 GBP | src=bank
+op | 2026-12-01 | -1450.00 GBP | Rent | cat=rent | acc=current | src=bank | id=f8tvug
+op | 2026-12-01 | -128.00 GBP | Council tax | cat=bills | acc=current | src=bank | id=w9qaf7
+op | 2026-12-01 | -49.00 GBP | Gym membership | cat=health | acc=current | src=bank | id=670cod
+op | 2026-12-01 19:19 | -7.03 GBP | milk and fruit | cat=groceries | acc=current | src=app | id=mvq38n
+op | 2026-12-02 08:48 | -3.60 GBP | coffee | cat=coffee | acc=current | src=app | id=h95sy9
+op | 2026-12-02 19:54 | -6.68 GBP | groceries | cat=groceries | acc=current | src=app | id=u8xbbn
+op | 2026-12-03 08:43 | -3.75 GBP | coffee | cat=coffee | acc=current | src=app | id=2ddrpz
+op | 2026-12-04 | -11.99 GBP | Music subscription | cat=subs | acc=current | src=bank | id=4c4kms
+op | 2026-12-04 13:43 | -5.07 GBP | pharmacy | cat=health | acc=current | src=app | id=sr6dki
+trade | 2026-12-04 14:35 | BUY | SOL | 4.45 | price=149.83 USDT | fee=0.67 USDT | acc=exchange | class=crypto | src=import | id=q2m88t
+op | 2026-12-04 18:57 | -21.60 GBP | comedy night | cat=fun | acc=current | src=app | id=a6r5ox
+op | 2026-12-04 21:17 | -39.61 GBP | dinner with the team | cat=eatout | acc=current | src=app | id=jbsmwf
+op | 2026-12-06 10:56 | -59.09 GBP | groceries | cat=groceries | acc=current | src=app | id=mz1er9
+op | 2026-12-06 13:12 | -8.74 GBP | pharmacy | cat=health | acc=current | src=app | id=sz4zoi
+op | 2026-12-06 13:19 | -7.69 GBP | meal deal | cat=eatout | acc=current | src=app | id=4umruu
+op | 2026-12-06 16:59 | -15.61 GBP | books | cat=shopping | acc=current | src=app | id=bv83ge
+pnl | 2026-12-06 19:18 | -38.02 USDT | SOLUSDT perp | fee=4.06 USDT | acc=exchange | class=futures | src=import | id=tto91z
+rate | 2026-12-07 | USD/GBP=0.7580 | src=claude
+rate | 2026-12-07 | USDT/GBP=0.7582 | src=claude
+op | 2026-12-07 | -33.88 GBP | Tube and bus, last week | cat=transport | acc=current | src=bank | id=ixv4ro
+op | 2026-12-07 08:13 | -3.90 GBP | flat white | cat=coffee | acc=current | src=app | id=ljof09
+op | 2026-12-07 12:47 | -6.53 GBP | lunch | cat=eatout | acc=current | src=app | id=pis548
+op | 2026-12-08 08:05 | -3.75 GBP | flat white | cat=coffee | acc=current | src=app | id=g6ubmd
+op | 2026-12-08 12:50 | -8.95 GBP | meal deal | cat=eatout | acc=current | src=app | id=ncdwzq
+op | 2026-12-08 19:40 | -22.60 GBP | groceries | cat=groceries | acc=current | src=app | id=7fird3
+rate | 2026-12-08 | USD/GBP=0.7590 | src=claude
+rate | 2026-12-08 | USDT/GBP=0.7592 | src=claude
+rate | 2026-12-08 | BTC/GBP=69698.97 | src=claude
+rate | 2026-12-08 | ETH/GBP=2379.46 | src=claude
+rate | 2026-12-08 | SOL/GBP=103.60 | src=claude
+rate | 2026-12-08 | AAPL/GBP=178.21 | src=claude
+rate | 2026-12-08 | NVDA/GBP=134.27 | src=claude
+rate | 2026-12-08 | MSFT/GBP=375.86 | src=claude
+rate | 2026-12-08 | VOO/GBP=445.00 | src=claude
+rate | 2026-12-14 | USD/GBP=0.7574 | src=claude
+rate | 2026-12-14 | USDT/GBP=0.7576 | src=claude
+rate | 2026-12-21 | USD/GBP=0.7591 | src=claude
+rate | 2026-12-21 | USDT/GBP=0.7593 | src=claude
+rate | 2026-12-28 | USD/GBP=0.7539 | src=claude
+rate | 2026-12-28 | USDT/GBP=0.7541 | src=claude

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Find subscriptions in your bank statement: free, private CSV checker</title>
+  <meta name="description" content="Drop a bank statement CSV and see every repeating charge: monthly, weekly and yearly subscriptions with what each costs you a year. Worked out in your browser, the file never leaves your device.">
+  <link rel="canonical" href="https://ai-bookkeeping.fullist.dev/tools/find-subscriptions/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dce3ed">
+  <link rel="icon" type="image/png" sizes="32x32" href="/app/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/app/assets/apple-touch-icon.png">
+  <link rel="preload" href="/app/ui/fonts/fraunces-soft-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/app/ui/fonts/fraunces-soft-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app/ui/tokens.css">
+  <link rel="stylesheet" href="/app/ui/shell.css">
+  <link rel="stylesheet" href="/tools/_shared/tools.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { var t = JSON.parse(localStorage.getItem('fyf:theme') || '"light"'); if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the calculator</a>
+  <div class="tl-shell"><div class="tl-frame">
+
+    <header class="tl-bar">
+      <a class="tl-brand" href="/" aria-label="Fix your finances: open the dashboard"><img src="/app/assets/icon-192.png" alt="" width="32" height="32"><span>Fix your finances</span></a>
+      <nav class="tl-nav" aria-label="Main"><a href="/tools/">Free tools</a><a href="/">Dashboard</a></nav>
+      <div class="tl-bar__end">
+        <button class="tl-find" type="button" data-search aria-label="Search the tools" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="tl-find__text">Search tools</span><kbd class="tl-kbd" data-kbd>Ctrl K</kbd></button>
+        <a class="btn btn--primary btn--sm tl-dash" href="/">Open the dashboard</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="tl-work">
+        <div class="tl-left">
+          <nav class="tl-crumbs" aria-label="Breadcrumb" data-enter><ol><li><a href="/tools/">Free tools</a></li><li><a href="/tools/#spending">Spending</a></li></ol></nav>
+          <div class="tl-head">
+            <h1 class="tl-h1" data-enter>Find your subscriptions</h1>
+            <p class="tl-lede" data-enter style="--i:1">Drop a bank statement and see every charge that repeats, what each costs a year, and what you would save by cancelling.</p>
+            <div class="tl-head__side" data-enter style="--i:2">
+              <span class="tl-pill"><i aria-hidden="true"></i>Runs on this device</span>
+              <button type="button" class="btn btn--sm tl-save" data-star="find-subscriptions" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg><span>Save</span></button>
+            </div>
+          </div>
+          <section class="card tl-in" aria-labelledby="in-title" data-enter style="--i:3" data-inputs>
+            <div class="tl-in__head"><h2 class="tl-h2" id="in-title">Your statement</h2><label class="sr-only" for="f-cur">Currency</label><select class="input tl-cur" id="f-cur" data-currency></select></div>
+            <div class="tl-fields">
+      <label class="tl-drop" for="f-file" data-drop>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4.5M7.5 9 12 4.5 16.5 9"/><path d="M4.5 14.5v3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+        <b>Drop a CSV bank statement here</b>
+        <span>or tap to choose a file. It is read on this device only.</span>
+      </label>
+      <input class="sr-only" id="f-file" type="file" accept=".csv,.txt,text/csv,text/plain">
+      <div class="tl-row-actions"><button type="button" class="btn btn--sm" data-sample>Use the sample statement</button><p class="tl-note" data-file aria-live="polite"></p></div>
+      <div class="tl-fields tl-fields--2" data-map>
+        <div class="field"><label class="field__label" for="f-cd">Date column</label><select class="input" id="f-cd" data-col="date"></select></div>
+        <div class="field"><label class="field__label" for="f-ca">Amount column</label><select class="input" id="f-ca" data-col="amount"></select></div>
+        <div class="field tl-wide"><label class="field__label" for="f-cx">Description column</label><select class="input" id="f-cx" data-col="desc"></select></div>
+        
+  <div class="field tl-wide">
+    <span class="field__label" id="l-sign">Money you spend shows as</span>
+    <div class="tl-seg-wrap"><div class="seg" role="radiogroup" aria-labelledby="l-sign" data-seg="sign">
+      <span class="seg__thumb" aria-hidden="true"></span>
+      <button type="button" class="seg__btn" role="radio" data-v="-1" aria-checked="true">Negative</button><button type="button" class="seg__btn" role="radio" data-v="1" aria-checked="false">Positive</button>
+    </div></div>
+    <input type="hidden" data-k="sign" value="-1">
+  </div>
+      </div></div>
+          </section>
+        </div>
+        <div class="tl-out">
+          <section class="tl-answer" aria-labelledby="ans-title" data-enter style="--i:2">
+            <img class="tl-answer__obj" src="/app/assets/obj-drive-320.webp" alt="" width="320" height="320" data-enter style="--i:3">
+            <h2 class="sr-only" id="ans-title">The answer</h2>
+            <div class="tl-answer__body">
+              <p class="tl-big" data-big><span class="tl-minor">&nbsp;</span></p>
+              <p class="tl-mean" data-mean aria-live="polite">Working it out…</p>
+              <div class="tl-strip"><div class="tl-stat"><b data-s="month">&nbsp;</b><span>A month</span></div><div class="tl-stat"><b data-s="count">&nbsp;</b><span>Repeating charges</span></div><div class="tl-stat"><b data-s="save">&nbsp;</b><span>Ticked to cancel</span></div></div>
+            </div>
+            <div class="tl-answer__foot"><p class="tl-est">Found by matching the same payee, a similar amount and a steady gap between charges.</p><button type="button" class="tl-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><span>Copy result</span></button></div>
+          </section>
+
+      <section class="tl-card" data-reveal aria-labelledby="c-list"><div class="tl-card__head"><h3 class="tl-h3" id="c-list">Repeating charges</h3><span class="t-meta">Tick the ones you would cancel</span></div><div data-list></div></section>
+        </div>
+      </div>
+      <details class="tl-how" data-reveal>
+        <summary><h2 class="tl-h2">How this is calculated</h2></summary>
+        <div class="tl-how__body">
+      <p>The file is read by your browser with the FileReader API. Nothing is uploaded: you can switch off the internet and it still works.</p>
+      <ul>
+        <li>Each money-out line is reduced to its <b>payee</b>: numbers, card words and reference codes are removed, so “CARD PAYMENT TO STREAMLY 4029” and “STREAMLY” match.</li>
+        <li>A payee counts as a subscription when it was charged at least twice with <b>similar amounts</b> (within 12%) and a <b>steady gap</b>: about a week, a month, three months or a year. Weekly needs three charges.</li>
+        <li>The yearly cost is the usual amount times 52, 12, 4 or 1. Rent and loans repeat too: untick nothing, just read them as fixed costs.</li>
+      </ul>
+      <p>A statement covering three months or more finds monthly charges best. Yearly ones show up only in a statement longer than a year.</p></div>
+      </details>
+      <section class="tl-more" aria-labelledby="more-title">
+        <div class="tl-more__head"><h2 class="tl-h2" id="more-title">More free tools</h2><a href="/tools/">All 9 tools</a></div>
+        <div class="tl-more__grid">
+          <a class="tl-mini" href="/tools/if-nothing-changes/" data-reveal style="--i:0"><div><b>If nothing changes</b><span>Where your savings will be in 1, 3 and 5 years.</span></div><img src="/app/assets/obj-jar-320.webp" alt="" width="150" height="150"></a>
+          <a class="tl-mini" href="/tools/debt-payoff/" data-reveal style="--i:1"><div><b>Debt payoff planner</b><span>Avalanche or snowball: which clears your debts sooner.</span></div><img src="/app/assets/obj-book-320.webp" alt="" width="150" height="150"></a>
+          <a class="tl-mini" href="/tools/emergency-fund/" data-reveal style="--i:2"><div><b>Emergency fund</b><span>How big a cushion you need and when you will have it.</span></div><img src="/app/assets/obj-shield-320.webp" alt="" width="150" height="150"></a>
+        </div>
+      </section>
+
+      <div class="tl-track" data-reveal>
+        <p>Your money changes every day. The dashboard keeps these numbers live from your own Google Doc, with no sign-up.</p>
+        <a class="tl-quiet" href="/">Track this every day: the free dashboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </main>
+
+    <footer class="tl-foot">
+      <p>Everything here is worked out in your browser. Nothing you type or drop is sent anywhere.</p>
+      <p>Made by <a href="https://x.com/51bodila" rel="noopener">@51bodila</a>. Open source on <a href="https://github.com/51bodila/fix-your-finances" rel="noopener">GitHub</a>.</p>
+    </footer>
+  </div></div>
+  <script type="module">
+    import { boot } from '/tools/_shared/tools.js';
+    boot({ slug: 'find-subscriptions' });
+    import('/tools/find-subscriptions/tool.js').catch((err) => {
+      console.error(err);
+      const m = document.querySelector('[data-mean]');
+      if (m) m.textContent = 'This calculator could not load. Reload the page; if it keeps failing, your browser may be too old for it.';
+    });
+  </script>
+</body>
+</html>

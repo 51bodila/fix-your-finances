@@ -1,0 +1,822 @@
+# My Finances (written by Claude and the app, format: fix-your-finances FORMAT v1)
+profile | country=US | currency=USD | tax_country=US | tax_reserve=25% | name=Bodila | created=2026-06-01
+account | id=checking | name=Checking | type=bank | currency=USD
+account | id=savings | name=Savings | type=savings | currency=USD
+account | id=card | name=Debit card | type=card | currency=USD
+account | id=cash | name=Cash | type=cash | currency=USD
+account | id=exchange | name=Crypto exchange | type=exchange | currency=USDT
+category | id=rent | name=Rent | type=expense | limit=1850 | icon=🏠
+category | id=groceries | name=Groceries | type=expense | limit=520 | icon=🛒
+category | id=eatout | name=Eating out | type=expense | limit=260 | icon=🍜
+category | id=coffee | name=Coffee | type=expense | limit=70 | icon=☕
+category | id=transport | name=Transport | type=expense | limit=140 | icon=🚕
+category | id=subs | name=Subscriptions | type=expense | limit=60 | icon=📺
+category | id=health | name=Health | type=expense | limit=90 | icon=💊
+category | id=fun | name=Fun | type=expense | limit=150 | icon=🎬
+category | id=shopping | name=Shopping | type=expense | limit=180 | icon=👟
+category | id=travel | name=Travel | type=expense | icon=🌍
+category | id=gifts | name=Gifts | type=expense | icon=🎁
+category | id=client | name=Client work | type=income | icon=💼
+category | id=interest | name=Interest | type=income | icon=🏦
+category | id=refunds | name=Refunds | type=income | taxable=no | icon=🔁
+rule | match=coffee | category=coffee
+rule | match=latte | category=coffee
+rule | match=flat white | category=coffee
+rule | match=cold brew | category=coffee
+rule | match=groceries | category=groceries
+rule | match=farmers market | category=groceries
+rule | match=supermarket | category=groceries
+rule | match=lunch | category=eatout
+rule | match=dinner | category=eatout
+rule | match=brunch | category=eatout
+rule | match=takeout | category=eatout
+rule | match=subway | category=transport
+rule | match=taxi | category=transport
+rule | match=bus | category=transport
+rule | match=rent | category=rent
+rule | match=gym | category=health
+rule | match=pharmacy | category=health
+rule | match=cinema | category=fun
+rule | match=gift | category=gifts
+rule | match=flowers | category=gifts
+rule | match=refund | category=refunds
+rule | match=invoice | category=client
+rule | match=interest | category=interest
+goal | id=emergency | name=Emergency fund | target=10000 USD | acc=savings
+goal | id=trip | name=Japan trip | target=4000 USD | by=2027-05
+rate | 2026-06-01 | USDT/USD=1.00 | src=claude
+rate | 2026-06-01 | BTC/USD=104250.00 | src=claude
+rate | 2026-06-01 | ETH/USD=2520.10 | src=claude
+transfer | 2026-06-01 | 300.00 USD | from=checking | to=card | src=app | id=z2zc0h
+op | 2026-06-01 | -1850.00 USD | Rent for June | cat=rent | acc=checking | src=claude | id=8katk8
+op | 2026-06-01 09:56 | -5.75 USD | cappuccino | cat=coffee | acc=card | src=app | id=eh3vwd
+op | 2026-06-01 13:39 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=zjtujf
+op | 2026-06-01 18:36 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=ymuikr
+balance | 2026-06-01 | account=checking | 2650.00 USD | src=claude
+balance | 2026-06-01 | account=savings | 3350.00 USD | src=claude
+balance | 2026-06-01 | account=card | 928.45 USD | src=claude
+balance | 2026-06-01 | account=cash | 85.00 USD | src=claude
+op | 2026-06-02 08:12 | -9.60 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=w8kjl6
+op | 2026-06-02 08:29 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=w10qin
+op | 2026-06-02 18:48 | -22.16 USD | sunscreen | cat=health | acc=card | src=app | id=7vj4ah
+op | 2026-06-03 | -10.99 USD | music subscription | cat=subs | acc=card | src=import | id=s5266f
+op | 2026-06-04 10:02 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=xlm0lg
+op | 2026-06-04 19:24 | -10.94 USD | groceries | cat=groceries | acc=card | src=app | id=x1qfrg
+op | 2026-06-05 | -39.00 USD | gym membership | cat=health | acc=card | src=import | id=fxgxjq
+transfer | 2026-06-05 | 500.00 USD | from=checking | to=savings | src=claude | id=ra398t
+op | 2026-06-05 15:53 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=rrgfe3
+op | 2026-06-05 17:17 | -36.16 USD | kitchen stuff | cat=shopping | acc=card | src=app | id=4vmvw9
+op | 2026-06-05 19:53 | -54.29 USD | ramen | cat=eatout | acc=card | src=app | id=zey6b1
+op | 2026-06-06 11:27 | -4.49 USD | bike share | cat=transport | acc=card | src=claude | id=0zp204
+op | 2026-06-06 13:13 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=rvj2al
+op | 2026-06-06 21:05 | -47.05 USD | ramen | cat=eatout | acc=card | src=app | id=98kpfa
+op | 2026-06-07 10:07 | -78.91 USD | groceries | cat=groceries | acc=card | src=app | id=y4cwvo
+op | 2026-06-07 12:16 | -11.90 USD | tacos | cat=eatout | acc=card | src=app | id=76lwee
+rate | 2026-06-08 | USDT/USD=1.00 | src=claude
+rate | 2026-06-08 | BTC/USD=104250.00 | src=claude
+rate | 2026-06-08 | ETH/USD=2520.10 | src=claude
+op | 2026-06-08 09:20 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=qxlf5q
+op | 2026-06-08 17:37 | -17.31 USD | groceries | cat=groceries | acc=card | src=app | id=jm8ak2
+op | 2026-06-09 | -15.49 USD | video streaming | cat=subs | acc=card | src=import | id=tjfpvm
+op | 2026-06-09 08:52 | -5.25 USD | coffee | cat=coffee | acc=card | src=app | id=kc8awk
+op | 2026-06-09 12:36 | -15.72 USD | poke bowl | cat=eatout | acc=card | src=app | id=b0klid
+op | 2026-06-09 17:46 | -33.63 USD | snacks | cat=groceries | acc=card | src=app | id=zx0q11
+op | 2026-06-09 18:28 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=4ui4wx
+op | 2026-06-10 09:28 | -8.90 USD | coffee and croissant | cat=coffee | acc=card | src=claude | id=pkay6f
+op | 2026-06-10 12:38 | -14.41 USD | poke bowl | cat=eatout | acc=card | src=app | id=y92ai0
+op | 2026-06-10 16:23 | -29.70 USD | home stuff | cat=shopping | acc=card | src=app | id=t3z7kn
+transfer | 2026-06-10 | 1500.00 USD | from=checking | to=exchange | to_amount=1500.00 USDT | src=claude | id=5qmxxd
+rate | 2026-06-11 | USDT/USD=1.00 | src=claude
+rate | 2026-06-11 | BTC/USD=104250.00 | src=claude
+rate | 2026-06-11 | ETH/USD=2520.10 | src=claude
+trade | 2026-06-11 10:14 | BUY | BTC | 0.0100 | price=104250.00 USDT | fee=1.04 USDT | acc=exchange | src=import | id=xx23pi
+op | 2026-06-11 10:22 | -4.95 USD | coffee | cat=coffee | acc=card | src=app | id=urvkel
+op | 2026-06-11 12:12 | -13.15 USD | sandwich | cat=eatout | acc=card | src=app | id=v8wmf8
+op | 2026-06-11 12:18 | -14.32 USD | taxi | cat=transport | acc=card | src=app | id=ynslxe
+op | 2026-06-11 17:51 | -16.65 USD | groceries | cat=groceries | acc=card | src=app | id=k5cg86
+op | 2026-06-12 11:51 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=zl1w05
+op | 2026-06-13 08:27 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=oa4c7c
+op | 2026-06-13 09:49 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=hnikgj
+op | 2026-06-13 11:24 | -5.50 USD | cold brew | cat=coffee | acc=card | src=app | id=qvhs3k
+op | 2026-06-13 11:33 | -80.60 USD | groceries | cat=groceries | acc=card | src=app | id=b7jvp9
+op | 2026-06-13 16:20 | -48.00 USD | birthday gift | cat=gifts | acc=card | src=app | id=aft69d
+op | 2026-06-14 | -2.99 USD | cloud storage | cat=subs | acc=card | src=import | id=g2biqv
+op | 2026-06-14 10:17 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=95yevg
+op | 2026-06-14 15:40 | -33.19 USD | video game | cat=fun | acc=card | src=app | id=ibeyu8
+rate | 2026-06-15 | USDT/USD=1.00 | src=claude
+rate | 2026-06-15 | BTC/USD=104830.48 | src=claude
+rate | 2026-06-15 | ETH/USD=2533.27 | src=claude
+transfer | 2026-06-15 | 650.00 USD | from=checking | to=card | src=app | id=463mi1
+op | 2026-06-15 13:22 | -14.28 USD | tacos | cat=eatout | acc=card | src=app | id=jjjl59
+op | 2026-06-16 12:42 | -13.63 USD | salad | cat=eatout | acc=card | src=claude | id=xrv3z8
+op | 2026-06-16 18:46 | -10.53 USD | veggies | cat=groceries | acc=card | src=app | id=adfaen
+op | 2026-06-17 12:08 | +500.00 USD | Invoice 260601: usability test | cat=client | acc=checking | src=claude | id=mpq5jg
+op | 2026-06-17 13:03 | -11.81 USD | lunch | cat=eatout | acc=card | src=app | id=ij88kr
+op | 2026-06-17 13:20 | -12.63 USD | allergy pills | cat=health | acc=card | src=claude | id=n72k7q
+op | 2026-06-18 13:33 | -15.40 USD | sandwich | cat=eatout | acc=card | src=app | id=k100le
+op | 2026-06-19 09:16 | -14.77 USD | taxi | cat=transport | acc=card | src=app | id=4097yl
+op | 2026-06-19 09:29 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=35g8bi
+op | 2026-06-19 13:54 | +1723.22 USD | Invoice 260602: usability test | cat=client | acc=checking | src=claude | note=net of card processing fee | id=kzqhfr
+op | 2026-06-19 21:10 | -33.63 USD | burger and beer | cat=eatout | acc=card | src=app | id=d8ztvm
+op | 2026-06-20 | -15.00 USD | design tool subscription | cat=subs | acc=card | src=import | id=94muoa
+op | 2026-06-20 10:26 | -83.80 USD | weekly groceries | cat=groceries | acc=card | src=app | id=ghran3
+op | 2026-06-20 10:29 | -5.75 USD | latte | cat=coffee | acc=card | src=app | id=lcvsbs
+op | 2026-06-20 13:51 | -59.89 USD | concert tickets | cat=fun | acc=card | src=app | id=vmso6y
+op | 2026-06-21 | -83.80 USD | POS DEBIT GROCERY STORE | acc=card | src=bank | bank_id=pos21609327 | id=x4crve
+op | 2026-06-21 13:49 | -19.54 USD | plant | cat=shopping | acc=card | src=app | id=0bjpkw
+rate | 2026-06-22 | USDT/USD=1.00 | src=claude
+rate | 2026-06-22 | BTC/USD=103383.08 | src=claude
+rate | 2026-06-22 | ETH/USD=2454.64 | src=claude
+transfer | 2026-06-22 | 300.00 USD | from=checking | to=savings | goal=trip | src=claude | id=rzpl6z
+op | 2026-06-22 13:12 | -16.81 USD | sandwich | cat=eatout | acc=card | src=app | id=r10bk3
+op | 2026-06-23 11:25 | +1100.00 USD | Invoice 260603: settings screens | cat=client | acc=checking | src=claude | id=3r7apz
+op | 2026-06-23 12:11 | -12.97 USD | poke bowl | cat=eatout | acc=card | src=app | id=y5ti0s
+op | 2026-06-23 15:58 | -19.46 USD | taxi | cat=transport | acc=card | src=app | id=b85bq4
+op | 2026-06-23 16:41 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=r11ynm
+op | 2026-06-23 19:29 | -23.79 USD | snacks | cat=groceries | acc=card | src=app | id=ewg8ox
+rate | 2026-06-24 | USDT/USD=1.00 | src=claude
+rate | 2026-06-24 | BTC/USD=103880.00 | src=claude
+rate | 2026-06-24 | ETH/USD=2486.40 | src=claude
+op | 2026-06-24 08:37 | -6.25 USD | coffee | cat=coffee | acc=card | src=claude | id=sljmrg
+trade | 2026-06-24 19:02 | BUY | ETH | 0.1500 | price=2486.40 USDT | fee=0.37 USDT | acc=exchange | src=import | id=ysc9eg
+op | 2026-06-25 | -4.99 USD | news app | cat=subs | acc=card | src=import | id=ry9fpv
+op | 2026-06-25 12:29 | -13.12 USD | poke bowl | cat=eatout | acc=card | src=app | id=rf8u6r
+op | 2026-06-25 17:28 | +1450.00 USD | Invoice 260604: user research sprint | cat=client | acc=checking | src=claude | id=8oet5p
+op | 2026-06-25 20:16 | -18.00 USD | mini golf | cat=fun | acc=card | src=claude | id=vmij9k
+op | 2026-06-26 11:50 | -65.35 USD | jeans | cat=shopping | acc=card | src=app | id=brb4uf
+op | 2026-06-26 14:05 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=4aq9rs
+op | 2026-06-26 15:47 | -4.50 USD | coffee | cat=coffee | acc=card | src=app | id=yczxmx
+op | 2026-06-26 19:33 | -18.89 USD | taxi | cat=transport | acc=card | src=claude | id=f8tk4x
+op | 2026-06-26 19:59 | -17.87 USD | cinema | cat=fun | acc=card | src=app | id=713j9j
+op | 2026-06-27 18:09 | -6.63 USD | pharmacy | cat=health | acc=card | src=app | id=uop829
+op | 2026-06-28 11:37 | -66.53 USD | weekly groceries | cat=groceries | acc=card | src=app | id=hqugln
+op | 2026-06-28 12:28 | -22.88 USD | bagels | cat=eatout | acc=card | src=app | id=7t9cbj
+rate | 2026-06-29 | USDT/USD=1.00 | src=claude
+rate | 2026-06-29 | BTC/USD=106804.48 | src=claude
+rate | 2026-06-29 | ETH/USD=2543.28 | src=claude
+op | 2026-06-29 16:07 | +1075.00 USD | Invoice 260605: user research sprint | cat=client | acc=checking | src=claude | id=4rgmb3
+op | 2026-06-29 19:49 | -20.16 USD | groceries | cat=groceries | acc=card | src=app | id=x0l3w9
+rate | 2026-06-30 | USDT/USD=1.00 | src=claude
+rate | 2026-06-30 | BTC/USD=107900.00 | src=claude
+rate | 2026-06-30 | ETH/USD=2510.00 | src=claude
+op | 2026-06-30 13:14 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=70y55g
+op | 2026-06-30 16:23 | +1530.00 USD | Invoice 260606: settings screens | cat=client | acc=checking | src=claude | id=kxbpp4
+op | 2026-06-30 | +13.83 USD | INTEREST PAYMENT | cat=interest | acc=savings | src=bank | bank_id=int20260630 | id=i9n1y7
+balance | 2026-06-30 | account=checking | 7078.22 USD | src=bank
+balance | 2026-06-30 | account=savings | 4163.83 USD | src=bank
+balance | 2026-06-30 | account=card | 189.24 USD | src=bank
+transfer | 2026-07-01 | 1600.00 USD | from=checking | to=card | src=app | id=6fxvfb
+op | 2026-07-01 | -1850.00 USD | Rent for July | cat=rent | acc=checking | src=claude | id=17ichv
+op | 2026-07-01 09:55 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=j6fnfm
+op | 2026-07-01 15:04 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=ab8owa
+op | 2026-07-02 09:29 | -8.90 USD | coffee and croissant | cat=coffee | acc=card | src=claude | id=9ovyj2
+op | 2026-07-02 14:12 | -13.58 USD | taxi | cat=transport | acc=card | src=app | id=wls9mq
+op | 2026-07-02 18:12 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=d1ynic
+op | 2026-07-03 | -10.99 USD | music subscription | cat=subs | acc=card | src=import | id=dhtwct
+op | 2026-07-03 18:38 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=xxmggh
+op | 2026-07-03 18:54 | -23.39 USD | milk and bread | cat=groceries | acc=card | src=app | id=rfvxx4
+op | 2026-07-04 09:26 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=hf8rmu
+op | 2026-07-04 17:27 | -25.00 USD | museum | cat=fun | acc=card | src=app | id=auwseb
+op | 2026-07-04 19:20 | -59.11 USD | jeans | cat=shopping | acc=card | src=app | id=ps7003
+op | 2026-07-05 | -39.00 USD | gym membership | cat=health | acc=card | src=import | id=aj054k
+op | 2026-07-05 12:38 | -24.78 USD | brunch | cat=eatout | acc=card | src=app | id=85wmb2
+op | 2026-07-05 13:21 | -116.29 USD | groceries | cat=groceries | acc=card | src=app | id=kym0sy
+rate | 2026-07-06 | USDT/USD=1.00 | src=claude
+rate | 2026-07-06 | BTC/USD=109932.66 | src=claude
+rate | 2026-07-06 | ETH/USD=2865.10 | src=claude
+op | 2026-07-06 12:06 | -18.65 USD | kitchen stuff | cat=shopping | acc=card | src=app | id=sb3pqu
+op | 2026-07-06 12:15 | -12.51 USD | poke bowl | cat=eatout | acc=card | src=claude | id=gs9hwq
+transfer | 2026-07-06 | 450.00 USD | from=checking | to=savings | src=claude | id=qca5dk
+op | 2026-07-06 18:19 | -9.78 USD | groceries | cat=groceries | acc=card | src=app | id=jjcf7z
+op | 2026-07-06 19:10 | -2.90 USD | bus | cat=transport | acc=card | src=claude | id=l2fkx4
+op | 2026-07-07 09:54 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=0pz5yb
+op | 2026-07-07 10:40 | -5.75 USD | coffee | cat=coffee | acc=card | src=app | id=wkrk8p
+op | 2026-07-07 12:13 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=aeedze
+op | 2026-07-07 12:58 | -14.30 USD | lunch | cat=eatout | acc=card | src=app | id=jcdznv
+op | 2026-07-07 17:06 | +3450.00 USD | Invoice 260701: user research sprint | cat=client | acc=checking | src=claude | id=03kr6h
+op | 2026-07-07 19:38 | -18.00 USD | mini golf | cat=fun | acc=card | src=app | id=nm9e1m
+op | 2026-07-07 20:07 | -29.12 USD | fruit | cat=groceries | acc=card | src=app | id=cbqwtg
+op | 2026-07-08 | +3450.00 USD | ACH CREDIT CLIENT PAYMENT | acc=checking | src=bank | bank_id=pos40201059 | id=p1wiqk
+op | 2026-07-08 09:22 | -3.75 USD | oat latte | cat=coffee | acc=cash | src=app | id=79dzej
+op | 2026-07-08 12:50 | -17.66 USD | taxi | cat=transport | acc=card | src=app | id=ck2hnv
+transfer | 2026-07-08 | 900.00 USD | from=checking | to=exchange | to_amount=900.00 USDT | src=claude | id=bzghur
+rate | 2026-07-09 | USDT/USD=1.00 | src=claude
+rate | 2026-07-09 | BTC/USD=111820.00 | src=claude
+rate | 2026-07-09 | ETH/USD=3015.40 | src=claude
+op | 2026-07-09 | -15.49 USD | video streaming | cat=subs | acc=card | src=import | id=3ryr1q
+op | 2026-07-09 09:14 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=8wk997
+op | 2026-07-09 13:33 | -18.56 USD | poke bowl | cat=eatout | acc=card | src=app | id=hyas7x
+op | 2026-07-09 13:45 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=1xw3uz
+op | 2026-07-09 18:08 | -25.44 USD | veggies | cat=groceries | acc=card | src=app | id=ru86uq
+trade | 2026-07-09 21:15 | BUY | BTC | 0.0040 | price=111820.00 USDT | fee=0.45 USDT | acc=exchange | src=import | id=a9qv9l
+op | 2026-07-10 08:46 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=yci5al
+op | 2026-07-10 12:38 | -4.49 USD | bike share | cat=transport | acc=card | src=claude | id=3iwz5f
+op | 2026-07-10 18:05 | -94.00 USD | sneakers | cat=shopping | acc=card | src=app | id=23u1hz
+op | 2026-07-10 20:09 | -18.00 USD | mini golf | cat=fun | acc=card | src=app | id=6lglw3
+op | 2026-07-12 12:45 | -88.99 USD | weekly groceries | cat=groceries | acc=card | src=app | id=qu9tjb
+op | 2026-07-12 18:43 | -18.56 USD | t-shirt | cat=shopping | acc=card | src=app | id=i16qr2
+rate | 2026-07-13 | USDT/USD=1.00 | src=claude
+rate | 2026-07-13 | BTC/USD=111251.39 | src=claude
+rate | 2026-07-13 | ETH/USD=3169.69 | src=claude
+op | 2026-07-13 08:36 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=cl6tr7
+op | 2026-07-13 14:18 | -11.90 USD | pharmacy | cat=health | acc=card | src=app | id=p8uybp
+op | 2026-07-13 14:57 | -6.25 USD | oat latte | cat=coffee | acc=card | src=app | id=mepze0
+op | 2026-07-13 18:41 | -33.60 USD | bakery | cat=groceries | acc=card | src=app | id=dhgg7s
+op | 2026-07-13 19:06 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=la2m5s
+op | 2026-07-14 | -2.99 USD | cloud storage | cat=subs | acc=card | src=import | id=39upvr
+op | 2026-07-14 10:00 | -2.90 USD | subway | cat=transport | acc=card | src=claude | id=qqt5k5
+op | 2026-07-14 15:11 | -8.37 USD | vitamins | cat=health | acc=card | src=app | id=ulfg1o
+op | 2026-07-14 22:10 | -742.30 USD | flights to Lisbon | cat=travel | acc=card | src=claude | id=oqrqce
+transfer | 2026-07-15 | 300.00 USD | from=checking | to=card | src=app | id=hw58qc
+op | 2026-07-15 08:48 | -4.25 USD | latte | cat=coffee | acc=card | src=app | id=bojjoy
+op | 2026-07-15 14:40 | +1990.25 USD | Invoice 260702: user research sprint | cat=client | acc=checking | src=claude | note=net of card processing fee | id=cao47h
+op | 2026-07-16 09:42 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=5y07v9
+op | 2026-07-16 09:53 | -4.25 USD | cold brew | cat=coffee | acc=card | src=app | id=kbbvcy
+op | 2026-07-16 12:35 | -17.75 USD | lunch | cat=eatout | acc=card | src=app | id=i1q90d
+op | 2026-07-16 18:58 | -32.11 USD | fruit | cat=groceries | acc=card | src=app | id=p2uygk
+op | 2026-07-17 14:39 | -16.91 USD | sunscreen | cat=health | acc=card | src=app | id=jg5ynp
+op | 2026-07-17 16:08 | +2689.37 USD | Invoice 260703: icon set | cat=client | acc=checking | src=claude | note=net of card processing fee | id=mbjifw
+op | 2026-07-17 21:22 | -30.56 USD | dinner with friends | cat=eatout | acc=card | src=claude | id=qgaq08
+op | 2026-07-18 10:00 | -5.75 USD | coffee | cat=coffee | acc=cash | src=app | id=wwqc6o
+op | 2026-07-18 11:54 | -19.85 USD | books | cat=shopping | acc=card | src=app | id=4vdpw2
+op | 2026-07-18 14:57 | -7.06 USD | pharmacy | cat=health | acc=card | src=claude | id=wa26r8
+op | 2026-07-19 12:05 | -32.00 USD | flowers | cat=gifts | acc=cash | src=app | id=uwoary
+op | 2026-07-19 12:30 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=xsk8o5
+op | 2026-07-19 20:48 | -15.95 USD | cinema | cat=fun | acc=card | src=app | id=t5u91r
+rate | 2026-07-20 | USDT/USD=1.00 | src=claude
+rate | 2026-07-20 | BTC/USD=113587.93 | src=claude
+rate | 2026-07-20 | ETH/USD=3487.07 | src=claude
+op | 2026-07-20 | -15.00 USD | design tool subscription | cat=subs | acc=card | src=import | id=fovr52
+op | 2026-07-20 09:07 | -5.50 USD | coffee | cat=coffee | acc=card | src=claude | id=n5cxzl
+op | 2026-07-20 10:27 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=99i4bw
+op | 2026-07-20 11:59 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=53zh4u
+transfer | 2026-07-20 | 300.00 USD | from=checking | to=savings | goal=trip | src=claude | id=jl6tqr
+op | 2026-07-21 11:29 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=0gv9dz
+op | 2026-07-21 19:38 | -31.01 USD | veggies | cat=groceries | acc=card | src=app | id=ptfdkz
+op | 2026-07-22 09:18 | -8.90 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=d5v0yc
+op | 2026-07-22 09:18 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=7andkw
+op | 2026-07-22 11:30 | +94.00 USD | refund: returned sneakers | cat=refunds | acc=card | src=app | id=7p7kgg
+op | 2026-07-22 20:30 | -28.00 USD | climbing day pass | cat=fun | acc=card | src=app | id=tum5o5
+op | 2026-07-23 14:52 | -4.25 USD | latte | cat=coffee | acc=cash | src=claude | id=eajquo
+op | 2026-07-24 08:41 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=3osq95
+op | 2026-07-24 15:00 | -4.25 USD | flat white | cat=coffee | acc=card | src=app | id=bradp7
+op | 2026-07-25 | -4.99 USD | news app | cat=subs | acc=card | src=import | id=qer6y3
+op | 2026-07-25 09:44 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=kp1w14
+op | 2026-07-25 19:55 | -30.70 USD | pizza | cat=eatout | acc=card | src=app | id=8pz4lv
+op | 2026-07-26 09:40 | -9.25 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=s7k0sh
+op | 2026-07-26 12:07 | -24.03 USD | brunch | cat=eatout | acc=card | src=app | id=nuk4r6
+op | 2026-07-26 14:29 | -18.00 USD | mini golf | cat=fun | acc=card | src=claude | id=z2fc58
+rate | 2026-07-27 | USDT/USD=1.00 | src=claude
+rate | 2026-07-27 | BTC/USD=113760.99 | src=claude
+rate | 2026-07-27 | ETH/USD=3821.44 | src=claude
+op | 2026-07-27 08:14 | -9.60 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=j38qlz
+op | 2026-07-27 11:02 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=1dbcg5
+op | 2026-07-27 18:20 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=sun2su
+op | 2026-07-27 20:04 | -10.85 USD | fruit | cat=groceries | acc=card | src=app | id=473vme
+rate | 2026-07-28 | USDT/USD=1.00 | src=claude
+rate | 2026-07-28 | BTC/USD=115120.00 | src=claude
+rate | 2026-07-28 | ETH/USD=3812.50 | src=claude
+trade | 2026-07-28 08:47 | BUY | ETH | 0.1200 | price=3812.50 USDT | fee=0.46 USDT | acc=exchange | src=import | id=z151jb
+op | 2026-07-28 13:37 | -17.01 USD | salad | cat=eatout | acc=card | src=app | id=ca2svf
+op | 2026-07-28 20:18 | -20.10 USD | bakery | cat=groceries | acc=card | src=app | id=qqo70g
+op | 2026-07-30 13:21 | -12.76 USD | lunch | cat=eatout | acc=card | src=app | id=q2jca3
+rate | 2026-07-31 | USDT/USD=1.00 | src=claude
+rate | 2026-07-31 | BTC/USD=115300.00 | src=claude
+rate | 2026-07-31 | ETH/USD=3880.00 | src=claude
+op | 2026-07-31 20:06 | -19.43 USD | groceries | cat=groceries | acc=card | src=app | id=puytrt
+op | 2026-07-31 20:55 | -26.26 USD | dinner | cat=eatout | acc=card | src=app | id=1m0amx
+op | 2026-07-31 | +16.38 USD | INTEREST PAYMENT | cat=interest | acc=savings | src=bank | bank_id=int20260731 | id=7l7wqv
+balance | 2026-07-31 | account=checking | 9807.84 USD | src=bank
+balance | 2026-07-31 | account=savings | 4930.21 USD | src=bank
+balance | 2026-07-31 | account=card | 104.28 USD | src=bank
+transfer | 2026-08-01 | 1150.00 USD | from=checking | to=card | src=app | id=964cf4
+op | 2026-08-01 | -1850.00 USD | Rent for August | cat=rent | acc=checking | src=claude | id=5kne54
+op | 2026-08-01 10:01 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=b71qgr
+op | 2026-08-01 10:27 | -5.75 USD | flat white | cat=coffee | acc=card | src=app | id=dxp2m7
+op | 2026-08-01 12:00 | -82.81 USD | groceries | cat=groceries | acc=card | src=claude | id=8g24qr
+op | 2026-08-02 17:50 | -16.16 USD | kitchen stuff | cat=shopping | acc=card | src=app | id=qv5nez
+rate | 2026-08-03 | USDT/USD=1.00 | src=claude
+rate | 2026-08-03 | BTC/USD=114646.20 | src=claude
+rate | 2026-08-03 | ETH/USD=3976.95 | src=claude
+op | 2026-08-03 | -10.99 USD | music subscription | cat=subs | acc=card | src=import | id=c4faha
+op | 2026-08-03 08:38 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=tgt9c4
+op | 2026-08-03 10:04 | -8.90 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=5f5r4t
+op | 2026-08-03 11:12 | -2.90 USD | subway | cat=transport | acc=card | src=claude | id=fr26um
+op | 2026-08-03 16:46 | +1950.00 USD | Invoice 260801: icon set | cat=client | acc=checking | src=claude | id=gelpcd
+op | 2026-08-03 20:08 | -17.16 USD | bakery | cat=groceries | acc=card | src=app | id=srbzsu
+op | 2026-08-03 20:45 | -684.00 USD | apartment in Lisbon, 8 nights | cat=travel | acc=card | src=claude | id=7nqwty
+op | 2026-08-04 10:37 | -4.95 USD | oat latte | cat=coffee | acc=card | src=app | id=iys6rg
+op | 2026-08-04 12:39 | -15.75 USD | sandwich | cat=eatout | acc=card | src=app | id=0gifst
+op | 2026-08-04 14:57 | +2050.00 USD | Invoice 260802: user research sprint | cat=client | acc=checking | src=claude | id=wznv5g
+op | 2026-08-05 | -39.00 USD | gym membership | cat=health | acc=card | src=import | id=fttjow
+op | 2026-08-05 08:31 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=mjnbiu
+op | 2026-08-05 08:47 | -5.25 USD | coffee | cat=coffee | acc=card | src=app | id=zo4dp4
+transfer | 2026-08-05 | 400.00 USD | from=checking | to=savings | src=claude | id=lun9z5
+op | 2026-08-05 18:11 | -22.02 USD | phone case | cat=shopping | acc=card | src=app | id=q0c0pa
+op | 2026-08-06 09:52 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=z92n4i
+op | 2026-08-06 14:30 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=rzzg2r
+op | 2026-08-07 16:51 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=0vahi3
+op | 2026-08-07 23:12 | -18.01 USD | ride home | cat=transport | acc=card | src=claude | id=mowh4m
+op | 2026-08-08 10:03 | -30.17 USD | farmers market | cat=groceries | acc=cash | src=app | id=l8xy17
+op | 2026-08-08 10:57 | -4.25 USD | oat latte | cat=coffee | acc=cash | src=app | id=3e04l5
+op | 2026-08-09 | -15.49 USD | video streaming | cat=subs | acc=card | src=import | id=fz797n
+op | 2026-08-09 08:23 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=0on4sq
+rate | 2026-08-10 | USDT/USD=1.00 | src=claude
+rate | 2026-08-10 | BTC/USD=115578.51 | src=claude
+rate | 2026-08-10 | ETH/USD=4134.13 | src=claude
+op | 2026-08-10 11:33 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=ahyffe
+op | 2026-08-11 19:15 | -30.00 USD | comedy show | cat=fun | acc=card | src=app | id=okbs7m
+op | 2026-08-13 13:46 | -14.11 USD | salad | cat=eatout | acc=card | src=app | id=c9jl03
+op | 2026-08-14 | -2.99 USD | cloud storage | cat=subs | acc=card | src=import | id=mn6ulc
+op | 2026-08-14 14:57 | -4.95 USD | latte | cat=coffee | acc=card | src=app | id=ogfeh2
+op | 2026-08-14 16:11 | -2.90 USD | bus | cat=transport | acc=card | src=claude | id=eo2kwp
+transfer | 2026-08-15 | 900.00 USD | from=checking | to=card | src=app | id=tzhnug
+transfer | 2026-08-15 | 200.00 USD | from=checking | to=cash | src=app | id=xczs44
+op | 2026-08-15 10:01 | -34.26 USD | farmers market | cat=groceries | acc=cash | src=app | id=rks4s7
+op | 2026-08-15 12:37 | -2.90 USD | subway | cat=transport | acc=card | src=claude | id=miwqpe
+op | 2026-08-15 19:22 | -34.93 USD | thai takeout | cat=eatout | acc=card | src=app | id=hk86ck
+op | 2026-08-16 10:14 | -1167.00 USD | supermarket | cat=groceries | acc=card | src=app | id=t6oy2y
+op | 2026-08-16 17:01 | -30.00 USD | comedy show | cat=fun | acc=card | src=app | id=st4g8d
+rate | 2026-08-17 | USDT/USD=1.00 | src=claude
+rate | 2026-08-17 | BTC/USD=117413.08 | src=claude
+rate | 2026-08-17 | ETH/USD=4267.43 | src=claude
+fix | id=t6oy2y | amount=-116.70 USD | src=app
+op | 2026-08-17 12:49 | +2100.00 USD | Invoice 260803: icon set | cat=client | acc=checking | src=claude | id=10jhxs
+transfer | 2026-08-17 | 400.00 USD | from=checking | to=exchange | to_amount=400.00 USDT | src=claude | id=30zfks
+rate | 2026-08-18 | USDT/USD=1.00 | src=claude
+rate | 2026-08-18 | BTC/USD=117400.00 | src=claude
+rate | 2026-08-18 | ETH/USD=4298.70 | src=claude
+op | 2026-08-18 12:50 | -14.97 USD | falafel wrap | cat=eatout | acc=card | src=app | id=8wbsse
+op | 2026-08-18 15:36 | -4.50 USD | coffee | cat=coffee | acc=cash | src=claude | id=r2myvw
+op | 2026-08-18 19:32 | -12.47 USD | veggies | cat=groceries | acc=card | src=app | id=bz6qzb
+trade | 2026-08-18 22:30 | BUY | BTC | 0.0030 | price=117400.00 USDT | fee=0.35 USDT | acc=exchange | src=import | id=bt1c68
+op | 2026-08-19 09:25 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=jblwoc
+op | 2026-08-19 17:40 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=3v4al4
+op | 2026-08-19 18:17 | -11.75 USD | eggs and coffee beans | cat=groceries | acc=card | src=app | id=ow0afr
+op | 2026-08-20 | -15.00 USD | design tool subscription | cat=subs | acc=card | src=import | id=apm2vn
+transfer | 2026-08-20 | 250.00 USD | from=checking | to=savings | goal=trip | src=claude | id=hlon93
+op | 2026-08-20 13:02 | -18.71 USD | salad | cat=eatout | acc=card | src=app | id=gt1yme
+op | 2026-08-20 18:55 | -58.98 USD | desk lamp | cat=shopping | acc=card | src=app | id=2nalol
+op | 2026-08-21 17:57 | -25.73 USD | bakery | cat=groceries | acc=card | src=claude | id=yex23m
+op | 2026-08-21 18:11 | -21.52 USD | taxi | cat=transport | acc=card | src=app | id=jpvbjp
+op | 2026-08-21 21:29 | -30.20 USD | pizza | cat=eatout | acc=card | src=app | id=5f6u6o
+op | 2026-08-22 12:31 | -18.85 USD | taxi | cat=transport | acc=card | src=app | id=tf1ixf
+op | 2026-08-22 15:12 | -12.00 USD | font license | cat=subs | acc=card | src=app | id=x6p428
+op | 2026-08-22 16:30 | -30.00 USD | comedy show | cat=fun | acc=card | src=app | id=ajovfj
+op | 2026-08-22 21:10 | -40.69 USD | ramen | cat=eatout | acc=card | src=app | id=ozgb9t
+op | 2026-08-23 12:23 | -105.18 USD | weekly groceries | cat=groceries | acc=card | src=app | id=bkg4uk
+op | 2026-08-23 13:47 | -14.09 USD | ramen | cat=eatout | acc=card | src=app | id=2n4367
+rate | 2026-08-24 | USDT/USD=1.00 | src=claude
+rate | 2026-08-24 | BTC/USD=114960.69 | src=claude
+rate | 2026-08-24 | ETH/USD=4397.52 | src=claude
+op | 2026-08-24 07:54 | -4.95 USD | oat latte | cat=coffee | acc=card | src=app | id=h7jtih
+op | 2026-08-24 12:32 | -23.79 USD | yoga class | cat=health | acc=card | src=app | id=7fvakm
+op | 2026-08-24 13:41 | -14.17 USD | lunch | cat=eatout | acc=card | src=app | id=e2brpj
+op | 2026-08-24 16:12 | -62.79 USD | hoodie | cat=shopping | acc=card | src=app | id=s81cdn
+op | 2026-08-24 18:09 | -7.49 USD | bakery | cat=groceries | acc=card | src=app | id=ioazel
+op | 2026-08-25 | -4.99 USD | news app | cat=subs | acc=card | src=import | id=3c0gk9
+op | 2026-08-25 08:35 | -9.60 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=24tze8
+op | 2026-08-25 14:21 | +2760.00 USD | Invoice 260804: design system audit | cat=client | acc=checking | src=claude | id=esyyiz
+op | 2026-08-26 09:31 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=nbmnw1
+op | 2026-08-26 13:40 | -21.70 USD | vitamins | cat=health | acc=card | src=app | id=ahx1ca
+op | 2026-08-26 17:43 | -15.44 USD | groceries | cat=groceries | acc=card | src=app | id=me6zcd
+op | 2026-08-27 10:26 | -8.90 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=qr0wve
+op | 2026-08-27 13:00 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=2pwjdk
+op | 2026-08-27 16:56 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=mj5fwz
+op | 2026-08-27 19:04 | -27.33 USD | milk and bread | cat=groceries | acc=card | src=app | id=bd6odj
+op | 2026-08-27 19:37 | -54.13 USD | concert tickets | cat=fun | acc=card | src=app | id=cq4hgm
+op | 2026-08-29 09:13 | -24.08 USD | farmers market | cat=groceries | acc=cash | src=app | id=ix63uf
+op | 2026-08-29 09:33 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=3ytrfo
+op | 2026-08-29 | -150.00 USD | wedding gift | cat=gifts | acc=checking | src=claude | id=e8xwda
+op | 2026-08-29 19:00 | -34.47 USD | pizza | cat=eatout | acc=card | src=app | id=24h198
+op | 2026-08-30 12:53 | -59.58 USD | weekly groceries | cat=groceries | acc=card | src=app | id=r7ep7u
+rate | 2026-08-31 | USDT/USD=1.00 | src=claude
+rate | 2026-08-31 | BTC/USD=112600.00 | src=claude
+rate | 2026-08-31 | ETH/USD=4410.00 | src=claude
+op | 2026-08-31 14:26 | -6.25 USD | flat white | cat=coffee | acc=cash | src=app | id=ccegy7
+op | 2026-08-31 | +18.60 USD | INTEREST PAYMENT | cat=interest | acc=savings | src=bank | bank_id=int20260831 | id=srww94
+balance | 2026-08-31 | account=checking | 13367.84 USD | src=bank
+balance | 2026-08-31 | account=savings | 5598.81 USD | src=bank
+balance | 2026-08-31 | account=card | 125.01 USD | src=bank
+transfer | 2026-09-01 | 900.00 USD | from=checking | to=card | src=app | id=hw294r
+op | 2026-09-01 | -1850.00 USD | Rent for September | cat=rent | acc=checking | src=claude | id=3pte78
+op | 2026-09-01 10:02 | -5.50 USD | oat latte | cat=coffee | acc=card | src=app | id=jyah47
+op | 2026-09-01 17:47 | -29.00 USD | milk and bread | cat=groceries | acc=card | src=app | id=qwapsl
+op | 2026-09-02 09:07 | -9.25 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=iv7nki
+op | 2026-09-03 | -10.99 USD | music subscription | cat=subs | acc=card | src=import | id=qhtddw
+op | 2026-09-03 11:02 | -33.34 USD | kitchen stuff | cat=shopping | acc=card | src=app | id=r0quc2
+op | 2026-09-03 13:19 | -11.55 USD | salad | cat=eatout | acc=card | src=claude | id=hwcwb8
+op | 2026-09-03 13:36 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=kbv3qx
+op | 2026-09-03 17:06 | +1626.12 USD | Invoice 260901: pitch deck | cat=client | acc=checking | src=claude | note=net of card processing fee | id=l9rsmp
+op | 2026-09-03 18:43 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=mbc7d9
+op | 2026-09-03 18:45 | -23.46 USD | snacks | cat=groceries | acc=card | src=app | id=wok7y1
+op | 2026-09-04 10:00 | +1500.00 USD | Invoice 260902: icon set | cat=client | acc=checking | src=claude | id=g9r2y7
+op | 2026-09-04 13:24 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=frehw6
+op | 2026-09-04 15:16 | -3.75 USD | latte | cat=coffee | acc=card | src=app | id=578dey
+op | 2026-09-04 18:52 | -32.00 USD | bowling | cat=fun | acc=card | src=app | id=kcdji4
+op | 2026-09-04 19:48 | -18.95 USD | milk and bread | cat=groceries | acc=card | src=app | id=tzsyi3
+rate | 2026-09-05 | USDT/USD=1.00 | src=claude
+rate | 2026-09-05 | BTC/USD=111050.00 | src=claude
+rate | 2026-09-05 | ETH/USD=4385.20 | src=claude
+op | 2026-09-05 | -39.00 USD | gym membership | cat=health | acc=card | src=import | id=tpelul
+op | 2026-09-05 10:31 | -4.25 USD | cappuccino | cat=coffee | acc=card | src=app | id=nhrqk7
+trade | 2026-09-05 11:05 | SELL | ETH | 0.1000 | price=4385.20 USDT | fee=0.44 USDT | acc=exchange | src=import | id=cqcyd0
+op | 2026-09-05 13:52 | -15.17 USD | kitchen stuff | cat=shopping | acc=card | src=app | id=2c97ht
+op | 2026-09-05 20:20 | -56.14 USD | pizza | cat=eatout | acc=card | src=app | id=a7iwaw
+rate | 2026-09-07 | USDT/USD=1.00 | src=claude
+rate | 2026-09-07 | BTC/USD=109905.11 | src=claude
+rate | 2026-09-07 | ETH/USD=4390.02 | src=claude
+transfer | 2026-09-07 | 250.00 USD | from=checking | to=savings | src=claude | id=5qmo0h
+op | 2026-09-07 12:56 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=dawd5g
+op | 2026-09-08 11:27 | -25.90 USD | vitamins | cat=health | acc=card | src=app | id=tk2d7i
+op | 2026-09-08 19:14 | -15.90 USD | fruit | cat=groceries | acc=card | src=app | id=u2hy0z
+op | 2026-09-09 | -15.49 USD | video streaming | cat=subs | acc=card | src=import | id=eggl8d
+op | 2026-09-09 09:01 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=cdhysu
+op | 2026-09-09 10:11 | -4.95 USD | cold brew | cat=coffee | acc=card | src=claude | id=ijhebe
+op | 2026-09-09 13:53 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=lknbqo
+op | 2026-09-09 17:52 | -21.96 USD | books | cat=shopping | acc=card | src=app | id=7zshgs
+op | 2026-09-09 18:55 | -29.70 USD | eggs and coffee beans | cat=groceries | acc=card | src=app | id=mys3td
+op | 2026-09-10 09:21 | -4.95 USD | flat white | cat=coffee | acc=card | src=app | id=r3rkyy
+op | 2026-09-10 14:27 | +1225.00 USD | Invoice 260903: pitch deck | cat=client | acc=checking | src=claude | id=zt1kle
+op | 2026-09-11 17:40 | -38.00 USD | taxi to the airport | cat=travel | acc=card | src=app | id=j9z92b
+rate | 2026-09-12 | EUR/USD=1.1712 | src=claude
+op | 2026-09-12 10:15 | -1.85 EUR | metro from the airport | cat=travel | acc=card | src=app | id=6gn9fl
+op | 2026-09-12 13:30 | -23.40 EUR | groceries for the apartment | cat=travel | acc=card | src=app | id=cb8wv9
+op | 2026-09-12 20:30 | -41.60 EUR | dinner | cat=travel | acc=card | src=app | id=zyzsig
+rate | 2026-09-13 | EUR/USD=1.1712 | src=claude
+op | 2026-09-13 09:10 | -3.20 EUR | pastel de nata and coffee | cat=travel | acc=card | src=app | id=vn1khn
+op | 2026-09-13 10:05 | -3.10 EUR | tram ticket | cat=travel | acc=card | src=app | id=ibrdjm
+op | 2026-09-13 13:40 | -16.80 EUR | lunch | cat=travel | acc=card | src=app | id=rev5zz
+op | 2026-09-13 15:20 | -15.00 EUR | castle tickets | cat=travel | acc=card | src=app | id=9sqf1v
+op | 2026-09-13 20:50 | -38.50 EUR | dinner | cat=travel | acc=card | src=app | id=8w7azk
+rate | 2026-09-14 | EUR/USD=1.1698 | src=claude
+rate | 2026-09-14 | USDT/USD=1.00 | src=claude
+rate | 2026-09-14 | BTC/USD=112243.04 | src=claude
+rate | 2026-09-14 | ETH/USD=4274.39 | src=claude
+op | 2026-09-14 | -2.99 USD | cloud storage | cat=subs | acc=card | src=import | id=lns2nb
+op | 2026-09-14 08:50 | -1.60 EUR | coffee | cat=travel | acc=card | src=app | id=qgnq54
+op | 2026-09-14 09:30 | -4.60 EUR | train to Sintra | cat=travel | acc=card | src=app | id=goyc8q
+op | 2026-09-14 11:00 | -20.00 EUR | palace tickets | cat=travel | acc=card | src=app | id=ux9ee3
+op | 2026-09-14 14:10 | -19.40 EUR | lunch | cat=travel | acc=card | src=app | id=f0zwwc
+op | 2026-09-14 21:00 | -52.00 EUR | dinner | cat=travel | acc=card | src=app | id=inrjce
+rate | 2026-09-15 | EUR/USD=1.1731 | src=claude
+transfer | 2026-09-15 | 1150.00 USD | from=checking | to=card | src=app | id=0tfs1n
+op | 2026-09-15 09:20 | -4.10 EUR | coffee and toast | cat=travel | acc=card | src=app | id=0tn5fl
+op | 2026-09-15 11:30 | -12.00 EUR | museum | cat=travel | acc=card | src=app | id=9m2kg1
+op | 2026-09-15 14:00 | -14.50 EUR | lunch | cat=travel | acc=card | src=app | id=d22mt1
+op | 2026-09-15 18:10 | -11.80 EUR | groceries | cat=travel | acc=card | src=app | id=j5r71j
+op | 2026-09-15 21:30 | -35.00 EUR | fado show | cat=travel | acc=card | src=app | id=d7bqcz
+rate | 2026-09-16 | EUR/USD=1.1755 | src=claude
+op | 2026-09-16 10:00 | -4.50 EUR | train to the beach | cat=travel | acc=card | src=app | id=1wywf2
+op | 2026-09-16 14:20 | -27.60 EUR | lunch by the beach | cat=travel | acc=card | src=app | id=1ys474
+op | 2026-09-16 17:00 | -4.00 EUR | ice cream | cat=travel | acc=card | src=app | id=lmr1ze
+op | 2026-09-16 20:40 | -44.20 EUR | dinner | cat=travel | acc=card | src=app | id=997q19
+rate | 2026-09-17 | EUR/USD=1.1742 | src=claude
+op | 2026-09-17 08:40 | -1.40 EUR | coffee | cat=travel | acc=card | src=app | id=xrg3gj
+op | 2026-09-17 10:00 | -45.00 EUR | surf lesson | cat=travel | acc=card | src=app | id=g0tn6e
+op | 2026-09-17 14:30 | -13.90 EUR | lunch | cat=travel | acc=card | src=app | id=yf30nn
+op | 2026-09-17 20:20 | -36.80 EUR | dinner | cat=travel | acc=card | src=app | id=t2srbb
+rate | 2026-09-18 | EUR/USD=1.1769 | src=claude
+op | 2026-09-18 09:00 | -1.30 EUR | pastel de nata | cat=travel | acc=card | src=app | id=y1z031
+op | 2026-09-18 12:30 | -34.50 EUR | souvenirs | cat=travel | acc=card | src=app | id=04exl6
+op | 2026-09-18 14:15 | -18.20 EUR | lunch | cat=travel | acc=card | src=app | id=40byii
+op | 2026-09-18 17:30 | -28.00 EUR | wine tasting | cat=travel | acc=card | src=app | id=hzxvui
+op | 2026-09-18 21:10 | -49.00 EUR | dinner | cat=travel | acc=card | src=app | id=jicn8b
+rate | 2026-09-19 | EUR/USD=1.1760 | src=claude
+op | 2026-09-19 08:30 | -1.50 EUR | coffee | cat=travel | acc=card | src=app | id=czor1h
+op | 2026-09-19 09:15 | -12.00 EUR | day trip bus | cat=travel | acc=card | src=app | id=lxwzh2
+op | 2026-09-19 13:50 | -15.60 EUR | lunch | cat=travel | acc=card | src=app | id=lr7kp1
+op | 2026-09-19 20:45 | -63.40 EUR | farewell dinner | cat=travel | acc=card | src=app | id=0ssw8t
+rate | 2026-09-20 | EUR/USD=1.1760 | src=claude
+op | 2026-09-20 | -15.00 USD | design tool subscription | cat=subs | acc=card | src=import | id=8g2qfj
+op | 2026-09-20 08:20 | -2.80 EUR | coffee | cat=travel | acc=card | src=app | id=sg1wl5
+op | 2026-09-20 09:30 | -1.85 EUR | metro to the airport | cat=travel | acc=card | src=app | id=0f65av
+op | 2026-09-20 11:10 | -9.60 EUR | airport snack | cat=travel | acc=card | src=app | id=wjndjo
+op | 2026-09-20 22:30 | -41.50 USD | taxi home from the airport | cat=travel | acc=card | src=app | id=55i3ze
+rate | 2026-09-21 | USDT/USD=1.00 | src=claude
+rate | 2026-09-21 | BTC/USD=113063.38 | src=claude
+rate | 2026-09-21 | ETH/USD=4251.60 | src=claude
+op | 2026-09-21 10:13 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=6j5js2
+op | 2026-09-21 13:00 | -52.08 USD | hoodie | cat=shopping | acc=card | src=claude | id=jb8qoi
+op | 2026-09-21 17:41 | -24.14 USD | milk and bread | cat=groceries | acc=card | src=claude | id=71fj97
+transfer | 2026-09-22 | 200.00 USD | from=checking | to=savings | goal=trip | src=claude | id=cruhxu
+op | 2026-09-22 15:58 | -5.25 USD | oat latte | cat=coffee | acc=card | src=app | id=xh91dr
+op | 2026-09-22 17:32 | -13.79 USD | taxi | cat=transport | acc=card | src=app | id=oyucxv
+op | 2026-09-22 18:51 | -22.81 USD | snacks | cat=groceries | acc=card | src=claude | id=tml96z
+op | 2026-09-23 13:32 | +1900.00 USD | Invoice 260904: dashboard redesign | cat=client | acc=checking | src=claude | id=qyf8jw
+op | 2026-09-23 17:32 | -19.47 USD | veggies | cat=groceries | acc=card | src=app | id=578zxe
+op | 2026-09-23 18:39 | -59.98 USD | video game | cat=fun | acc=card | src=app | id=t3rkp0
+op | 2026-09-23 18:42 | -21.40 USD | taxi | cat=transport | acc=card | src=app | id=j3qzy3
+op | 2026-09-24 17:51 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=7x83mo
+op | 2026-09-25 | -4.99 USD | news app | cat=subs | acc=card | src=import | id=t1faqr
+op | 2026-09-25 14:22 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=b3pxnr
+op | 2026-09-25 17:45 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=wuzy8i
+op | 2026-09-25 18:30 | -18.00 USD | mini golf | cat=fun | acc=card | src=app | id=hbvhli
+op | 2026-09-25 19:45 | -42.46 USD | burger and beer | cat=eatout | acc=card | src=app | id=lroul4
+op | 2026-09-25 19:54 | -24.72 USD | milk and bread | cat=groceries | acc=card | src=app | id=epyghh
+op | 2026-09-26 11:16 | -27.96 USD | farmers market | cat=groceries | acc=cash | src=claude | id=n6fgja
+op | 2026-09-26 11:43 | -4.95 USD | coffee | cat=coffee | acc=cash | src=app | id=3x8m0d
+op | 2026-09-26 19:41 | -28.00 USD | climbing day pass | cat=fun | acc=card | src=app | id=j41dq1
+op | 2026-09-26 20:40 | -40.23 USD | dinner | cat=eatout | acc=card | src=app | id=pzqqh0
+op | 2026-09-27 12:41 | -90.07 USD | groceries | cat=groceries | acc=card | src=app | id=0x5wrc
+op | 2026-09-27 18:16 | -30.00 USD | comedy show | cat=fun | acc=card | src=app | id=d09106
+rate | 2026-09-28 | USDT/USD=1.00 | src=claude
+rate | 2026-09-28 | BTC/USD=115441.59 | src=claude
+rate | 2026-09-28 | ETH/USD=4245.24 | src=claude
+op | 2026-09-28 13:36 | -24.73 USD | phone case | cat=shopping | acc=card | src=app | id=ywlgam
+op | 2026-09-29 13:33 | -14.64 USD | vitamins | cat=health | acc=card | src=app | id=at0eb3
+op | 2026-09-29 17:51 | -32.43 USD | fruit | cat=groceries | acc=card | src=claude | id=3poacn
+rate | 2026-09-30 | USDT/USD=1.00 | src=claude
+rate | 2026-09-30 | BTC/USD=114200.00 | src=claude
+rate | 2026-09-30 | ETH/USD=4180.00 | src=claude
+op | 2026-09-30 10:05 | +2070.00 USD | Invoice 260905: design system audit | cat=client | acc=checking | src=claude | id=inmad9
+op | 2026-09-30 10:38 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=zttgdp
+op | 2026-09-30 11:32 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=eilenn
+op | 2026-09-30 12:40 | -19.10 USD | salad | cat=eatout | acc=card | src=claude | id=81ywtb
+op | 2026-09-30 14:14 | -24.73 USD | t-shirt | cat=shopping | acc=card | src=claude | id=0xdl8i
+op | 2026-09-30 | +20.16 USD | INTEREST PAYMENT | cat=interest | acc=savings | src=bank | bank_id=int20260930 | id=po14dg
+balance | 2026-09-30 | account=checking | 17338.96 USD | src=bank
+balance | 2026-09-30 | account=savings | 6068.97 USD | src=bank
+balance | 2026-09-30 | account=card | 142.06 USD | src=bank
+balance | 2026-09-30 | account=cash | 102.83 USD | src=bank
+transfer | 2026-10-01 | 800.00 USD | from=checking | to=card | src=app | id=tdawmk
+op | 2026-10-01 | -1850.00 USD | Rent for October | cat=rent | acc=checking | src=claude | id=yvuzzj
+op | 2026-10-01 09:35 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=cq7umx
+rate | 2026-10-02 | USDT/USD=1.00 | src=claude
+rate | 2026-10-02 | BTC/USD=116880.00 | src=claude
+rate | 2026-10-02 | ETH/USD=4120.00 | src=claude
+op | 2026-10-02 19:10 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=h4rmrf
+op | 2026-10-02 19:47 | -7.28 USD | snacks | cat=groceries | acc=card | src=app | id=db3pjn
+trade | 2026-10-02 20:40 | BUY | ETH | 0.0800 | price=4120.00 USDT | fee=0.33 USDT | acc=exchange | src=import | id=pnpnqn
+op | 2026-10-02 21:03 | -30.92 USD | thai takeout | cat=eatout | acc=card | src=app | id=3j5u63
+op | 2026-10-03 | -10.99 USD | music subscription | cat=subs | acc=card | src=import | id=69y31z
+op | 2026-10-03 08:59 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=ydncrf
+op | 2026-10-03 09:22 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=a9salk
+op | 2026-10-03 11:43 | -5.50 USD | latte | cat=coffee | acc=card | src=app | id=pmplmw
+op | 2026-10-03 16:23 | -30.00 USD | comedy show | cat=fun | acc=card | src=app | id=5r51ne
+op | 2026-10-03 17:45 | -56.00 USD | birthday gift | cat=gifts | acc=card | src=app | id=nmt3w1
+op | 2026-10-04 11:54 | -84.09 USD | groceries | cat=groceries | acc=card | src=app | id=c48q95
+op | 2026-10-04 13:20 | -18.25 USD | t-shirt | cat=shopping | acc=card | src=app | id=gibl6w
+rate | 2026-10-05 | USDT/USD=1.00 | src=claude
+rate | 2026-10-05 | BTC/USD=114069.98 | src=claude
+rate | 2026-10-05 | ETH/USD=4056.65 | src=claude
+op | 2026-10-05 | -39.00 USD | gym membership | cat=health | acc=card | src=import | id=va4hrj
+op | 2026-10-05 09:53 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=uqge0i
+transfer | 2026-10-05 | 600.00 USD | from=checking | to=savings | src=claude | id=d7meag
+op | 2026-10-05 13:19 | +1965.98 USD | Invoice 261001: app store screenshots | cat=client | acc=checking | src=claude | note=net of card processing fee | id=5ur0me
+op | 2026-10-05 14:32 | -21.62 USD | taxi | cat=transport | acc=card | src=app | id=fa15o5
+op | 2026-10-05 15:55 | -5.50 USD | cappuccino | cat=coffee | acc=card | src=app | id=z4vw4a
+op | 2026-10-06 15:28 | -5.25 USD | oat latte | cat=coffee | acc=card | src=app | id=ixmfvk
+op | 2026-10-07 11:45 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=f4lrj4
+op | 2026-10-07 15:26 | -5.50 USD | oat latte | cat=coffee | acc=card | src=app | id=z9bz6q
+op | 2026-10-08 12:59 | -12.47 USD | ramen | cat=eatout | acc=card | src=app | id=v2o3o3
+op | 2026-10-08 19:09 | -25.20 USD | bakery | cat=groceries | acc=card | src=app | id=w3y1ji
+op | 2026-10-08 20:10 | -62.00 USD | concert tickets | cat=fun | acc=card | src=app | id=izi4nb
+op | 2026-10-09 | -15.49 USD | video streaming | cat=subs | acc=card | src=import | id=l0iq40
+op | 2026-10-09 09:31 | -4.50 USD | cappuccino | cat=coffee | acc=card | src=claude | id=pxs2e3
+op | 2026-10-09 20:20 | -31.90 USD | dinner | cat=eatout | acc=card | src=app | id=2mt5y0
+op | 2026-10-10 10:43 | -4.50 USD | cold brew | cat=coffee | acc=card | src=claude | id=fdbus5
+op | 2026-10-10 17:47 | -25.00 USD | museum | cat=fun | acc=card | src=app | id=ge57w4
+op | 2026-10-11 11:27 | -4.25 USD | coffee | cat=coffee | acc=card | src=app | id=7lfxc2
+op | 2026-10-11 21:03 | -4.99 USD | photo app | cat=subs | acc=card | src=app | id=fzbzgq
+rate | 2026-10-12 | USDT/USD=1.00 | src=claude
+rate | 2026-10-12 | BTC/USD=112446.33 | src=claude
+rate | 2026-10-12 | ETH/USD=4058.35 | src=claude
+op | 2026-10-12 10:13 | +1825.00 USD | Invoice 261002: icon set | cat=client | acc=checking | src=claude | id=nilogp
+op | 2026-10-12 16:24 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=1amya8
+op | 2026-10-12 17:53 | -31.82 USD | veggies | cat=groceries | acc=card | src=app | id=i59ui8
+op | 2026-10-12 19:17 | -65.32 USD | jeans | cat=shopping | acc=card | src=claude | id=dnlpra
+op | 2026-10-13 11:29 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=397u21
+op | 2026-10-13 13:22 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=c2b0rc
+op | 2026-10-14 | -2.99 USD | cloud storage | cat=subs | acc=card | src=import | id=z9okif
+op | 2026-10-14 10:40 | -45.00 USD | dentist copay | cat=health | acc=card | src=claude | id=81uzum
+op | 2026-10-14 12:36 | -15.95 USD | lunch | cat=eatout | acc=card | src=app | id=movodr
+op | 2026-10-14 15:42 | -5.75 USD | flat white | cat=coffee | acc=card | src=app | id=20zzwt
+transfer | 2026-10-15 | 900.00 USD | from=checking | to=card | src=app | id=7zwac9
+op | 2026-10-15 09:20 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=xjs5qs
+op | 2026-10-15 12:46 | -16.90 USD | poke bowl | cat=eatout | acc=card | src=app | id=j6fer4
+op | 2026-10-15 19:44 | -20.98 USD | taxi | cat=transport | acc=card | src=app | id=xownen
+op | 2026-10-16 19:25 | -129.00 USD | headphones | cat=shopping | acc=card | src=app | id=8d9o7b
+op | 2026-10-16 19:50 | -35.05 USD | burger and beer | cat=eatout | acc=card | src=app | id=of8j3h
+op | 2026-10-16 19:57 | -9.28 USD | milk and bread | cat=groceries | acc=card | src=claude | id=af744i
+op | 2026-10-17 09:26 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=yuz9kg
+op | 2026-10-17 10:28 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=zemmtv
+op | 2026-10-17 13:38 | -21.92 USD | yoga class | cat=health | acc=card | src=app | id=jeotcp
+op | 2026-10-17 21:17 | -41.39 USD | sushi | cat=eatout | acc=card | src=app | id=adkplr
+fix | id=8d9o7b | cat=gifts | desc=headphones (gift) | src=claude
+op | 2026-10-18 12:25 | -23.77 USD | brunch | cat=eatout | acc=card | src=app | id=w5pf96
+rate | 2026-10-19 | USDT/USD=1.00 | src=claude
+rate | 2026-10-19 | BTC/USD=109379.36 | src=claude
+rate | 2026-10-19 | ETH/USD=3905.81 | src=claude
+op | 2026-10-19 19:31 | -19.01 USD | groceries | cat=groceries | acc=card | src=app | id=c7cblo
+op | 2026-10-20 | -15.00 USD | design tool subscription | cat=subs | acc=card | src=import | id=tbm630
+transfer | 2026-10-20 | 400.00 USD | from=checking | to=savings | goal=trip | src=claude | id=ax6s48
+op | 2026-10-20 12:49 | -18.58 USD | lunch | cat=eatout | acc=card | src=app | id=np1yyf
+transfer | 2026-10-20 | 200.00 USD | from=checking | to=exchange | to_amount=200.00 USDT | src=claude | id=nkr7r2
+rate | 2026-10-21 | USDT/USD=1.00 | src=claude
+rate | 2026-10-21 | BTC/USD=108950.00 | src=claude
+rate | 2026-10-21 | ETH/USD=3895.20 | src=claude
+op | 2026-10-21 09:21 | -4.25 USD | oat latte | cat=coffee | acc=card | src=app | id=mny4tz
+trade | 2026-10-21 09:30 | BUY | BTC | 0.0035 | price=108950.00 USDT | fee=0.38 USDT | acc=exchange | src=import | id=oni8q5
+op | 2026-10-22 11:44 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=i6pu7m
+op | 2026-10-22 20:01 | -21.43 USD | bakery | cat=groceries | acc=card | src=app | id=lac68v
+op | 2026-10-23 09:46 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=17xgp3
+op | 2026-10-23 17:00 | -19.22 USD | t-shirt | cat=shopping | acc=card | src=app | id=owz6ih
+op | 2026-10-23 18:15 | -15.41 USD | milk and bread | cat=groceries | acc=card | src=app | id=e49on1
+op | 2026-10-23 18:47 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=olu0e4
+op | 2026-10-24 08:15 | -96.00 USD | train tickets, weekend upstate | cat=travel | acc=card | src=claude | id=1w7w2l
+op | 2026-10-24 10:37 | -83.24 USD | groceries | cat=groceries | acc=card | src=app | id=knf433
+op | 2026-10-24 10:54 | -5.75 USD | coffee | cat=coffee | acc=cash | src=app | id=tt53gs
+op | 2026-10-24 15:00 | -238.00 USD | cabin for the weekend | cat=travel | acc=card | src=claude | id=ctu8zj
+op | 2026-10-24 19:15 | -26.86 USD | burger and beer | cat=eatout | acc=card | src=app | id=cayh55
+op | 2026-10-25 | -4.99 USD | news app | cat=subs | acc=card | src=import | id=eg508h
+op | 2026-10-25 | -26.86 USD | POS DEBIT RESTAURANT | acc=card | src=bank | bank_id=pos86228310 | id=16rv81
+op | 2026-10-25 11:37 | -80.67 USD | groceries | cat=groceries | acc=card | src=app | id=lqx770
+op | 2026-10-25 12:28 | -26.89 USD | bagels | cat=eatout | acc=card | src=app | id=0nwyp1
+rate | 2026-10-26 | USDT/USD=1.00 | src=claude
+rate | 2026-10-26 | BTC/USD=110411.26 | src=claude
+rate | 2026-10-26 | ETH/USD=3862.86 | src=claude
+op | 2026-10-26 09:38 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=rxmuj7
+op | 2026-10-26 12:26 | +1504.75 USD | Invoice 261003: settings screens | cat=client | acc=checking | src=claude | note=net of card processing fee | id=6458ih
+op | 2026-10-27 12:58 | +3010.00 USD | Invoice 261004: dashboard redesign | cat=client | acc=checking | src=claude | id=u4yb4g
+op | 2026-10-27 14:45 | -4.50 USD | flat white | cat=coffee | acc=card | src=app | id=ww3bx8
+op | 2026-10-28 17:53 | -11.20 USD | milk and bread | cat=groceries | acc=card | src=app | id=wn1q3f
+op | 2026-10-29 09:45 | +62.00 USD | refund: concert canceled | cat=refunds | acc=card | src=claude | id=5vr98v
+op | 2026-10-29 09:58 | -4.95 USD | cold brew | cat=coffee | acc=card | src=app | id=8kyp55
+op | 2026-10-29 10:50 | -14.43 USD | taxi | cat=transport | acc=card | src=app | id=5ojj2s
+op | 2026-10-30 14:25 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=jdzi35
+rate | 2026-10-31 | USDT/USD=1.00 | src=claude
+rate | 2026-10-31 | BTC/USD=109800.00 | src=claude
+rate | 2026-10-31 | ETH/USD=3860.00 | src=claude
+op | 2026-10-31 08:17 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=j7yfls
+op | 2026-10-31 12:29 | -98.91 USD | groceries | cat=groceries | acc=card | src=app | id=00m6m3
+op | 2026-10-31 16:29 | -34.41 USD | kitchen stuff | cat=shopping | acc=card | src=claude | id=iniikp
+op | 2026-10-31 | +23.56 USD | INTEREST PAYMENT | cat=interest | acc=savings | src=bank | bank_id=int20261031 | id=f4ipwd
+balance | 2026-10-31 | account=checking | 20894.69 USD | src=bank
+balance | 2026-10-31 | account=savings | 7092.53 USD | src=bank
+balance | 2026-10-31 | account=card | 12.21 USD | src=bank
+transfer | 2026-11-01 | 750.00 USD | from=checking | to=card | src=app | id=nlsqjf
+op | 2026-11-01 08:40 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=w6p8wh
+op | 2026-11-01 | -1850.00 USD | Rent for November | cat=rent | acc=checking | src=claude | id=1ykaa7
+op | 2026-11-01 11:15 | -22.72 USD | brunch | cat=eatout | acc=card | src=app | id=0nejhf
+op | 2026-11-01 14:35 | -14.64 USD | notebooks and pens | cat=shopping | acc=card | src=app | id=3uu1yu
+rate | 2026-11-02 | USDT/USD=1.00 | src=claude
+rate | 2026-11-02 | BTC/USD=107993.59 | src=claude
+rate | 2026-11-02 | ETH/USD=3819.73 | src=claude
+op | 2026-11-02 18:00 | -9.57 USD | fruit | cat=groceries | acc=card | src=app | id=2vjafd
+op | 2026-11-03 | -10.99 USD | music subscription | cat=subs | acc=card | src=import | id=s952zf
+op | 2026-11-03 14:05 | -5.50 USD | coffee | cat=coffee | acc=card | src=app | id=7s1bwq
+op | 2026-11-04 20:16 | -16.65 USD | bakery | cat=groceries | acc=card | src=claude | id=fb9mtl
+op | 2026-11-05 | -39.00 USD | gym membership | cat=health | acc=card | src=import | id=nuty0f
+transfer | 2026-11-05 | 500.00 USD | from=checking | to=savings | src=claude | id=cal510
+op | 2026-11-05 13:33 | -15.38 USD | ramen | cat=eatout | acc=card | src=app | id=9fwkt8
+op | 2026-11-05 19:08 | -11.83 USD | eggs and coffee beans | cat=groceries | acc=card | src=app | id=dx206y
+op | 2026-11-06 11:17 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=ivwfxo
+op | 2026-11-06 15:47 | -15.13 USD | running socks | cat=shopping | acc=card | src=claude | id=zqicna
+op | 2026-11-07 11:23 | -84.17 USD | weekly groceries | cat=groceries | acc=card | src=app | id=5upiv5
+op | 2026-11-07 18:07 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=qhqezi
+op | 2026-11-07 20:03 | -32.26 USD | thai takeout | cat=eatout | acc=card | src=app | id=a9qy18
+op | 2026-11-08 08:31 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=3n0i7h
+op | 2026-11-08 11:43 | -116.48 USD | groceries | cat=groceries | acc=card | src=app | id=7iyvrz
+op | 2026-11-08 16:54 | -17.32 USD | running socks | cat=shopping | acc=card | src=app | id=jjmycs
+rate | 2026-11-09 | USDT/USD=1.00 | src=claude
+rate | 2026-11-09 | BTC/USD=105593.00 | src=claude
+rate | 2026-11-09 | ETH/USD=3569.68 | src=claude
+op | 2026-11-09 | -15.49 USD | video streaming | cat=subs | acc=card | src=import | id=h9rip1
+op | 2026-11-09 09:55 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=x78gu8
+op | 2026-11-09 10:02 | -4.50 USD | cappuccino | cat=coffee | acc=card | src=claude | id=ssk0y0
+op | 2026-11-10 08:44 | -9.25 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=xn14t9
+op | 2026-11-10 08:45 | -9.25 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=wba6p0
+del | id=wba6p0 | src=app
+op | 2026-11-10 09:04 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=puq99v
+op | 2026-11-10 14:56 | +1925.00 USD | Invoice 261101: landing page | cat=client | acc=checking | src=claude | id=fzbcds
+op | 2026-11-10 18:41 | -2.90 USD | subway | cat=transport | acc=card | src=claude | id=amfvoo
+op | 2026-11-11 15:26 | -6.25 USD | cold brew | cat=coffee | acc=card | src=app | id=1tryj6
+op | 2026-11-12 08:54 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=u07xbz
+op | 2026-11-12 09:29 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=g8mepp
+op | 2026-11-12 11:40 | -23.95 USD | plant | cat=shopping | acc=card | src=app | id=uca9ys
+op | 2026-11-12 14:06 | +1050.00 USD | Invoice 261102: dashboard redesign | cat=client | acc=checking | src=claude | id=nxrmsu
+op | 2026-11-12 18:13 | -13.44 USD | veggies | cat=groceries | acc=card | src=app | id=4ng6al
+op | 2026-11-13 11:47 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=dykt05
+op | 2026-11-14 | -2.99 USD | cloud storage | cat=subs | acc=card | src=import | id=r3o76s
+op | 2026-11-14 11:14 | -25.83 USD | farmers market | cat=groceries | acc=cash | src=claude | id=r3wlhz
+op | 2026-11-14 20:24 | -43.08 USD | ramen | cat=eatout | acc=card | src=app | id=zw6ooh
+transfer | 2026-11-15 | 850.00 USD | from=checking | to=card | src=app | id=lmeysl
+rate | 2026-11-16 | USDT/USD=1.00 | src=claude
+rate | 2026-11-16 | BTC/USD=102114.60 | src=claude
+rate | 2026-11-16 | ETH/USD=3383.64 | src=claude
+op | 2026-11-16 09:34 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=b528t2
+op | 2026-11-16 15:17 | -3.75 USD | oat latte | cat=coffee | acc=card | src=app | id=1sjp4d
+op | 2026-11-16 17:01 | +1262.00 USD | Invoice 261103: design system audit | cat=client | acc=checking | src=claude | note=net of card processing fee | id=negmpc
+op | 2026-11-16 18:44 | -32.80 USD | books | cat=shopping | acc=card | src=claude | id=so8xe9
+rate | 2026-11-17 | USDT/USD=1.00 | src=claude
+rate | 2026-11-17 | BTC/USD=101380.00 | src=claude
+rate | 2026-11-17 | ETH/USD=3310.40 | src=claude
+op | 2026-11-17 | -32.80 USD | POS DEBIT ONLINE STORE | acc=card | src=bank | bank_id=pos20821063 | id=rec604
+trade | 2026-11-17 14:12 | SELL | BTC | 0.0040 | price=101380.00 USDT | fee=0.41 USDT | acc=exchange | src=import | id=pzyyh1
+op | 2026-11-17 18:17 | -32.78 USD | groceries | cat=groceries | acc=card | src=app | id=u23ak6
+op | 2026-11-18 19:38 | -28.95 USD | bakery | cat=groceries | acc=card | src=claude | id=yjck67
+op | 2026-11-19 09:11 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=ak77y6
+op | 2026-11-19 10:22 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=p0wkt2
+op | 2026-11-20 | -15.00 USD | design tool subscription | cat=subs | acc=card | src=import | id=4h5976
+op | 2026-11-20 09:22 | -4.95 USD | coffee | cat=coffee | acc=card | src=app | id=i3xy8k
+transfer | 2026-11-20 | 350.00 USD | from=checking | to=savings | goal=trip | src=claude | id=l9mh1p
+op | 2026-11-20 20:29 | -39.48 USD | dinner | cat=eatout | acc=card | src=app | id=ibo4gl
+op | 2026-11-21 10:13 | -22.44 USD | farmers market | cat=groceries | acc=cash | src=app | id=1azziu
+op | 2026-11-21 11:01 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=w3q6x2
+op | 2026-11-21 13:54 | -21.16 USD | kitchen stuff | cat=shopping | acc=card | src=app | id=7ff0jd
+op | 2026-11-21 15:00 | -84.52 USD | concert tickets | cat=fun | acc=card | src=app | id=w7k13i
+op | 2026-11-21 16:28 | -17.58 USD | vitamins | cat=health | acc=card | src=app | id=47wcht
+op | 2026-11-22 13:29 | -107.01 USD | weekly groceries | cat=groceries | acc=card | src=app | id=5unn8o
+op | 2026-11-22 13:40 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=1b0snf
+op | 2026-11-22 18:48 | -34.99 USD | board game | cat=fun | acc=card | src=app | id=zksef3
+rate | 2026-11-23 | USDT/USD=1.00 | src=claude
+rate | 2026-11-23 | BTC/USD=95880.37 | src=claude
+rate | 2026-11-23 | ETH/USD=3203.76 | src=claude
+op | 2026-11-23 13:15 | -15.92 USD | lunch | cat=eatout | acc=card | src=app | id=cxe0f1
+op | 2026-11-23 15:30 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=lb75up
+op | 2026-11-23 18:10 | -33.30 USD | eggs and coffee beans | cat=groceries | acc=card | src=app | id=dridq8
+op | 2026-11-24 18:57 | -20.34 USD | veggies | cat=groceries | acc=card | src=app | id=yg94gs
+op | 2026-11-25 | -4.99 USD | news app | cat=subs | acc=card | src=import | id=7b23im
+op | 2026-11-25 09:43 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=01wnnb
+op | 2026-11-25 09:53 | -4.95 USD | flat white | cat=coffee | acc=card | src=app | id=scsfiw
+op | 2026-11-25 12:35 | -18.30 USD | sandwich | cat=eatout | acc=card | src=claude | id=msmrju
+op | 2026-11-25 14:18 | -16.20 USD | running socks | cat=shopping | acc=card | src=app | id=tnbmj9
+op | 2026-11-25 14:56 | +575.00 USD | Invoice 261104: monthly retainer | cat=client | acc=checking | src=claude | id=tpkqtg
+op | 2026-11-25 16:17 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=37rhra
+op | 2026-11-25 18:02 | -22.48 USD | pharmacy | cat=health | acc=card | src=app | id=0w1l55
+op | 2026-11-25 19:19 | -8.82 USD | milk and bread | cat=groceries | acc=card | src=app | id=4czhuv
+op | 2026-11-26 09:43 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=qfcl3m
+op | 2026-11-26 11:48 | +1504.75 USD | Invoice 261105: settings screens | cat=client | acc=checking | src=claude | note=net of card processing fee | id=8ts3xk
+op | 2026-11-26 15:30 | -28.50 USD | flowers and wine for the host | cat=gifts | acc=card | src=app | id=bs45js
+op | 2026-11-26 17:27 | -4.49 USD | bike share | cat=transport | acc=card | src=app | id=xyvekw
+op | 2026-11-27 09:44 | -5.80 USD | subway x2 | cat=transport | acc=card | src=claude | id=r7izio
+op | 2026-11-27 11:06 | -29.74 USD | kitchen stuff | cat=shopping | acc=card | src=app | id=zjpvk9
+op | 2026-11-27 14:07 | +1028.96 USD | Invoice 261106: mobile app UI kit | cat=client | acc=checking | src=claude | note=net of card processing fee | id=6b0pgh
+op | 2026-11-27 18:16 | -18.00 USD | fruit | cat=groceries | acc=card | src=app | id=7teeqw
+op | 2026-11-28 09:44 | -6.25 USD | cappuccino | cat=coffee | acc=card | src=app | id=tofmax
+op | 2026-11-28 09:44 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=q58i5u
+op | 2026-11-28 11:28 | -30.51 USD | books | cat=shopping | acc=card | src=claude | id=c8p0xz
+op | 2026-11-28 21:34 | -29.10 USD | thai takeout | cat=eatout | acc=card | src=app | id=w7w7j2
+op | 2026-11-29 12:04 | -24.19 USD | bagels | cat=eatout | acc=card | src=app | id=gbg677
+op | 2026-11-29 13:07 | -85.50 USD | supermarket | cat=groceries | acc=card | src=app | id=chv2ph
+rate | 2026-11-30 | USDT/USD=1.00 | src=claude
+rate | 2026-11-30 | BTC/USD=92400.00 | src=claude
+rate | 2026-11-30 | ETH/USD=3020.00 | src=claude
+op | 2026-11-30 08:23 | -19.66 USD | taxi | cat=transport | acc=card | src=app | id=quouo3
+op | 2026-11-30 08:32 | -9.60 USD | coffee and croissant | cat=coffee | acc=card | src=app | id=ncgzn9
+op | 2026-11-30 08:58 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=0lk25l
+op | 2026-11-30 | +26.48 USD | INTEREST PAYMENT | cat=interest | acc=savings | src=bank | bank_id=int20261130 | id=p936da
+balance | 2026-11-30 | account=checking | 23940.40 USD | src=bank
+balance | 2026-11-30 | account=savings | 7969.01 USD | src=bank
+balance | 2026-11-30 | account=card | 121.54 USD | src=bank
+transfer | 2026-12-01 | 550.00 USD | from=checking | to=card | src=app | id=1vqm5e
+op | 2026-12-01 | -1850.00 USD | Rent for December | cat=rent | acc=checking | src=claude | id=mtw0rj
+op | 2026-12-01 10:03 | -5.75 USD | cold brew | cat=coffee | acc=card | src=app | id=54tlhl
+op | 2026-12-01 12:28 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=ebaugc
+op | 2026-12-01 20:19 | -33.33 USD | bakery | cat=groceries | acc=card | src=app | id=co9f0i
+op | 2026-12-02 11:20 | +2400.00 USD | Invoice 261201: monthly retainer | cat=client | acc=checking | src=claude | id=ltp8jp
+op | 2026-12-02 18:33 | -17.41 USD | snacks | cat=groceries | acc=card | src=app | id=ijc8xq
+op | 2026-12-03 | -10.99 USD | music subscription | cat=subs | acc=card | src=import | id=bcj4pi
+op | 2026-12-03 09:06 | -5.80 USD | subway x2 | cat=transport | acc=card | src=app | id=l8omk5
+rate | 2026-12-04 | USDT/USD=1.00 | src=claude
+rate | 2026-12-04 | BTC/USD=91240.00 | src=claude
+rate | 2026-12-04 | ETH/USD=3068.80 | src=claude
+trade | 2026-12-04 21:48 | BUY | BTC | 0.0025 | price=91240.00 USDT | fee=0.23 USDT | acc=exchange | src=import | id=n00oz6
+op | 2026-12-05 | -39.00 USD | gym membership | cat=health | acc=card | src=import | id=iricxg
+op | 2026-12-05 09:01 | -33.14 USD | farmers market | cat=groceries | acc=cash | src=app | id=v59kol
+op | 2026-12-05 11:57 | -5.75 USD | latte | cat=coffee | acc=card | src=app | id=s127f7
+op | 2026-12-05 16:50 | -15.84 USD | running socks | cat=shopping | acc=card | src=claude | id=ieqbs6
+op | 2026-12-05 20:46 | -38.18 USD | sushi | cat=eatout | acc=card | src=app | id=1nw9zq
+op | 2026-12-06 12:38 | -2.90 USD | subway | cat=transport | acc=card | src=app | id=6wjfbu
+op | 2026-12-06 12:52 | -13.05 USD | falafel wrap | cat=eatout | acc=card | src=app | id=tr30g1
+op | 2026-12-06 14:40 | -64.50 USD | holiday gifts | cat=gifts | acc=card | src=app | id=i9xhtp
+op | 2026-12-06 16:06 | -20.54 USD | phone case | cat=shopping | acc=card | src=app | id=qthri0
+op | 2026-12-06 20:49 | -17.62 USD | cinema | cat=fun | acc=card | src=app | id=ctdpbl
+rate | 2026-12-07 | USDT/USD=1.00 | src=claude
+rate | 2026-12-07 | BTC/USD=93022.07 | src=claude
+rate | 2026-12-07 | ETH/USD=3093.47 | src=claude
+op | 2026-12-07 08:04 | -2.90 USD | bus | cat=transport | acc=card | src=app | id=1ah2py
+op | 2026-12-07 09:00 | -20.04 USD | taxi | cat=transport | acc=card | src=app | id=s9nkt5
+op | 2026-12-07 09:04 | -4.50 USD | flat white | cat=coffee | acc=card | src=claude | id=i4jsdh
+transfer | 2026-12-07 | 400.00 USD | from=checking | to=savings | src=claude | id=uhknxs
+op | 2026-12-07 13:15 | -38.00 USD | gift for mom | cat=gifts | acc=card | src=app | id=mdw8x5
+op | 2026-12-07 18:02 | -23.52 USD | fruit | cat=groceries | acc=card | src=app | id=061j6t
+op | 2026-12-07 19:20 | -16.05 USD | cinema | cat=fun | acc=card | src=app | id=kmdapy
+op | 2026-12-08 08:52 | -5.25 USD | coffee | cat=coffee | acc=card | src=app | id=p6ou20
+op | 2026-12-08 13:20 | -17.40 USD | lunch | cat=eatout | acc=card | src=app | id=xxh9yl
+op | 2026-12-08 16:05 | +1450.00 USD | Invoice 261202: pricing page | cat=client | acc=checking | src=claude | id=jc53wg
+op | 2026-12-08 18:40 | -46.85 USD | groceries | cat=groceries | acc=card | src=app | id=6pntj8
+op | 2026-12-08 20:10 | -16.50 USD | cinema | cat=fun | acc=card | src=app | id=84gqfb
+rate | 2026-12-08 | USDT/USD=1.00 | src=claude
+rate | 2026-12-08 | BTC/USD=91830.00 | src=claude
+rate | 2026-12-08 | ETH/USD=3135.00 | src=claude
+rate | 2026-12-14 | USDT/USD=1.00 | src=claude
+rate | 2026-12-14 | BTC/USD=91830.00 | src=claude
+rate | 2026-12-14 | ETH/USD=3135.00 | src=claude
+rate | 2026-12-21 | USDT/USD=1.00 | src=claude
+rate | 2026-12-21 | BTC/USD=91830.00 | src=claude
+rate | 2026-12-21 | ETH/USD=3135.00 | src=claude
+rate | 2026-12-28 | USDT/USD=1.00 | src=claude
+rate | 2026-12-28 | BTC/USD=91830.00 | src=claude
+rate | 2026-12-28 | ETH/USD=3135.00 | src=claude

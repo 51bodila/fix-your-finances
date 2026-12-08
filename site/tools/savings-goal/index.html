@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Savings goal calculator: how much to save each month</title>
+  <meta name="description" content="Set a goal amount and a date. See how much to put away each month, with what you already have and the interest it earns. A progress jar shows how far along you are. Free and private.">
+  <link rel="canonical" href="https://ai-bookkeeping.fullist.dev/tools/savings-goal/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dce3ed">
+  <link rel="icon" type="image/png" sizes="32x32" href="/app/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/app/assets/apple-touch-icon.png">
+  <link rel="preload" href="/app/ui/fonts/fraunces-soft-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/app/ui/fonts/fraunces-soft-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app/ui/tokens.css">
+  <link rel="stylesheet" href="/app/ui/shell.css">
+  <link rel="stylesheet" href="/tools/_shared/tools.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { var t = JSON.parse(localStorage.getItem('fyf:theme') || '"light"'); if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the calculator</a>
+  <div class="tl-shell"><div class="tl-frame">
+
+    <header class="tl-bar">
+      <a class="tl-brand" href="/" aria-label="Fix your finances: open the dashboard"><img src="/app/assets/icon-192.png" alt="" width="32" height="32"><span>Fix your finances</span></a>
+      <nav class="tl-nav" aria-label="Main"><a href="/tools/">Free tools</a><a href="/">Dashboard</a></nav>
+      <div class="tl-bar__end">
+        <button class="tl-find" type="button" data-search aria-label="Search the tools" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="tl-find__text">Search tools</span><kbd class="tl-kbd" data-kbd>Ctrl K</kbd></button>
+        <a class="btn btn--primary btn--sm tl-dash" href="/">Open the dashboard</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="tl-work">
+        <div class="tl-left">
+          <nav class="tl-crumbs" aria-label="Breadcrumb" data-enter><ol><li><a href="/tools/">Free tools</a></li><li><a href="/tools/#saving">Saving</a></li></ol></nav>
+          <div class="tl-head">
+            <h1 class="tl-h1" data-enter>Save for a goal on time</h1>
+            <p class="tl-lede" data-enter style="--i:1">Pick the amount and the month. Get the monthly figure that gets you there, interest included.</p>
+            <div class="tl-head__side" data-enter style="--i:2">
+              <span class="tl-pill"><i aria-hidden="true"></i>Runs on this device</span>
+              <button type="button" class="btn btn--sm tl-save" data-star="savings-goal" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg><span>Save</span></button>
+            </div>
+          </div>
+          <section class="card tl-in" aria-labelledby="in-title" data-enter style="--i:3" data-inputs>
+            <div class="tl-in__head"><h2 class="tl-h2" id="in-title">Your goal</h2><label class="sr-only" for="f-cur">Currency</label><select class="input tl-cur" id="f-cur" data-currency></select></div>
+            <div class="tl-fields">
+      <div class="tl-fields tl-fields--2">
+        
+  <div class="field tl-wide">
+    <label class="field__label" for="f-target">Goal amount</label>
+    <span class="tl-affix" style="--pre:14px;">
+      <span class="tl-pre" data-sym>$</span>
+      <input class="input" id="f-target" data-k="target" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="12000">
+      
+    </span>
+    
+  </div>
+        <div class="field"><label class="field__label" for="f-bym">Reach it by</label><select class="input" id="f-bym" data-k="bym"></select></div>
+        <div class="field"><label class="field__label" for="f-byy"><span class="sr-only">Year</span>&nbsp;</label><select class="input" id="f-byy" data-k="byy"></select></div>
+        
+  <div class="field">
+    <label class="field__label" for="f-saved">Saved so far</label>
+    <span class="tl-affix" style="--pre:14px;">
+      <span class="tl-pre" data-sym>$</span>
+      <input class="input" id="f-saved" data-k="saved" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="2000">
+      
+    </span>
+    
+  </div>
+        
+  <div class="field">
+    <label class="field__label" for="f-ret">Yearly interest</label>
+    <span class="tl-affix" style="--post:22px">
+      
+      <input class="input" id="f-ret" data-k="ret" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="4">
+      <span class="tl-post">%</span>
+    </span>
+    
+  </div>
+      </div></div>
+          </section>
+        </div>
+        <div class="tl-out">
+          <section class="tl-answer" aria-labelledby="ans-title" data-enter style="--i:2">
+            <img class="tl-answer__obj" src="/app/assets/obj-jar-320.webp" alt="" width="320" height="320" data-enter style="--i:3">
+            <h2 class="sr-only" id="ans-title">The answer</h2>
+            <div class="tl-answer__body">
+              <p class="tl-big" data-big><span class="tl-minor">&nbsp;</span></p>
+              <p class="tl-mean" data-mean aria-live="polite">Working it out…</p>
+              <div class="tl-strip"><div class="tl-stat"><b data-s="months">&nbsp;</b><span>Months left</span></div><div class="tl-stat"><b data-s="pct">&nbsp;</b><span>Already there</span></div><div class="tl-stat"><b data-s="growth">&nbsp;</b><span>Interest adds</span></div></div>
+            </div>
+            <div class="tl-answer__foot"><p class="tl-est">Interest is added monthly at the rate you typed.</p><button type="button" class="tl-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><span>Copy result</span></button></div>
+          </section>
+
+      <section class="tl-card" data-reveal aria-labelledby="c-jar"><div class="tl-card__head"><h3 class="tl-h3" id="c-jar">Your jar today</h3></div><div class="tl-jarwrap" data-jar></div></section>
+        </div>
+      </div>
+      <details class="tl-how" data-reveal>
+        <summary><h2 class="tl-h2">How this is calculated</h2></summary>
+        <div class="tl-how__body">
+      <p>What you have grows each month by one twelfth of the yearly interest. The monthly amount is the payment that fills the rest by the goal month: payment = (goal − what you have grown to) × r ÷ ((1 + r)<sup>n</sup> − 1), where r is the monthly rate and n the number of months.</p>
+      <ul><li>With 0% interest it is simply (goal − saved) ÷ months.</li><li>Months are counted from this month to the goal month.</li></ul></div>
+      </details>
+      <section class="tl-more" aria-labelledby="more-title">
+        <div class="tl-more__head"><h2 class="tl-h2" id="more-title">More free tools</h2><a href="/tools/">All 9 tools</a></div>
+        <div class="tl-more__grid">
+          <a class="tl-mini" href="/tools/emergency-fund/" data-reveal style="--i:0"><div><b>Emergency fund</b><span>How big a cushion you need and when you will have it.</span></div><img src="/app/assets/obj-shield-320.webp" alt="" width="150" height="150"></a>
+          <a class="tl-mini" href="/tools/currency-converter/" data-reveal style="--i:1"><div><b>Currency converter</b><span>Today’s ECB rates, kept on your device for offline use.</span></div><img src="/app/assets/obj-drive-320.webp" alt="" width="150" height="150"></a>
+          <a class="tl-mini" href="/tools/salary-after-tax/" data-reveal style="--i:2"><div><b>Salary after tax</b><span>Your take-home pay in six countries.</span></div><img src="/app/assets/obj-book-320.webp" alt="" width="150" height="150"></a>
+        </div>
+      </section>
+
+      <div class="tl-track" data-reveal>
+        <p>Your money changes every day. The dashboard keeps these numbers live from your own Google Doc, with no sign-up.</p>
+        <a class="tl-quiet" href="/">Track this every day: the free dashboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </main>
+
+    <footer class="tl-foot">
+      <p>Everything here is worked out in your browser. Nothing you type or drop is sent anywhere.</p>
+      <p>Made by <a href="https://x.com/51bodila" rel="noopener">@51bodila</a>. Open source on <a href="https://github.com/51bodila/fix-your-finances" rel="noopener">GitHub</a>.</p>
+    </footer>
+  </div></div>
+  <script type="module">
+    import { boot } from '/tools/_shared/tools.js';
+    boot({ slug: 'savings-goal' });
+    import('/tools/savings-goal/tool.js').catch((err) => {
+      console.error(err);
+      const m = document.querySelector('[data-mean]');
+      if (m) m.textContent = 'This calculator could not load. Reload the page; if it keeps failing, your browser may be too old for it.';
+    });
+  </script>
+</body>
+</html>

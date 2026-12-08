@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fix your finances</title>
+  <meta name="description" content="Your money on one calm dashboard. Type “coffee 4” and the numbers change. Your data stays in your own Google Drive.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#e4e8ea" id="theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Finances">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="/app/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/app/assets/apple-touch-icon.png">
+  <link rel="preload" href="/app/ui/fonts/fraunces-soft-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/app/ui/fonts/fraunces-soft-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app/ui/tokens.css">
+  <link rel="stylesheet" href="/app/ui/shell.css">
+  <link rel="stylesheet" href="/app/ui/dashboard.css">
+  <link rel="stylesheet" href="/app/ui/spendcard.css">
+  <script>
+    // Theme before first paint, so a dark-theme person never sees a white flash.
+    try {
+      var t = localStorage.getItem('fyf:theme');
+      t = t ? JSON.parse(t) : 'light';
+      if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (t) document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <script type="module" src="/app/ui/shell.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="app" id="app">
+    <div class="frame">
+      <nav class="rail" aria-label="Main">
+        <a class="rail__logo" href="#/" aria-label="Fix your finances, Dashboard">
+          <img src="/app/assets/icon-192.png" alt="" width="44" height="44">
+        </a>
+        <ul class="rail__nav" role="list">
+          <li><a class="rail__link" href="#/" data-route="dashboard" aria-label="Dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2.2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2.2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2.2"/></svg><span class="rail__tip">Dashboard</span></a></li>
+          <li><a class="rail__link" href="#/home" data-route="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5V20h6v-5h4v5h6v-6.5"/><path d="M2.5 12 12 4l9.5 8"/></svg><span class="rail__tip">Home</span></a></li>
+          <li><a class="rail__link" href="#/settings" data-route="settings" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span class="rail__tip">Settings</span></a></li>
+        </ul>
+        <a class="rail__me" href="#/settings" aria-label="Your photo and name" data-avatar></a>
+      </nav>
+      <main class="main" id="main" tabindex="-1">
+        <div class="view" id="view" aria-live="off"></div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="tabbar glass" aria-label="Main">
+    <span class="tabbar__bubble" aria-hidden="true"></span>
+    <a class="tab" href="#/" data-route="dashboard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="2.2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2.2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2.2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2.2"/></svg><span>Dashboard</span></a>
+    <a class="tab" href="#/home" data-route="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5V20h6v-5h4v5h6v-6.5"/><path d="M2.5 12 12 4l9.5 8"/></svg><span>Home</span></a>
+    <a class="tab" href="#/settings" data-route="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg><span>Settings</span></a>
+  </nav>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+  <noscript><p class="noscript">This dashboard needs JavaScript. Your book is a plain Google Doc, so you can always read it there.</p></noscript>
+</body>
+</html>

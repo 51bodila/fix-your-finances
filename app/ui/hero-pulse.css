@@ -1,0 +1,32 @@
+/* Hero art "pulse": the month as living data art. Everything is scoped under .hero--art-pulse. */
+
+.hero--art-pulse {
+  background: #08573f;
+}
+
+.hero--art-pulse .hero__art { overflow: hidden; }
+
+.hero--art-pulse .pulse__canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+}
+
+.hero--art-pulse .pulse__fig {
+  position: absolute; left: var(--pulse-x, 20px); right: 12px; top: var(--pulse-top, 84px);
+  display: grid; gap: 4px; justify-items: start; pointer-events: none;
+  font-family: var(--font);
+}
+
+.hero--art-pulse .pulse__cap {
+  margin: 0; font-size: 0.8125rem; font-weight: 400; line-height: 1;
+  letter-spacing: 0.02em; color: rgba(232, 250, 205, 0.82);
+}
+
+.hero--art-pulse .pulse__num {
+  margin: 0; font-family: var(--font); font-weight: 300; font-size: var(--pulse-fs, 64px);
+  line-height: 1; letter-spacing: -0.035em; font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+  color: #fff;
+  padding-bottom: 0.06em;
+}
+
+.hero--art-pulse .pulse__num.is-neg { color: #ffd2c2; }

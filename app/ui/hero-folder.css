@@ -1,0 +1,110 @@
+/* Hero art "folder": the book as a physical file folder. Everything is scoped under .hero--art-folder. */
+.hero--art-folder.hero { --ff-ground: #06241a; --ff-step: #0c3023; --ff-ink: #e4efdc; --ff-lime: #cdeb9a; background: var(--ff-ground); }
+.hero--art-folder .ff { position: absolute; inset: 0; overflow: hidden; }
+.hero--art-folder .ff__stage {
+  position: absolute; left: 50%; top: var(--top, 90px); width: 400px; height: 300px;
+  transform: translateX(-50%) scale(var(--k, 0.8)); transform-origin: 50% 0;
+  perspective: 1100px; opacity: 0; transition: opacity 500ms var(--ease-out);
+}
+.hero--art-folder .ff.is-ready .ff__stage { opacity: 1; }
+.hero--art-folder .ff__float, .hero--art-folder .ff__tilt, .hero--art-folder .ff__folder {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+}
+.hero--art-folder .ff__float { animation: ff-float 7.5s ease-in-out infinite alternate; }
+.hero--art-folder .ff.is-paused .ff__float { animation-play-state: paused; }
+.hero--art-folder .ff__folder { transform: rotateX(7deg) rotateY(-11deg) rotateZ(-1.5deg); }
+.hero--art-folder .ff__shadow {
+  position: absolute; left: 6%; bottom: -30px; width: 88%; height: 38px;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.62), transparent);
+  transform: translateZ(-30px);
+}
+.hero--art-folder .ff__leaf { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.hero--art-folder .ff__leaf--back { filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.45)); }
+.hero--art-folder .ff__year {
+  position: absolute; right: 16px; top: 12px; transform: translateZ(2px);
+  font-family: var(--font); font-weight: var(--w-regular); font-size: 22px; line-height: 1; letter-spacing: 0.04em;
+  color: #b9e98d; font-variant-numeric: tabular-nums lining-nums;
+}
+.hero--art-folder .ff__sheets { position: absolute; left: 142px; top: 0; width: 134px; height: 300px; transform: translateZ(8px); pointer-events: none; }
+.hero--art-folder .ff__sheet {
+  position: absolute; left: 0; top: 10px; width: 134px; height: 170px; padding: 8px 9px;
+  background: #f6f9e4; border-radius: 3px;
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.5), 0 6px 14px rgba(0, 20, 10, 0.35);
+  transform: rotate(var(--rot, 0deg)); transform-origin: 50% 100%;
+  color: #0b3b27; font-family: var(--font); display: grid; align-content: start; gap: 2px;
+}
+.hero--art-folder .ff__sheet b { font-weight: var(--w-bold); font-size: 13px; line-height: 1.15; letter-spacing: -0.005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums lining-nums; }
+.hero--art-folder .ff__sheet b.is-in-money { color: #0a6e4d; }
+.hero--art-folder .ff__sheet i { font-style: normal; font-weight: var(--w-regular); font-size: 10.5px; line-height: 1.2; color: #4b6a58; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hero--art-folder .ff__sheet u { display: block; height: 1px; margin-top: 9px; background: rgba(11, 59, 39, 0.14); text-decoration: none; }
+.hero--art-folder .ff__front { position: absolute; inset: 0; transform: translateZ(16px); transform-style: preserve-3d; }
+.hero--art-folder .ff__front .ff__leaf { filter: drop-shadow(0 -2px 8px rgba(0, 0, 0, 0.18)); }
+.hero--art-folder .ff__tag {
+  position: absolute; font-family: var(--font); color: #0b3b27; white-space: nowrap;
+  font-size: 12.5px; line-height: 1; letter-spacing: 0.02em; transform: translateZ(2px);
+}
+.hero--art-folder .ff__tag:empty { display: none; }
+.hero--art-folder .ff__tag--tab { left: 17px; top: 40px; font-weight: var(--w-bold); font-size: 14px; letter-spacing: 0; }
+.hero--art-folder .ff__tag--lines { right: 20px; top: 74px; font-weight: var(--w-medium); color: rgba(255, 255, 255, 0.92); font-variant-numeric: tabular-nums; }
+.hero--art-folder .ff__tag--name { left: 22px; bottom: 15px; font-weight: var(--w-bold); font-size: 17px; letter-spacing: -0.005em; }
+.hero--art-folder .ff__tag--cap { right: 22px; bottom: 17px; font-weight: var(--w-medium); color: #0b3b27; opacity: 0.85; }
+.hero--art-folder .ff__ht { position: absolute; left: 28px; top: 88px; width: 344px; height: 120px; transform: translateZ(8px); }
+.hero--art-folder .ff__ht-layer { position: absolute; inset: 0; transition: opacity 360ms var(--ease-out); }
+.hero--art-folder .ff__ht-layer.is-out { opacity: 0; }
+.hero--art-folder .ff__ht-svg { display: block; width: 100%; height: 100%; overflow: visible; fill: #03231a; }
+.hero--art-folder .ff__ht-layer.is-in .ff__band { animation: ff-band 720ms var(--ease-out) both; animation-delay: calc(var(--i) * 40ms); }
+
+/* the hand rides in the same 3D group as the folder, above its front. Tune the three vars if the photo's fingertips sit elsewhere. */
+.hero--art-folder .ff__hand {
+  position: absolute; left: var(--hand-x, 100px); top: var(--hand-y, 96px); width: var(--hand-w, 440px); height: auto; aspect-ratio: 709 / 615; max-width: none;
+  transform: translateZ(34px); pointer-events: none; user-select: none; -webkit-user-drag: none;
+  opacity: 0; transition: opacity 500ms var(--ease-out);
+  filter: drop-shadow(0 14px 12px rgba(0, 18, 10, 0.34)) drop-shadow(0 3px 3px rgba(0, 18, 10, 0.3));
+}
+.hero--art-folder .ff__hand.is-on { opacity: 1; }
+/* phones have no cursor: the pair sways slowly so it reads as held */
+@media (hover: none), (pointer: coarse) {
+  .hero--art-folder .ff__tilt { animation: ff-sway 9s ease-in-out infinite alternate; }
+  .hero--art-folder .ff.is-paused .ff__tilt { animation-play-state: paused; }
+}
+
+@keyframes ff-sway {
+  from { transform: rotateX(-2.5deg) rotateY(-5deg); }
+  to { transform: rotateX(2.5deg) rotateY(5deg); }
+}
+@keyframes ff-float {
+  from { transform: translateY(-4px) rotateZ(-0.5deg); }
+  to { transform: translateY(5px) rotateZ(0.6deg); }
+}
+@keyframes ff-band {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--art-folder .ff__float, .hero--art-folder .ff__tilt { animation: none !important; }
+  .hero--art-folder .ff__hand { transition: none; }
+  .hero--art-folder .ff__stage { transition: none; }
+  .hero--art-folder .ff__ht-layer, .hero--art-folder .ff__ht-layer.is-in .ff__band { transition: none; animation: none; }
+}
+
+/* Placement for the owner's hand photo (709x615, fingertips in its top-left third): like his reference, the
+   fingers rest on the lower right of the folder, under the figure, and the palm and forearm hang below it.
+   The month caption moves up under the brand so the fingers never cover it. */
+.hero--art-folder .ff__tag--cap { right: auto; bottom: auto; left: 17px; top: 60px; }
+
+/* Card layout: top row pinned, strip pinned to the bottom, nothing in the strip is ever truncated. */
+.hero--art-folder.hero { justify-content: flex-start; }
+@media (max-width: 899.98px) { .hero--art-folder.hero { min-height: 340px; height: clamp(340px, calc(100svh - var(--hero-top, 296px) - 146px), 560px); } }  /* first view: the strip must end above the quick-add + tab dock */
+.hero--art-folder .hero__strip { margin-top: auto; }
+.hero--art-folder .hero__stat { flex-direction: column; align-items: flex-start; gap: 8px; }
+.hero--art-folder .hero__stat dt { white-space: normal; overflow: visible; text-overflow: clip; }
+/* Flat surfaces, one tone step above the ground, no outline, no blur: the hand passes behind the strip cleanly. */
+.hero--art-folder .hero__strip.glass, .hero--art-folder .hero__strip {
+  background: var(--ff-step); border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.hero--art-folder .hero__strip::before, .hero--art-folder .hero__strip::after { display: none; }
+.hero--art-folder .hero__demo {
+  background: var(--ff-step); border: 0; border-radius: 999px; padding: 8px 14px; color: var(--ff-ink);
+  -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none;
+}
+.hero--art-folder .hero__demo b { color: var(--ff-lime); text-decoration-color: rgba(205, 235, 154, 0.55); }

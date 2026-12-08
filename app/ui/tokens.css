@@ -1,0 +1,489 @@
+/* =====================================================================================
+   fix-your-finances · tokens and shared components
+   Direction: "green glass" (the owner's pictures 1-2, 8 Dec). A cool light-grey page, one big white
+   rounded frame, white cards with soft shadows, one deep emerald for the accent and the hero
+   backdrop, dark rounded icon tiles (picture 1), one warm orange used once or twice,
+   big soft-serif tabular numbers in Fraunces Soft, Apple-style glass only on layers that float over
+   something (the photo, the blue field, content scrolling under a bar).
+
+   Load order on every page: tokens.css -> shell.css -> the screen's own css.
+   Every colour, radius, shadow, blur, font and spacing is a variable below. A theme is a
+   [data-theme="..."] block on <html> that overrides variables only (see "dark" at the end).
+   Never write a raw hex in a component: add a token here instead.
+
+   COMPONENT CLASSES (use these in home.js / settings.js; markup in brackets)
+   Surfaces
+     .card                 white panel, radius --r-card, padding --pad-card, soft shadow (--shadow-card)
+     .card--accent         solid accent field, white text (one per screen at most; .card--blue is an alias)
+     .tile                 40px dark rounded-square icon tile (picture 1); put one outline svg inside
+     .card__head           title row: [h2.card__title][.card__aside] ; .card__title is 17/600
+     .glass                frosted layer for things that float (bars, sheets, toasts, pills over photos)
+     .glass--clear         lighter frost for use over the blue field or a photo; text turns white
+   Controls
+     .btn                  pill button, 44px tall, neutral (inset fill)
+     .btn--primary         accent fill, white text (one per view)
+     .btn--dark            ink fill (the "Follow" button style)
+     .btn--ghost           text only, for secondary actions; .btn--danger red text
+     .btn--sm              36px tall
+     .icon-btn             44px round button with an outline icon; .icon-btn--glass over photos
+     .chip                 32px pill for one-tap actions and filters; [aria-pressed="true"] = selected
+     .seg                  segmented control: [div.seg role=tablist > span.seg__thumb + button.seg__btn*]
+                           shell.js exports segmented(el, onChange) to wire the sliding thumb
+     .field / .field__label / .input   labelled text field; inputs are 16px so phones never zoom
+     .badge                small pill next to a value: .badge--warn .badge--ok .badge--muted
+   Overlays (shell.js gives home/settings these through ctx)
+     ctx.toast(text, { action?: { label, onClick }, tone?: 'ok'|'error' })   glass toast, 5 s
+     ctx.openSheet(contentEl, { title }) -> close()                          glass bottom sheet
+   Type
+     .t-display            the greeting, light, very large
+     .t-hero               the biggest figure on a screen (light, tabular)
+     .t-figure             a secondary figure (28px, regular)
+     .t-title              card title 17/600     .t-label  14/500 muted     .t-meta  13 muted
+     .num                  tabular figures (always use on money)      .num__minor  smaller cents
+     .pos / .neg           good / bad money colour (text tokens, never the series colour)
+   Motion
+     --ease-out for entrances, --ease-in-out for things moving on screen, --ease-drawer for sheets.
+     Only transform and opacity animate. Hover styles live inside @media (hover:hover) and (pointer:fine).
+   ===================================================================================== */
+
+/* The one font: Fraunces (OFL) with its SOFT axis at 100 and WONK at 0, the closest free twin of the
+   soft serif the owner picked. Static cuts built from the google/fonts variable TTF by .private/fonts/build-fraunces-soft.py: 300 = the display cut
+   (opsz 72, used for the greeting and the big figures), 400/500/600 = the text cut (opsz 20).
+   Digits are re-spaced to one width in every cut, so money columns and the number roll stay steady. */
+@font-face {
+  font-family: 'Fraunces Soft';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url('/app/ui/fonts/fraunces-soft-300.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces Soft';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/app/ui/fonts/fraunces-soft-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces Soft';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/app/ui/fonts/fraunces-soft-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Fraunces Soft';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/app/ui/fonts/fraunces-soft-600.woff2') format('woff2');
+}
+
+:root {
+  color-scheme: light;
+
+  /* ---- type ---- */
+  --font: 'Fraunces Soft', ui-serif, Georgia, 'Times New Roman', serif;
+  --fs-display: clamp(2.5rem, 1.6rem + 2.6vw, 3.75rem);   /* 40 -> 60  greeting */
+  --fs-hero: clamp(3.5rem, 2.2rem + 3.4vw, 6rem);          /* 56 -> 96  the answer figure */
+  --fs-figure-lg: clamp(2.25rem, 1.8rem + 1vw, 3rem);      /* 36 -> 48  card lead figures */
+  --fs-figure: 1.75rem;                                    /* 28 */
+  --fs-stat: 1.25rem;                                      /* 20 */
+  --fs-title: 1.0625rem;                                   /* 17 */
+  --fs-body: 1rem;                                         /* 16 */
+  --fs-sm: 0.875rem;                                       /* 14 */
+  --fs-xs: 0.8125rem;                                      /* 13 */
+  --fs-2xs: 0.8125rem;                                     /* 13, smallest caption */
+  --w-light: 300;
+  --w-regular: 400;
+  --w-medium: 500;
+  --w-bold: 600;
+  --track-display: -0.02em;
+  --track-figure: -0.02em;
+  --track-title: -0.01em;
+  --lh-tight: 1.02;
+  --lh-title: 1.25;
+  --lh-body: 1.5;
+
+  /* ---- colour: surfaces ---- */
+  --page: #e4e8ea;            /* the one page background: cool light grey */
+  --frame: #f6f7f7;           /* the big rounded frame */
+  --card: #ffffff;            /* cards */
+  --inset: #f0f2f1;           /* inputs, segmented track, empty bars, calendar cells */
+  --inset-2: #e5e9e7;         /* pressed inset */
+  --line: rgba(17, 28, 23, 0.08);   /* the rare divider */
+  --scrim: rgba(12, 22, 17, 0.28);
+
+  /* ---- colour: text ---- */
+  --ink: #111c17;             /* 17.6:1 on white */
+  --ink-2: #3b4641;           /* 9.6:1  secondary text */
+  --ink-3: #5b6560;           /* 6.0:1  meta, labels (5.6:1 on --inset) */
+  --ink-4: #98a29d;           /* decoration only: axis dots, empty days. Never for text */
+
+  /* ---- colour: accent and signals ---- */
+  --accent: #0a7a55;          /* deep emerald; white text on it 5.35:1; passes the dataviz palette check with --warm */
+  --accent-press: #08684a;
+  --accent-deep: #0a6e4d;     /* the hero backdrop, same hue one step deeper (white 6.3:1) */
+  --accent-soft: #e2f2ea;     /* selected chip, today's tint, icon chips */
+  --accent-wash: #b9dccb;     /* past points, empty goal bars, quiet marks */
+  --on-accent: #ffffff;
+  --on-accent-2: rgba(255, 255, 255, 0.86);
+  --warm: #ec6b2d;            /* ONE or two warm marks: the over-limit bar, the follow dot */
+  --warm-ink: #b8501f;        /* warm text, 5.0:1 */
+  --warm-soft: #fdebe1;
+  --pos: #0a7d46;             /* good money, text 5.2:1 */
+  --pos-mark: #19a463;
+  --pos-soft: #e3f4ea;
+  --neg: #d92d3a;             /* bad money, text 4.8:1 */
+  --neg-mark: #ef4651;
+  --neg-soft: #fde8ea;
+  --tile: #1c2420;            /* dark icon tiles (picture 1); white icon on it 15.9:1 */
+  /* spending groups (dataviz-validated: lightness band, chroma, CVD and normal-vision separation, 3:1 vs white).
+     Stack order bottom to top; --g-other is the de-emphasis neutral, --pace the over-pace cap. */
+  --g-bills: #0a7a55;
+  --g-food: #2a78d6;
+  --g-move: #c43d7e;
+  --g-fun: #8a5fe0;
+  --g-other: #86918c;
+  --pace: #ec6b2d;
+  --tip-bg: #101815;
+  --stage: #e6e9e6;           /* the backdrop behind the phone mockup (picture 14) */
+  --phone: #f8f8f6;           /* the phone mockup's body and screen */
+  --phone-edge: #dfe2de;
+  --on-tile: #ffffff;
+  --heat-1: #e2f2ea;          /* green ramp, light -> dark, one hue */
+  --heat-2: #b9dccb;
+  --heat-3: #7cc0a0;
+  --heat-4: #2f9a72;
+  --heat-5: #0a7a55;
+
+  /* ---- glass (Liquid Glass translated to CSS) ---- */
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-bg-strong: rgba(255, 255, 255, 0.8);
+  --glass-solid: #f8fafd;                         /* reduced transparency */
+  --glass-blur: 22px;
+  --glass-sat: 185%;
+  --glass-rim: rgba(255, 255, 255, 0.95);         /* light catching the top edge */
+  --glass-edge: rgba(255, 255, 255, 0.55);        /* the thin lit rim all round */
+  --glass-under: rgba(14, 23, 38, 0.05);          /* the dark lower lip */
+  --glass-depth: 0 12px 32px -12px rgba(17, 40, 30, 0.26), 0 2px 6px -2px rgba(17, 40, 30, 0.1);
+  --glass-clear-bg: rgba(255, 255, 255, 0.17);
+  --glass-clear-rim: rgba(255, 255, 255, 0.6);
+  --glass-clear-edge: rgba(255, 255, 255, 0.28);
+  --glass-clear-solid: rgba(6, 70, 48, 0.9);
+  --glass-tint: rgba(4, 58, 40, 0.5);              /* the frosted strip over the green hero: white labels clear 4.5:1 */
+
+  /* ---- shape ---- */
+  --r-frame: 32px;
+  --r-card: 26px;
+  --r-tile: 12px;
+  --r-inner: 16px;
+  --r-pill: 999px;
+
+  /* ---- space (4px grid) ---- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --pad-card: 24px;
+  --gap: 16px;
+  --rail-w: 84px;
+  --frame-max: 1560px;
+
+  /* ---- depth: soft shadows on every card (the owner: "rounded corners and shadows everywhere") ---- */
+  --shadow-card: 0 1px 2px rgba(17, 28, 23, 0.04), 0 8px 24px -10px rgba(17, 28, 23, 0.1);
+  --shadow-card-hover: 0 2px 4px rgba(17, 28, 23, 0.05), 0 22px 44px -16px rgba(17, 28, 23, 0.2);
+  --shadow-pill: 0 1px 2px rgba(17, 28, 23, 0.05), 0 4px 12px -6px rgba(17, 28, 23, 0.12);
+  --shadow-float: 0 24px 60px -18px rgba(17, 40, 30, 0.32), 0 4px 12px -4px rgba(17, 40, 30, 0.12);
+  --glow-accent: drop-shadow(0 3px 6px rgba(12, 24, 18, 0.22)); /* neutral elevation, no coloured glow (impeccable dark-glow) */
+  --glow-ring: 0 0 0 4px rgba(255, 255, 255, 0.92), 0 1px 3px rgba(12, 24, 18, 0.28); /* a lit edge, not a halo */
+
+  /* ---- motion ---- */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 140ms;
+  --dur-ui: 220ms;
+  --dur-sheet: 460ms;
+  --dur-roll: 560ms;
+  --dur-grow: 720ms;
+}
+
+/* touch targets: on coarse pointers every small control gets a 44px hit area (padding-free, via ::after) */
+@media (pointer: coarse) {
+  .btn--sm, .chip, .seg__btn, .badge--tap { position: relative; }
+  .btn--sm::after, .chip::after, .seg__btn::after, .btn--ghost::after, .btn--danger::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 50%; height: max(100%, 44px); transform: translateY(-50%);
+  }
+  .seg__btn { position: relative; min-height: 44px; height: 44px; }
+  .chip { position: relative; }
+  .btn--sm { position: relative; }
+  .btn--ghost, .btn--danger { position: relative; min-height: 44px; }
+}
+
+/* ----------------------------------- dark theme ----------------------------------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #070908;
+  --frame: #0e1210;
+  --card: #161b19;
+  --inset: #1f2522;
+  --inset-2: #29302c;
+  --line: rgba(255, 255, 255, 0.08);
+  --scrim: rgba(0, 0, 0, 0.5);
+  --ink: #f1f5f3;
+  --ink-2: #c6cfca;
+  --ink-3: #9aa59f;
+  --ink-4: #5b6660;
+  --accent: #13845c;
+  --accent-press: #0f744f;
+  --accent-deep: #0e6447;
+  --accent-soft: #15362a;
+  --accent-wash: #24493b;
+  --on-accent: #ffffff;
+  --warm: #ff8a52;
+  --warm-ink: #ff9a66;
+  --warm-soft: #3a2218;
+  --pos: #5ad19c;
+  --pos-mark: #3fbf86;
+  --pos-soft: #143026;
+  --neg: #ff6b73;
+  --neg-mark: #ff5b65;
+  --neg-soft: #3a1a1e;
+  --tile: #2a322e;
+  --g-bills: #1aa57a;
+  --g-food: #338ced;
+  --g-move: #e24d8b;
+  --g-fun: #9887ef;
+  --g-other: #7b8782;
+  --pace: #ff8a52;
+  --tip-bg: #05080a;
+  --stage: #0c100e;
+  --phone: #151a18;
+  --phone-edge: #2a312d;
+  --heat-1: #15362a;
+  --heat-2: #1d5640;
+  --heat-3: #227a58;
+  --heat-4: #2f9a72;
+  --heat-5: #5ad19c;
+  --glass-bg: rgba(26, 33, 30, 0.62);
+  --glass-bg-strong: rgba(26, 33, 30, 0.84);
+  --glass-solid: #1b2220;
+  --glass-rim: rgba(255, 255, 255, 0.16);
+  --glass-edge: rgba(255, 255, 255, 0.08);
+  --glass-under: rgba(0, 0, 0, 0.3);
+  --glass-depth: 0 12px 32px -12px rgba(0, 0, 0, 0.6), 0 2px 6px -2px rgba(0, 0, 0, 0.4);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -10px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 2px 4px rgba(0, 0, 0, 0.35), 0 22px 44px -16px rgba(0, 0, 0, 0.7);
+  --shadow-pill: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-float: 0 24px 60px -18px rgba(0, 0, 0, 0.7), 0 4px 12px -4px rgba(0, 0, 0, 0.5);
+  --glow-accent: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+  --glow-ring: 0 0 0 4px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ----------------------------------- base ----------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  background: var(--page);
+}
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3, .t-display, .t-title, .card__title { text-wrap: balance; }
+p, .t-meta, .t-label { text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: var(--accent-soft); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+button, a, [role='button'], .chip, .seg__btn, label {
+  touch-action: manipulation;
+}
+button, [role='button'], .chip, .seg__btn, .tab, .rail__link {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ----------------------------------- type ----------------------------------- */
+.num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: 'tnum' 1, 'lnum' 1; }
+.num__minor { font-size: max(0.5em, 13px); letter-spacing: 0; color: var(--ink-3); font-weight: var(--w-regular); }
+.t-display { font-size: var(--fs-display); font-weight: var(--w-light); letter-spacing: var(--track-display); line-height: var(--lh-tight); }
+.t-hero { font-size: var(--fs-hero); font-weight: var(--w-light); letter-spacing: -0.045em; line-height: 0.95; }
+.t-figure { font-size: var(--fs-figure); font-weight: var(--w-regular); letter-spacing: var(--track-figure); line-height: 1.1; }
+.t-title { font-size: var(--fs-title); font-weight: var(--w-bold); letter-spacing: var(--track-title); line-height: var(--lh-title); }
+.t-label { font-size: var(--fs-sm); font-weight: var(--w-medium); color: var(--ink-3); }
+.t-meta { font-size: var(--fs-xs); color: var(--ink-3); }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+
+/* ----------------------------------- surfaces ----------------------------------- */
+.card {
+  background: var(--card);
+  border-radius: var(--r-card);
+  padding: var(--pad-card);
+  min-width: 0;
+  position: relative;
+}
+.card { box-shadow: var(--shadow-card); }
+.card--blue, .card--accent { background: var(--accent-deep); color: var(--on-accent); }
+.tile { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: var(--r-tile); background: var(--tile); color: var(--on-tile); }
+.tile svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.card__head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); min-height: 36px; }
+.card__title { font-size: var(--fs-title); font-weight: var(--w-bold); letter-spacing: var(--track-title); line-height: var(--lh-title); }
+.card__aside { font-size: var(--fs-sm); color: var(--ink-3); white-space: nowrap; }
+
+/* Glass: a frosted layer with a lit rim. Use it only over something: a photo, the blue field,
+   or content that scrolls underneath. Over a flat page it is just a soft white panel. */
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-rim),
+    inset 0 0 0 1px var(--glass-edge),
+    inset 0 -1px 0 0 var(--glass-under),
+    var(--glass-depth);
+}
+.glass--clear {
+  color: #fff;
+  background: var(--glass-clear-bg);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 0 var(--glass-clear-rim),
+    inset 0 0 0 1px var(--glass-clear-edge),
+    0 8px 24px -12px rgba(0, 40, 26, 0.45);
+  letter-spacing: 0.005em;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: var(--glass-bg-strong); }
+  .glass--clear { background: var(--glass-clear-solid); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .glass--clear { background: var(--glass-clear-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .glass { background: var(--glass-solid); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: inset 0 0 0 1px var(--ink-3), var(--glass-depth); }
+  .glass--clear { background: var(--glass-clear-solid); box-shadow: inset 0 0 0 1px #fff; }
+}
+
+/* ----------------------------------- controls ----------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  height: 44px; padding: 0 var(--s-5);
+  border: 0; border-radius: var(--r-pill);
+  background: var(--inset); color: var(--ink);
+  font-size: var(--fs-body); font-weight: var(--w-medium); text-decoration: none; white-space: nowrap;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn--primary { background: var(--accent); color: var(--on-accent); }
+.btn--primary:active { background: var(--accent-press); }
+.btn--dark { background: var(--ink); color: var(--card); }
+.btn--ghost { background: transparent; color: var(--ink-2); padding: 0 var(--s-3); }
+.btn--danger { background: transparent; color: var(--neg); padding: 0 var(--s-3); }
+.btn--sm { height: 36px; padding: 0 var(--s-4); font-size: var(--fs-sm); }
+.btn[disabled] { opacity: 0.45; pointer-events: none; }
+
+.icon-btn {
+  display: inline-grid; place-items: center; flex: none;
+  width: 44px; height: 44px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: var(--inset); color: var(--ink-2);
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) ease;
+}
+.icon-btn svg { width: 20px; height: 20px; }
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn--glass { background: rgba(255, 255, 255, 0.92); color: var(--accent); }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; flex: none;
+  height: 34px; padding: 0 14px;
+  border: 0; border-radius: var(--r-pill);
+  background: var(--inset); color: var(--ink-2);
+  font-size: var(--fs-sm); font-weight: var(--w-medium); white-space: nowrap;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) ease, color var(--dur-ui) ease;
+}
+.chip:active { transform: scale(0.96); }
+.chip[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); }
+.chip .num { color: var(--ink-3); }
+
+.seg {
+  position: relative; display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  padding: 4px; border-radius: var(--r-pill); background: var(--inset);
+  isolation: isolate;
+}
+.seg__thumb {
+  position: absolute; z-index: -1; top: 4px; bottom: 4px; left: 0;
+  border-radius: var(--r-pill); background: var(--card);
+  box-shadow: 0 1px 2px rgba(14, 23, 38, 0.08), 0 4px 10px -4px rgba(14, 23, 38, 0.12);
+  transition: transform 380ms var(--ease-drawer), width 380ms var(--ease-drawer);
+  will-change: transform;
+}
+.seg__btn {
+  height: 40px; min-width: 88px; padding: 0 var(--s-4);
+  border: 0; background: transparent; border-radius: var(--r-pill);
+  font-size: var(--fs-sm); font-weight: var(--w-medium); color: var(--ink-3);
+  transition: color var(--dur-ui) ease, transform var(--dur-press) var(--ease-out);
+}
+.seg__btn[aria-selected='true'] { color: var(--ink); font-weight: var(--w-bold); }
+.seg__btn:active { transform: scale(0.97); }
+
+.field { display: grid; gap: 6px; }
+.field__label { font-size: var(--fs-sm); font-weight: var(--w-medium); color: var(--ink-2); }
+.input {
+  height: 48px; width: 100%; padding: 0 var(--s-4);
+  border: 0; border-radius: var(--r-inner);
+  background: var(--inset); color: var(--ink);
+  font-size: 16px;
+  outline: none;
+  transition: box-shadow var(--dur-ui) ease, background-color var(--dur-ui) ease;
+}
+.input::placeholder { color: var(--ink-3); opacity: 1; }
+.input:focus-visible { box-shadow: 0 0 0 2px var(--accent); outline: none; }
+
+.badge {
+  display: inline-flex; align-items: center; height: 24px; padding: 0 10px;
+  border-radius: var(--r-pill); font-size: var(--fs-2xs); font-weight: var(--w-bold); white-space: nowrap;
+  background: var(--inset); color: var(--ink-2);
+}
+.badge--warn { background: var(--neg-soft); color: var(--neg); }
+.badge--ok { background: var(--pos-soft); color: var(--pos); }
+.badge--muted { background: var(--inset); color: var(--ink-3); }
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--inset-2); }
+  .btn--primary:hover { background: var(--accent-press); }
+  .btn--dark:hover { background: var(--ink-2); }
+  .btn--ghost:hover, .btn--danger:hover { background: var(--inset); }
+  .icon-btn:hover { background: var(--inset-2); color: var(--ink); }
+  .icon-btn--glass:hover { background: #fff; color: var(--accent-press); }
+  .chip:hover { background: var(--inset-2); color: var(--ink); }
+  .seg__btn:hover { color: var(--ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+  .seg__thumb { transition: none; }
+}

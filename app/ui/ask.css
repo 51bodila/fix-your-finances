@@ -1,0 +1,48 @@
+/* "Ask Claude" card: grey inset question tiles, a plain outline icon on top, the question below.
+   Phone: one row that scrolls sideways with the next tile peeking, dots under it. Desktop: all tiles
+   in a row. Tokens only. */
+
+.month > [data-ask] { grid-column: 1 / -1; min-width: 0; }
+.ask { display: grid; gap: 16px; }
+.ask__head { display: grid; gap: 4px; }
+.ask__sub { font-size: var(--fs-sm); color: var(--ink-2); text-wrap: pretty; max-width: 60ch; }
+
+.ask__tiles {
+  list-style: none; margin: 0 calc(-1 * var(--pad-card)); padding: 0 var(--pad-card);
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(196px, 64%); gap: 10px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad-card);
+  scrollbar-width: none;
+}
+.ask__tiles::-webkit-scrollbar { display: none; }
+.ask__item { scroll-snap-align: start; min-width: 0; display: flex; }
+
+.ask__tile {
+  flex: 1; display: grid; align-content: space-between; gap: 22px;
+  min-height: 148px; padding: 18px 18px 20px;
+  border: 0; border-radius: 22px; text-align: left;
+  background: var(--inset); color: var(--ink);
+  font: inherit; cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) ease;
+}
+.ask__tile:active { transform: scale(0.97); }
+.ask__tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ask__ic { display: block; width: 26px; height: 26px; color: var(--ink); }
+.ask__ic svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ask__tile[data-copied] .ask__ic { color: var(--pos); }
+.ask__q { font-size: 1.0625rem; line-height: 1.35; text-wrap: pretty; }
+
+.ask__dots { display: flex; justify-content: center; gap: 8px; }
+.ask__dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-4); transition: background-color var(--dur-ui) ease; }
+.ask__dots i[data-on] { background: var(--ink-2); }
+
+@media (hover: hover) and (pointer: fine) {
+  .ask__tile:hover { background: var(--inset-2); }
+}
+@media (min-width: 900px) {
+  .ask__tiles { margin: 0; padding: 0; overflow: visible; grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); grid-auto-columns: auto; scroll-snap-type: none; }
+  .ask__dots { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask__tile, .ask__dots i { transition: none; }
+}

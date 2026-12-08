@@ -1,0 +1,91 @@
+/* Hero art "book": the My Finances Doc as a printed page, kept by the AI in front of you. Scoped to .hero--art-book. */
+.hero--art-book { background: #0a5a3f; }
+.hero--art-book .hero__art { container-type: size; }
+.hero--art-book .bk { position: absolute; inset: 0; pointer-events: none; font-family: var(--font); }
+
+/* the sheet: two stacked pages, tilted away from you */
+.hero--art-book .bk-stage {
+  position: absolute; left: 50%; top: 128px; bottom: -34px; width: min(88cqw, 420px);
+  transform: translateX(-50%); perspective: 1100px;
+}
+.hero--art-book .bk-sheet-back, .hero--art-book .bk-sheet {
+  position: absolute; inset: 0; border-radius: 10px 10px 0 0; transform-origin: 50% 100%;
+}
+.hero--art-book .bk-sheet-back {
+  background: #cfe6d8; transform: rotateX(15deg) rotateZ(2.6deg) translateY(-7px) scale(0.985);
+  box-shadow: 0 -1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+.hero--art-book .bk-sheet {
+  display: flex; flex-direction: column; padding: 13px 18px 128px 18px; color: #0b4f38;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .04 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E") #eff8f3;
+  box-shadow: 0 -2px 0 rgba(255, 255, 255, 0.5) inset, 0 30px 60px rgba(2, 30, 20, 0.45), 0 6px 14px rgba(2, 30, 20, 0.3);
+  transform: rotateX(15deg) rotateZ(-2.2deg);
+  animation: bk-sway 9s ease-in-out infinite alternate;
+}
+@keyframes bk-sway { to { transform: rotateX(13.5deg) rotateZ(-1.6deg) translateY(-3px); } }
+/* a printed green margin line, like the left rule of a ledger */
+.hero--art-book .bk-sheet::before { content: ''; position: absolute; top: 44px; bottom: 0; left: 60px; width: 1px; background: rgba(10, 110, 77, 0.22); }
+
+.hero--art-book .bk-head { display: flex; align-items: center; gap: 8px; padding-bottom: 9px; border-bottom: 1.5px solid #0b4f38; }
+.hero--art-book .bk-head svg { width: 15px; height: 15px; flex: none; fill: none; stroke: #0a6e4d; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.hero--art-book .bk-title { font-size: 0.95rem; font-weight: 600; letter-spacing: -0.01em; }
+.hero--art-book .bk-month { margin-left: auto; font-size: 0.75rem; color: #3f7a63; }
+
+.hero--art-book .bk-win { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px); mask-image: linear-gradient(to bottom, transparent 0, #000 22px); }
+.hero--art-book .bk-list { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 0; list-style: none; transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+.hero--art-book .bk-list.is-flip { transition: opacity 280ms ease; opacity: 0; }
+.hero--art-book .bk-row {
+  position: relative; display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; column-gap: 18px; align-items: center;
+  height: var(--bk-row, 32px); border-bottom: 1px solid rgba(10, 110, 77, 0.14);
+}
+.hero--art-book .bk-row::before { content: ''; position: absolute; inset: 2px -6px; border-radius: 6px; background: rgba(23, 149, 106, 0.16); opacity: 0; transition: opacity 900ms ease; }
+.hero--art-book .bk-row.is-fresh::before { opacity: 1; transition: none; }
+.hero--art-book .bk-row.is-out { opacity: 0; transition: opacity 260ms ease; }
+.hero--art-book .bk-d { font-size: 0.72rem; color: #3f7a63; white-space: nowrap; }
+.hero--art-book .bk-w { display: flex; align-items: baseline; gap: 7px; min-width: 0; line-height: 1.2; }
+.hero--art-book .bk-desc { font-size: 0.88rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; min-width: 0; }
+.hero--art-book .bk-cat { font-size: 0.66rem; font-style: normal; color: #4d8a72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 100 auto; min-width: 0; }
+.hero--art-book .bk-amt { font-size: 0.9rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.hero--art-book .bk-amt.is-in { color: #0a7a55; }
+.hero--art-book .bk-d:empty, .hero--art-book .bk-cat:empty { min-height: 1em; }
+
+/* the pen: a small ink caret that rides the text being written */
+.hero--art-book .bk-pen { display: inline-block; width: 1.5px; height: 1em; margin-left: 1px; vertical-align: -0.12em; background: #0a7a55; animation: bk-blink 520ms steps(2, jump-none) infinite; }
+@keyframes bk-blink { 50% { opacity: 0.1; } }
+
+/* running total at the foot, ruled like an account book */
+.hero--art-book .bk-foot { flex: none; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1.5px solid #0b4f38; }
+.hero--art-book .bk-flab { font-size: 0.75rem; color: #3f7a63; }
+.hero--art-book .bk-sum { position: relative; font-size: 1.35rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; padding-bottom: 3px; border-bottom: 3px double #0b4f38; }
+.hero--art-book .bk-delta { position: absolute; right: 0; bottom: 100%; font-size: 0.75rem; font-weight: 600; color: #0a7a55; opacity: 0; white-space: nowrap; }
+.hero--art-book .bk-delta.is-on { animation: bk-delta 1300ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes bk-delta { 0% { opacity: 0; transform: translateY(6px); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+/* the chat: what you told your AI, just above the page */
+.hero--art-book .bk-chat {
+  position: absolute; z-index: 2; left: 50%; top: 90px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; border-radius: 999px; max-width: 86%;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); color: #fff;
+  font-size: 0.8rem; font-weight: 500; white-space: nowrap; transition: opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero--art-book .bk-chat.is-off { opacity: 0; transform: translateX(-50%) translateY(6px); }
+.hero--art-book .bk-who { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; background: #f1faf5; color: #0a6e4d; }
+.hero--art-book .bk-who svg { width: 12px; height: 12px; fill: currentColor; }
+.hero--art-book .bk-msg { overflow: hidden; text-overflow: ellipsis; min-width: 5ch; }
+.hero--art-book .bk-ok { width: 14px; height: 14px; flex: none; fill: none; stroke: #9be8c4; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset 380ms ease; }
+.hero--art-book .bk-chat.is-done .bk-ok { stroke-dashoffset: 0; }
+
+@media (min-width: 900px) {
+  .hero--art-book .bk-stage { top: 124px; }
+  .hero--art-book .bk-chat { top: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero--art-book .bk-sheet { animation: none; }
+  .hero--art-book .bk-list { transition: none; }
+  .hero--art-book .bk-pen { display: none; }
+}
+@media (max-width: 899.98px) {
+  .hero--art-book { min-height: 510px; }
+  .hero--art-book .bk-sheet { padding-bottom: 164px; }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+.shots/
+.private/
+.claude/settings.local.json
+.claude/
+.impeccable/
+app/assets/src/*.png
+app/assets/src/*.jpg
+app/assets/src/*.webp

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Emergency fund calculator: how much you need and when you will have it</title>
+  <meta name="description" content="Type your must-pay monthly costs and how many months of cover you want. See your emergency fund target, what is left to save and the month you will reach it. Free and private.">
+  <link rel="canonical" href="https://ai-bookkeeping.fullist.dev/tools/emergency-fund/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dce3ed">
+  <link rel="icon" type="image/png" sizes="32x32" href="/app/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/app/assets/apple-touch-icon.png">
+  <link rel="preload" href="/app/ui/fonts/fraunces-soft-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/app/ui/fonts/fraunces-soft-300.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app/ui/tokens.css">
+  <link rel="stylesheet" href="/app/ui/shell.css">
+  <link rel="stylesheet" href="/tools/_shared/tools.css">
+  <script>
+    document.documentElement.classList.add('js');
+    try { var t = JSON.parse(localStorage.getItem('fyf:theme') || '"light"'); if (t === 'auto') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the calculator</a>
+  <div class="tl-shell"><div class="tl-frame">
+
+    <header class="tl-bar">
+      <a class="tl-brand" href="/" aria-label="Fix your finances: open the dashboard"><img src="/app/assets/icon-192.png" alt="" width="32" height="32"><span>Fix your finances</span></a>
+      <nav class="tl-nav" aria-label="Main"><a href="/tools/">Free tools</a><a href="/">Dashboard</a></nav>
+      <div class="tl-bar__end">
+        <button class="tl-find" type="button" data-search aria-label="Search the tools" aria-keyshortcuts="Control+K Meta+K /"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="tl-find__text">Search tools</span><kbd class="tl-kbd" data-kbd>Ctrl K</kbd></button>
+        <a class="btn btn--primary btn--sm tl-dash" href="/">Open the dashboard</a>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <div class="tl-work">
+        <div class="tl-left">
+          <nav class="tl-crumbs" aria-label="Breadcrumb" data-enter><ol><li><a href="/tools/">Free tools</a></li><li><a href="/tools/#saving">Saving</a></li></ol></nav>
+          <div class="tl-head">
+            <h1 class="tl-h1" data-enter>Plan your emergency fund</h1>
+            <p class="tl-lede" data-enter style="--i:1">Enough to cover the bills if the income stops. See the target, the gap and the month you get there.</p>
+            <div class="tl-head__side" data-enter style="--i:2">
+              <span class="tl-pill"><i aria-hidden="true"></i>Runs on this device</span>
+              <button type="button" class="btn btn--sm tl-save" data-star="emergency-fund" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/></svg><span>Save</span></button>
+            </div>
+          </div>
+          <section class="card tl-in" aria-labelledby="in-title" data-enter style="--i:3" data-inputs>
+            <div class="tl-in__head"><h2 class="tl-h2" id="in-title">Your costs</h2><label class="sr-only" for="f-cur">Currency</label><select class="input tl-cur" id="f-cur" data-currency></select></div>
+            <div class="tl-fields">
+      <div class="tl-fields tl-fields--2">
+        
+  <div class="field tl-wide">
+    <label class="field__label" for="f-costs">Must-pay costs a month</label>
+    <span class="tl-affix" style="--pre:14px;">
+      <span class="tl-pre" data-sym>$</span>
+      <input class="input" id="f-costs" data-k="costs" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="2000">
+      
+    </span>
+    <p class="tl-hint">Rent, bills, food, loan minimums, insurance. Not the nice-to-haves.</p>
+  </div>
+        
+  <div class="field tl-wide">
+    <span class="field__label" id="l-months">Months of cover</span>
+    <div class="tl-seg-wrap"><div class="seg" role="radiogroup" aria-labelledby="l-months" data-seg="months">
+      <span class="seg__thumb" aria-hidden="true"></span>
+      <button type="button" class="seg__btn" role="radio" data-v="3" aria-checked="false">3</button><button type="button" class="seg__btn" role="radio" data-v="6" aria-checked="true">6</button><button type="button" class="seg__btn" role="radio" data-v="9" aria-checked="false">9</button><button type="button" class="seg__btn" role="radio" data-v="12" aria-checked="false">12</button>
+    </div></div>
+    <input type="hidden" data-k="months" value="6">
+  </div>
+        
+  <div class="field">
+    <label class="field__label" for="f-saved">Saved so far</label>
+    <span class="tl-affix" style="--pre:14px;">
+      <span class="tl-pre" data-sym>$</span>
+      <input class="input" id="f-saved" data-k="saved" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="4000">
+      
+    </span>
+    
+  </div>
+        
+  <div class="field">
+    <label class="field__label" for="f-monthly">You can save a month</label>
+    <span class="tl-affix" style="--pre:14px;">
+      <span class="tl-pre" data-sym>$</span>
+      <input class="input" id="f-monthly" data-k="monthly" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="500">
+      
+    </span>
+    
+  </div>
+      </div></div>
+          </section>
+        </div>
+        <div class="tl-out">
+          <section class="tl-answer" aria-labelledby="ans-title" data-enter style="--i:2">
+            <img class="tl-answer__obj" src="/app/assets/obj-shield-320.webp" alt="" width="320" height="320" data-enter style="--i:3">
+            <h2 class="sr-only" id="ans-title">The answer</h2>
+            <div class="tl-answer__body">
+              <p class="tl-big" data-big><span class="tl-minor">&nbsp;</span></p>
+              <p class="tl-mean" data-mean aria-live="polite">Working it out…</p>
+              <div class="tl-strip"><div class="tl-stat"><b data-s="saved">&nbsp;</b><span>Saved now</span></div><div class="tl-stat"><b data-s="gap">&nbsp;</b><span>Still to save</span></div><div class="tl-stat"><b data-s="months">&nbsp;</b><span>Months to go</span></div></div>
+            </div>
+            <div class="tl-answer__foot"><p class="tl-est">Keep it where you can reach it within days, not invested in shares.</p><button type="button" class="tl-copy" data-copy><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></svg><span>Copy result</span></button></div>
+          </section>
+
+      <section class="tl-card" data-reveal aria-labelledby="c-meter"><div class="tl-card__head"><h3 class="tl-h3" id="c-meter">Months covered</h3><span class="t-meta" data-covered></span></div><div data-meter></div></section>
+        </div>
+      </div>
+      <details class="tl-how" data-reveal>
+        <summary><h2 class="tl-h2">How this is calculated</h2></summary>
+        <div class="tl-how__body">
+      <p>Target = must-pay costs a month × months of cover. Still to save = target − saved so far. Months to go = still to save ÷ what you can save a month, rounded up.</p>
+      <ul><li>Three months suits a steady job with a second income at home; six is the usual advice; nine to twelve fits freelancers and single-income homes.</li><li>No interest is added: an emergency fund sits in an easy-access account, and what it earns there is a bonus.</li></ul></div>
+      </details>
+      <section class="tl-more" aria-labelledby="more-title">
+        <div class="tl-more__head"><h2 class="tl-h2" id="more-title">More free tools</h2><a href="/tools/">All 9 tools</a></div>
+        <div class="tl-more__grid">
+          <a class="tl-mini" href="/tools/savings-goal/" data-reveal style="--i:0"><div><b>Savings goal</b><span>What to put away each month to reach a goal on time.</span></div><img src="/app/assets/obj-jar-320.webp" alt="" width="150" height="150"></a>
+          <a class="tl-mini" href="/tools/find-subscriptions/" data-reveal style="--i:1"><div><b>Find your subscriptions</b><span>Drop a bank statement and see every repeating charge.</span></div><img src="/app/assets/obj-drive-320.webp" alt="" width="150" height="150"></a>
+          <a class="tl-mini" href="/tools/debt-payoff/" data-reveal style="--i:2"><div><b>Debt payoff planner</b><span>Avalanche or snowball: which clears your debts sooner.</span></div><img src="/app/assets/obj-book-320.webp" alt="" width="150" height="150"></a>
+        </div>
+      </section>
+
+      <div class="tl-track" data-reveal>
+        <p>Your money changes every day. The dashboard keeps these numbers live from your own Google Doc, with no sign-up.</p>
+        <a class="tl-quiet" href="/">Track this every day: the free dashboard <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </main>
+
+    <footer class="tl-foot">
+      <p>Everything here is worked out in your browser. Nothing you type or drop is sent anywhere.</p>
+      <p>Made by <a href="https://x.com/51bodila" rel="noopener">@51bodila</a>. Open source on <a href="https://github.com/51bodila/fix-your-finances" rel="noopener">GitHub</a>.</p>
+    </footer>
+  </div></div>
+  <script type="module">
+    import { boot } from '/tools/_shared/tools.js';
+    boot({ slug: 'emergency-fund' });
+    import('/tools/emergency-fund/tool.js').catch((err) => {
+      console.error(err);
+      const m = document.querySelector('[data-mean]');
+      if (m) m.textContent = 'This calculator could not load. Reload the page; if it keeps failing, your browser may be too old for it.';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+# My Finances (written by Claude and the app, format: fix-your-finances FORMAT v1)
+profile | country=UA | currency=UAH | tax_country=UA | tax_reserve=0% | name=Marta | tz=Europe/Kyiv | lang=uk | created=2026-08-10
+account | id=mono | name=monobank black | type=card | currency=UAH | bank=monobank
+account | id=cash | name=Cash | type=cash | currency=UAH
+account | id=jar | name=Laptop jar | type=savings | currency=UAH | bank=monobank
+category | id=food | name=Groceries | type=expense | limit=3200 | icon=🛒
+category | id=cafe | name=Cafe & coffee | type=expense | limit=1400 | icon=☕
+category | id=transport | name=Transport | type=expense | limit=450 | icon=🚇
+category | id=dorm | name=Dorm | type=expense | limit=1350 | icon=🏠
+category | id=phone | name=Phone & internet | type=expense | limit=250 | icon=📱
+category | id=subs | name=Subscriptions | type=expense | limit=230 | icon=🎧
+category | id=study | name=Study | type=expense | limit=600 | icon=📚
+category | id=fun | name=Fun | type=expense | limit=1200 | icon=🎉
+category | id=clothes | name=Clothes | type=expense | limit=900 | icon=👕
+category | id=health | name=Health | type=expense | limit=350 | icon=💊
+category | id=job | name=Barista job | type=income | icon=💼
+category | id=parents | name=From parents | type=income | taxable=no | icon=🏡
+category | id=scholarship | name=Scholarship | type=income | taxable=no | icon=🎓
+rule | match=кава | category=cafe
+rule | match=coffee | category=cafe
+rule | match=латте | category=cafe
+rule | match=шаурма | category=cafe
+rule | match=таксі | category=transport
+rule | match=метро | category=transport
+rule | match=продукти | category=food
+rule | match=супермаркет | category=food
+rule | match=аптека | category=health
+rule | match=чайові | category=job
+rule | match=tips | category=job
+rule | match=зарплата | category=job
+rule | match=стипендія | category=scholarship
+rule | match=гуртожиток | category=dorm
+goal | id=laptop | name=New laptop | target=40000 UAH | acc=jar | by=2027-03
+op | 2026-08-10 10:40 | +3000.00 UAH | Переказ від батьків | cat=parents | acc=mono | src=bank | bank_id=i5eStcLcg4i0ese0 | id=tp3uam
+op | 2026-08-10 11:15 | -230.00 UAH | Проїзний студентський | cat=transport | acc=mono | src=bank | bank_id=FgNxumn5D2LzQATu | id=sczalz
+op | 2026-08-10 14:25 | -155.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=i7k34s
+op | 2026-08-10 16:16 | -1350.00 UAH | Гуртожиток, оплата за місяць | cat=dorm | acc=mono | src=bank | bank_id=xdqwIsFs7qXy37Xb | id=hwhbmh
+op | 2026-08-10 20:21 | -283.92 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=1Kde3H9ZjW4xxawk | id=n1os0s
+balance | 2026-08-10 | account=mono | 4586.28 UAH | src=claude
+balance | 2026-08-10 | account=cash | 465.00 UAH | src=claude
+balance | 2026-08-10 | account=jar | 2500.00 UAH | src=claude
+op | 2026-08-11 08:24 | -149.67 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=lRXiOpeV0FxIQMYq | id=lbglvh
+op | 2026-08-12 10:47 | -55.00 UAH | кава | cat=cafe | acc=mono | src=app | id=1puvhl
+op | 2026-08-12 10:49 | -55.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=z0cHSqeXFyjyLBG3 | id=3liqya
+op | 2026-08-12 12:46 | -109.00 UAH | Канцтовари | cat=study | acc=mono | src=bank | bank_id=XSoNT52pGPsYVRRZ | id=l67ets
+op | 2026-08-12 18:40 | -268.33 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=M5daI8qMiFizwton | id=sq51cb
+op | 2026-08-13 22:16 | -350.00 UAH | Квест-кімната | cat=fun | acc=mono | src=bank | bank_id=gpPhNrG3hrCqeUEI | id=w4vhmk
+op | 2026-08-14 08:46 | -65.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=WVFuok-rJQKeVYy0 | id=tq2wr1
+op | 2026-08-14 12:38 | -70.00 UAH | ксерокопії | cat=study | acc=cash | src=app | id=805uvg
+op | 2026-08-15 19:56 | -82.57 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=yXLViTqeFGMUQKwV | id=6kixfe
+op | 2026-08-16 19:32 | -529.90 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=2d_803qPyjEi3zq8 | id=m8lxxu
+op | 2026-08-16 20:46 | +400.00 UAH | tips | cat=job | acc=cash | src=app | id=chfiqf
+op | 2026-08-17 06:40 | -129.00 UAH | Стрімінг | cat=subs | acc=mono | src=bank | bank_id=veFmBqq4AuJrwPqs | id=99aubr
+op | 2026-08-18 13:22 | -182.00 UAH | Аптека | cat=health | acc=mono | src=bank | bank_id=0ohcosYseqmrccrX | id=lowz48
+op | 2026-08-19 17:31 | -387.00 UAH | Секонд-хенд | cat=clothes | acc=mono | src=bank | bank_id=U2R42G5HtXX1JqjQ | id=2f1v0c
+op | 2026-08-19 18:45 | -340.99 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=jo6X36QshFmyX9cb | id=qijcg0
+op | 2026-08-20 10:21 | +2680.00 UAH | Зарплата | cat=job | acc=mono | src=bank | bank_id=KtcMWduRkPNy65c5 | id=1aiyao
+transfer | 2026-08-20 18:23 | 1500.00 UAH | from=mono | to=jar | src=bank | id=m1o9pf
+op | 2026-08-22 10:13 | -218.00 UAH | продукти на ринку | cat=food | acc=cash | src=app | id=2ms5al
+op | 2026-08-22 18:07 | -88.00 UAH | Аптека | cat=health | acc=mono | src=bank | bank_id=XKDM98ZsEXfg__3N | id=4w257k
+op | 2026-08-23 10:57 | -66.91 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=uJg-Ehk_HD_0XZEG | id=9fhnnv
+op | 2026-08-23 14:59 | -55.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=vqNTaHVTdO3ncmo3 | id=13xtc2
+op | 2026-08-23 21:07 | +330.00 UAH | чайові | cat=job | acc=cash | src=app | id=ok3fd0
+op | 2026-08-24 15:56 | -232.00 UAH | Секонд-хенд | cat=clothes | acc=mono | src=bank | bank_id=tnLnRo5gp2H4FVPU | id=uyyma7
+op | 2026-08-25 11:13 | -80.00 UAH | ксерокопії | cat=study | acc=cash | src=app | id=2ajhdx
+op | 2026-08-25 11:46 | +2000.00 UAH | Стипендія | cat=scholarship | acc=mono | src=bank | bank_id=s56muUPB0y0cCScD | id=6d369t
+op | 2026-08-25 13:49 | -185.15 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=4hiO8xhO-KUWghc1 | id=45lv6k
+op | 2026-08-26 19:17 | -270.00 UAH | Бургерна | cat=cafe | acc=mono | src=bank | bank_id=8PwkRWXg_9nYiSr1 | id=9nvcqp
+op | 2026-08-27 13:03 | -160.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=9pj6am
+op | 2026-08-28 18:33 | -185.00 UAH | Піцерія | cat=cafe | acc=mono | src=bank | bank_id=H6VWwvNJE2qRPNgp | id=upaaq7
+op | 2026-08-29 22:36 | -199.90 UAH | Таксі | cat=transport | acc=mono | src=bank | bank_id=XnoCjatttAxQifj4 | id=qoofpa
+op | 2026-08-30 13:16 | -154.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=g9o55k
+op | 2026-08-30 18:01 | -307.07 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=8lWJKP4Yrgk5fAoN | id=g03mzo
+op | 2026-08-30 21:50 | +440.00 UAH | чайові | cat=job | acc=cash | src=app | id=bc12sx
+op | 2026-08-30 22:14 | -300.00 UAH | Боулінг | cat=fun | acc=mono | src=bank | bank_id=4tYQJHE5E77OcVZW | id=cdzccr
+op | 2026-08-31 11:38 | -116.89 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=FtsWCSVEkj0-vpoM | id=4bfxcg
+op | 2026-08-31 12:49 | -50.00 UAH | ксерокопії | cat=study | acc=cash | src=app | id=acb6ue
+balance | 2026-08-31 | account=mono | 3111.90 UAH | src=bank
+balance | 2026-08-31 | account=jar | 4000.00 UAH | src=bank
+op | 2026-09-01 11:10 | +5000.00 UAH | Переказ від батьків | cat=parents | acc=mono | src=bank | bank_id=LZYI8D5pHwX7hvpo | id=a9j3cl
+op | 2026-09-01 13:08 | -230.00 UAH | Проїзний студентський | cat=transport | acc=mono | src=bank | bank_id=DztxyNW9oKYEMr2V | id=66gnex
+op | 2026-09-02 18:32 | -424.00 UAH | Книгарня | cat=study | acc=mono | src=bank | bank_id=BeUHo0qtjGBA6BYu | id=ozu2hl
+op | 2026-09-03 10:17 | -250.00 UAH | Поповнення мобільного | cat=phone | acc=mono | src=bank | bank_id=soBbtT9RISFf7Csc | id=pinhdq
+op | 2026-09-04 11:47 | -210.39 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=yVnah9Sx-pvKGbDy | id=y9mopa
+op | 2026-09-04 18:42 | -221.00 UAH | Кінотеатр | cat=fun | acc=mono | src=bank | bank_id=I92giI_Hotnoo_9s | id=2c54cb
+op | 2026-09-05 10:40 | +5207.00 UAH | Зарплата | cat=job | acc=mono | src=bank | bank_id=0sFk_qY4WFv-0HtS | id=sonxrf
+op | 2026-09-05 17:33 | -606.91 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=NiWWUbVfPurp9MuS | id=3ctbit
+transfer | 2026-09-05 18:51 | 2500.00 UAH | from=mono | to=jar | src=bank | id=2m6tj0
+op | 2026-09-06 15:43 | -55.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=GeWkdLKJfr4sb6QB | id=k8kb99
+op | 2026-09-06 18:02 | -131.00 UAH | Аптека | cat=health | acc=mono | src=bank | bank_id=_QvJ1HPK6zT31KlO | id=gcbdjt
+op | 2026-09-06 22:00 | +530.00 UAH | чайові | cat=job | acc=cash | src=app | id=gj10mn
+op | 2026-09-07 19:18 | -128.11 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=wPpXxv2VMAP0nR_g | id=uwh4vd
+op | 2026-09-08 10:18 | -55.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=lQjSLYewzoP54NoR | id=v48r8p
+op | 2026-09-08 20:09 | -232.34 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=MfMEcowhIT90L3vJ | id=k79obe
+op | 2026-09-09 06:12 | -99.00 UAH | Музичний сервіс | cat=subs | acc=mono | src=bank | bank_id=riR8P3o5TPueA4jX | id=4z2q5c
+op | 2026-09-09 20:24 | -196.00 UAH | Піцерія | cat=cafe | acc=mono | src=bank | bank_id=38bXpOoQpDLoQM56 | id=gmt33v
+op | 2026-09-10 14:35 | -1350.00 UAH | Гуртожиток, оплата за місяць | cat=dorm | acc=mono | src=bank | bank_id=ZcEMfL4ai4C7D9ET | id=a01hje
+op | 2026-09-10 15:46 | -234.00 UAH | Секонд-хенд | cat=clothes | acc=mono | src=bank | bank_id=YOpILEBr23E5fUg1 | id=v7wodq
+op | 2026-09-11 19:38 | -238.00 UAH | Бургерна | cat=cafe | acc=mono | src=bank | bank_id=ubvCGtrE9ZLU2QIh | id=ysb9x5
+op | 2026-09-11 21:58 | -117.71 UAH | Таксі | cat=transport | acc=mono | src=bank | bank_id=e9ZQR1fRixwkYUBf | id=a7x32b
+op | 2026-09-12 11:18 | -196.00 UAH | продукти на ринку | cat=food | acc=cash | src=app | id=v87n2p
+op | 2026-09-12 14:23 | -180.00 UAH | Канцтовари | cat=study | acc=mono | src=bank | bank_id=aekLBAmghsxRHhYZ | id=rro0zp
+op | 2026-09-12 16:13 | -286.00 UAH | Бургерна | cat=cafe | acc=mono | src=bank | bank_id=YtfGvX-YgO7bAMj3 | id=4brtr3
+op | 2026-09-13 16:26 | -73.47 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=h7M10RSxm4ueoVbo | id=umctrd
+op | 2026-09-13 21:19 | -300.00 UAH | Боулінг | cat=fun | acc=mono | src=bank | bank_id=QkOjhjP32ORJZQ6L | id=i3nv9c
+op | 2026-09-13 21:51 | +540.00 UAH | чайові | cat=job | acc=cash | src=app | id=b2egdy
+transfer | 2026-09-14 11:51 | 1000.00 UAH | from=cash | to=mono | src=app | id=iqcmhc
+op | 2026-09-15 08:40 | -55.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=iuF0S2a53e9PPOOn | id=3hn0vn
+op | 2026-09-15 13:52 | -260.00 UAH | Секонд-хенд | cat=clothes | acc=mono | src=bank | bank_id=iWr7ovBadPwKcBF- | id=h9u2ax
+op | 2026-09-16 19:21 | -133.59 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=pf79eMxcpcTK-TPz | id=dmlzzz
+op | 2026-09-17 06:40 | -129.00 UAH | Стрімінг | cat=subs | acc=mono | src=bank | bank_id=ICbW6uwMJP7UnmhA | id=ohkqmi
+op | 2026-09-17 14:20 | -298.00 UAH | Секонд-хенд | cat=clothes | acc=mono | src=bank | bank_id=4VUsUYo31WBnzFUX | id=eg8bgl
+op | 2026-09-18 12:24 | -60.00 UAH | ксерокопії | cat=study | acc=cash | src=app | id=emz82i
+op | 2026-09-18 16:36 | -55.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=pTpdAmkoZ-Yu8nzU | id=ivvdlk
+op | 2026-09-19 18:42 | -490.31 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=Mw3IyGagClcAoRNF | id=igr72n
+op | 2026-09-20 12:44 | +5175.00 UAH | Зарплата | cat=job | acc=mono | src=bank | bank_id=8P6bxdtAhRpSfIXh | id=ston3l
+transfer | 2026-09-20 19:03 | 2000.00 UAH | from=mono | to=jar | src=bank | id=ey9zmu
+op | 2026-09-20 20:52 | -345.26 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=w08AbXKawZeHEZIK | id=99ldtq
+op | 2026-09-20 20:55 | +670.00 UAH | tips | cat=job | acc=cash | src=app | id=78wv9c
+op | 2026-09-21 18:54 | -285.00 UAH | Бургерна | cat=cafe | acc=mono | src=bank | bank_id=aofDMVsSq1-AmuK0 | id=uuunkh
+op | 2026-09-22 16:51 | -212.84 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=Laf1NxEUe3T9xeU7 | id=3iz81j
+op | 2026-09-23 11:21 | -70.00 UAH | ксерокопії | cat=study | acc=cash | src=app | id=9ngsgo
+op | 2026-09-23 11:53 | -122.60 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=75fYiS8haOtjk_id | id=kymab1
+op | 2026-09-23 20:53 | -283.00 UAH | Бар | cat=fun | acc=mono | src=bank | bank_id=95BdeH8sRSwAozwR | id=elac9n
+op | 2026-09-25 10:57 | +2000.00 UAH | Стипендія | cat=scholarship | acc=mono | src=bank | bank_id=R2vHEC77RbRVaG9M | id=lpbv9k
+op | 2026-09-25 19:16 | -130.00 UAH | Аптека | cat=health | acc=mono | src=bank | bank_id=V-05kZcxQ7XCtuVY | id=n85njz
+op | 2026-09-27 13:01 | -107.77 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=hURqcO2z8cjfsLEq | id=knu7pi
+op | 2026-09-27 18:19 | -180.00 UAH | Кінотеатр | cat=fun | acc=mono | src=bank | bank_id=mj3-SwbU6uDoIPmm | id=xoxcfo
+op | 2026-09-27 21:46 | +710.00 UAH | tips | cat=job | acc=cash | src=app | id=gt2zsk
+op | 2026-09-28 18:48 | -350.00 UAH | Квест-кімната | cat=fun | acc=mono | src=bank | bank_id=gL_QbWWcjnj6yPaz | id=wdtjsc
+op | 2026-09-29 08:16 | -55.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=NCJXAnFGb0qJLlWo | id=2rhoyp
+balance | 2026-09-30 | account=mono | 7883.60 UAH | src=bank
+balance | 2026-09-30 | account=jar | 8500.00 UAH | src=bank
+op | 2026-10-01 10:38 | +5000.00 UAH | Переказ від батьків | cat=parents | acc=mono | src=bank | bank_id=jFN7JyQ0ccD1BuPl | id=q89avx
+op | 2026-10-01 10:39 | -85.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=eQhLrUf_hwD39RtD | id=2r69lc
+op | 2026-10-01 13:24 | -230.00 UAH | Проїзний студентський | cat=transport | acc=mono | src=bank | bank_id=ld0JV3fektaL1szJ | id=qfpo6a
+op | 2026-10-02 09:38 | -136.19 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=h55G5Quo04zrSp6Y | id=x5a7kg
+op | 2026-10-02 20:02 | -350.00 UAH | Квест-кімната | cat=fun | acc=mono | src=bank | bank_id=5oJz7stdm8n7ByIt | id=5ekr2f
+op | 2026-10-03 10:04 | -250.00 UAH | Поповнення мобільного | cat=phone | acc=mono | src=bank | bank_id=MVPYo_D1FT7Nv3b1 | id=jvfxwt
+op | 2026-10-03 10:33 | -105.00 UAH | продукти на ринку | cat=food | acc=cash | src=app | id=u17811
+op | 2026-10-04 20:34 | +650.00 UAH | чайові | cat=job | acc=cash | src=app | id=f99tow
+op | 2026-10-04 23:10 | -350.00 UAH | Переказ на картку | acc=mono | src=bank | bank_id=TdYYKkFe0tTz35Z7 | id=soykk0
+fix | id=soykk0 | cat=fun | note=pizza split | src=claude
+op | 2026-10-05 12:55 | +5517.00 UAH | Зарплата | cat=job | acc=mono | src=bank | bank_id=Rogi0W7q-YrNE1w1 | id=84s779
+op | 2026-10-05 14:18 | -264.00 UAH | Секонд-хенд | cat=clothes | acc=mono | src=bank | bank_id=vF1rus4enfDmNWI1 | id=crx7ai
+op | 2026-10-05 19:13 | -99.00 UAH | Аптека | cat=health | acc=mono | src=bank | bank_id=R0tUkaalSTbIqJrT | id=p01vki
+transfer | 2026-10-05 19:15 | 2000.00 UAH | from=mono | to=jar | src=bank | id=jky9z2
+op | 2026-10-05 19:44 | -80.30 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=jgkNGWj20dXI5pFA | id=brdjln
+op | 2026-10-06 12:53 | -193.00 UAH | Канцтовари | cat=study | acc=mono | src=bank | bank_id=IUtEoYJ_Wf9tr3tW | id=biqcc7
+op | 2026-10-09 06:12 | -99.00 UAH | Музичний сервіс | cat=subs | acc=mono | src=bank | bank_id=QLoezZ7h5p0VXwnD | id=pfljr7
+op | 2026-10-09 08:31 | -75.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=L3I5ATzxqba1t8lf | id=2slxwm
+op | 2026-10-10 15:50 | -1350.00 UAH | Гуртожиток, оплата за місяць | cat=dorm | acc=mono | src=bank | bank_id=eJtWQiHjPixzZ61z | id=uhtl7c
+op | 2026-10-10 19:55 | -217.24 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=FlsBVHIar03lUbXE | id=hti64v
+op | 2026-10-11 20:34 | +500.00 UAH | tips | cat=job | acc=cash | src=app | id=xzjy6k
+transfer | 2026-10-12 12:38 | 1000.00 UAH | from=cash | to=mono | src=app | id=m3vof2
+op | 2026-10-13 14:35 | -65.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=RUdq1-pmMTXmHvIt | id=ftz3zm
+op | 2026-10-13 22:13 | -136.90 UAH | Таксі | cat=transport | acc=mono | src=bank | bank_id=YnDnB1WC4trzDBPh | id=pfrtyi
+op | 2026-10-14 14:43 | -65.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=1JI61zJuNIEyL8fQ | id=a8y4ti
+op | 2026-10-14 20:23 | -544.32 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=-C0rL3tMMmAC7R_M | id=rkftuh
+op | 2026-10-15 12:54 | -127.50 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=ZVSA5wVk39TacA_R | id=qtcw4i
+op | 2026-10-15 14:58 | -55.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=0t6RsAmHQw6T1nk2 | id=dx0ilz
+op | 2026-10-16 22:17 | -332.00 UAH | Бар | cat=fun | acc=mono | src=bank | bank_id=CaPMTRAGLXLBHOi1 | id=rsg36y
+op | 2026-10-17 06:40 | -129.00 UAH | Стрімінг | cat=subs | acc=mono | src=bank | bank_id=brM2eb1VQWf-C0Sj | id=48o8nw
+op | 2026-10-17 11:31 | -95.00 UAH | продукти на ринку | cat=food | acc=cash | src=app | id=v9mgeb
+op | 2026-10-17 22:42 | -120.07 UAH | Таксі | cat=transport | acc=mono | src=bank | bank_id=MHbmTmJ6LDNJcPFy | id=7rhgcc
+op | 2026-10-18 13:03 | -163.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=qhkv7o
+op | 2026-10-18 17:19 | -70.34 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=svuBQM6k72-4rcls | id=cjjn23
+op | 2026-10-18 21:18 | +490.00 UAH | tips | cat=job | acc=cash | src=app | id=ljmy7q
+op | 2026-10-20 12:45 | +5260.00 UAH | Зарплата | cat=job | acc=mono | src=bank | bank_id=bZexyg25NO87TKof | id=7zr9uw
+op | 2026-10-20 16:00 | -75.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=w0uHMJofnzJ4xeml | id=k1g0cd
+transfer | 2026-10-20 18:53 | 2000.00 UAH | from=mono | to=jar | src=bank | id=nt9io2
+op | 2026-10-21 16:54 | -161.00 UAH | Секонд-хенд | cat=clothes | acc=mono | src=bank | bank_id=y81yIY3imau7Fkzs | id=3xnm6w
+op | 2026-10-21 18:41 | -555.87 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=fOgGFSdVWmobGLQL | id=c81wd6
+op | 2026-10-23 18:30 | -609.36 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=Pa5ivCsZTLBZz4hE | id=ouj978
+op | 2026-10-24 14:46 | -147.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=rawv6n
+op | 2026-10-25 10:58 | +2000.00 UAH | Стипендія | cat=scholarship | acc=mono | src=bank | bank_id=vNFya33n6RMcrf1X | id=ioz1rl
+op | 2026-10-25 17:59 | -280.21 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=wIBEGe10sOb6XeO4 | id=dnl16b
+op | 2026-10-25 20:12 | -350.00 UAH | Квест-кімната | cat=fun | acc=mono | src=bank | bank_id=7T4kmkWMmq5pf8sR | id=u4b2mq
+op | 2026-10-25 20:35 | +700.00 UAH | чайові | cat=job | acc=cash | src=app | id=7osgft
+op | 2026-10-26 09:43 | -65.00 UAH | латте | cat=cafe | acc=mono | src=app | id=dom3fq
+op | 2026-10-26 09:45 | -65.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=LpPnNVG905XWW89L | id=h98cld
+op | 2026-10-27 10:24 | -75.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=sc6_LGIkPruxpobQ | id=r26em5
+op | 2026-10-27 18:55 | -92.00 UAH | Аптека | cat=health | acc=mono | src=bank | bank_id=iZxQTtFF8hz86ugt | id=86ipev
+op | 2026-10-28 17:00 | -75.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=7h_HF0rj_t7qKxj_ | id=hflm1p
+op | 2026-10-29 18:57 | -180.00 UAH | Піцерія | cat=cafe | acc=mono | src=bank | bank_id=nDUnYAiRDrTt8my_ | id=5ah0hn
+op | 2026-10-30 13:16 | -197.50 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=elkgUlkEfJCc3ILM | id=3oir76
+op | 2026-10-30 17:43 | -204.00 UAH | Канцтовари | cat=study | acc=mono | src=bank | bank_id=ztdJ3J-GExrXzmCB | id=2vbdae
+op | 2026-10-30 19:39 | -280.00 UAH | Піцерія | cat=cafe | acc=mono | src=bank | bank_id=v1UPDmSxoX96H1nO | id=3e5pj4
+op | 2026-10-31 09:58 | -75.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=NhCYH7iJhSv_Fqrc | id=ua2kps
+op | 2026-10-31 17:47 | -582.42 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=agy4Enmt_-3DgmqQ | id=vl2afx
+balance | 2026-10-31 | account=mono | 13379.38 UAH | src=bank
+balance | 2026-10-31 | account=jar | 12500.00 UAH | src=bank
+op | 2026-11-01 10:03 | +5000.00 UAH | Переказ від батьків | cat=parents | acc=mono | src=bank | bank_id=MU3IuPwfbsRhqke3 | id=m8p4af
+op | 2026-11-01 12:55 | -230.00 UAH | Проїзний студентський | cat=transport | acc=mono | src=bank | bank_id=6S-0L8ekIOhhIzEQ | id=11d7ka
+op | 2026-11-01 14:33 | -134.38 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=ym-l5kzqRFjYAgPI | id=o9tf4z
+op | 2026-11-01 21:29 | +510.00 UAH | чайові | cat=job | acc=cash | src=app | id=ksq0x0
+op | 2026-11-02 10:15 | -85.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=Sa62_cvBHILA906x | id=dc5wp5
+op | 2026-11-02 16:20 | -102.30 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=8mO9EfetTohXNYDh | id=r3nupf
+op | 2026-11-03 10:33 | -250.00 UAH | Поповнення мобільного | cat=phone | acc=mono | src=bank | bank_id=Y5t_54mtHZGJX9ys | id=0qih0l
+op | 2026-11-03 11:50 | -98.45 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=7xoeA24iS0Wk65Zx | id=n2c7nu
+op | 2026-11-04 10:16 | -50.00 UAH | ксерокопії | cat=study | acc=cash | src=app | id=yajto2
+op | 2026-11-05 10:14 | +4882.00 UAH | Зарплата | cat=job | acc=mono | src=bank | bank_id=MhzbwoO6DMHs3MYu | id=5siu8b
+op | 2026-11-05 14:46 | -197.28 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=H0w463ZBnQTPIL_w | id=8d9y1y
+op | 2026-11-05 16:15 | -218.00 UAH | Аптека | cat=health | acc=mono | src=bank | bank_id=gwCSUhTt5VKYlRNn | id=4fighs
+transfer | 2026-11-05 20:38 | 2500.00 UAH | from=mono | to=jar | src=bank | id=4n76z4
+op | 2026-11-06 15:21 | -65.00 UAH | латте | cat=cafe | acc=mono | src=app | id=e3b9de
+op | 2026-11-06 15:23 | -65.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=DtzumGKSAURGQ5RS | id=2ir57s
+op | 2026-11-06 19:34 | -202.00 UAH | Кінотеатр | cat=fun | acc=mono | src=bank | bank_id=hyJCFKJ5AqDcSGYq | id=5mwm1o
+op | 2026-11-06 19:45 | -299.00 UAH | LIQPAY ONLINE | acc=mono | src=bank | bank_id=Lv44vOog9UMZls7- | id=lmlupm
+op | 2026-11-06 19:48 | -551.56 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=f9AQ8bZIP94kKzIW | id=tcj3we
+fix | id=lmlupm | cat=study | desc=English course, monthly | src=claude
+op | 2026-11-08 13:56 | -168.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=vlplii
+op | 2026-11-08 21:51 | +510.00 UAH | чайові | cat=job | acc=cash | src=app | id=22xv47
+op | 2026-11-09 06:12 | -99.00 UAH | Музичний сервіс | cat=subs | acc=mono | src=bank | bank_id=9gBr6q3hBlRUMH8f | id=76qr4y
+op | 2026-11-09 15:02 | -75.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=IuUE_OERnJcgnSYS | id=0cra9g
+op | 2026-11-10 14:02 | -1350.00 UAH | Гуртожиток, оплата за місяць | cat=dorm | acc=mono | src=bank | bank_id=yaRRXOWqQQSrRjhH | id=z04yt1
+op | 2026-11-10 16:37 | -65.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=HwAYmnpdjsgCJoJM | id=uue1qa
+op | 2026-11-11 12:03 | -98.00 UAH | Канцтовари | cat=study | acc=mono | src=bank | bank_id=Ro2ew3jOawyKa_WF | id=e9clar
+op | 2026-11-11 21:05 | -196.39 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=FXsb0v3-N-53i_pA | id=nyclli
+op | 2026-11-12 14:49 | -144.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=f44y48
+op | 2026-11-13 21:36 | -300.00 UAH | Боулінг | cat=fun | acc=mono | src=bank | bank_id=ziHCqmt7hyXpJmOi | id=1nypti
+op | 2026-11-14 19:12 | -233.00 UAH | Бургерна | cat=cafe | acc=mono | src=bank | bank_id=TMY4cgJH8N7-G3Vy | id=v38nd3
+op | 2026-11-15 08:09 | -55.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=35qp3PRldIK09I2H | id=m7ocge
+op | 2026-11-15 13:36 | -85.80 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=_GPAqDmL4PhElXVl | id=24n7lb
+op | 2026-11-15 20:43 | +440.00 UAH | tips | cat=job | acc=cash | src=app | id=6qrnxj
+op | 2026-11-16 10:31 | -85.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=P5ems29Cw9ui6WBp | id=u70yc8
+transfer | 2026-11-16 11:31 | 1000.00 UAH | from=cash | to=mono | src=app | id=jkafc9
+op | 2026-11-16 12:58 | -65.35 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=Ld9XNPR3v6mNPJsG | id=3ba5ke
+op | 2026-11-17 06:40 | -129.00 UAH | Стрімінг | cat=subs | acc=mono | src=bank | bank_id=3PiLNZS71TqLsbT_ | id=4aeckk
+op | 2026-11-17 18:49 | -350.00 UAH | Квест-кімната | cat=fun | acc=mono | src=bank | bank_id=dhChF1p1qrpUP6qn | id=b73h2b
+op | 2026-11-17 19:48 | -378.97 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=km3in8vVoR9a6n3g | id=3ip2y6
+op | 2026-11-19 13:25 | -223.24 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=aLhq39Wt5ZIH6cPN | id=flnux4
+op | 2026-11-19 14:25 | -60.00 UAH | ксерокопії | cat=study | acc=cash | src=app | id=5tpg14
+op | 2026-11-20 09:23 | -40.00 UAH | ксерокопії | cat=study | acc=cash | src=app | id=7tuf5r
+op | 2026-11-20 11:22 | +5530.00 UAH | Зарплата | cat=job | acc=mono | src=bank | bank_id=S_GG_C2ZrRvig7Rb | id=bd8yys
+op | 2026-11-20 18:53 | -505.56 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=pJiodJ79k8oCdKhy | id=jyb638
+transfer | 2026-11-20 19:11 | 2000.00 UAH | from=mono | to=jar | src=bank | id=sluvwz
+op | 2026-11-22 21:38 | +680.00 UAH | чайові | cat=job | acc=cash | src=app | id=56a9in
+op | 2026-11-24 14:37 | -167.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=vu7sw3
+op | 2026-11-24 14:38 | -167.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=kizlsi
+del | id=kizlsi | src=app
+op | 2026-11-25 12:00 | +2000.00 UAH | Стипендія | cat=scholarship | acc=mono | src=bank | bank_id=7PuG1iB148OdVhPI | id=fnv001
+op | 2026-11-27 19:23 | -241.00 UAH | Бургерна | cat=cafe | acc=mono | src=bank | bank_id=ISkLR-TG6omvaign | id=1lsnon
+op | 2026-11-27 22:30 | -143.44 UAH | Таксі | cat=transport | acc=mono | src=bank | bank_id=jJLHyIaVJCwZQuxM | id=gpuxj4
+op | 2026-11-28 12:07 | -513.00 UAH | Магазин одягу | cat=clothes | acc=mono | src=bank | bank_id=k2DcA0eMLHljOOHl | id=t0f2j9
+op | 2026-11-28 22:14 | -250.00 UAH | Кінотеатр | cat=fun | acc=mono | src=bank | bank_id=Pd95VPozQ34Ph-OV | id=oimr1u
+op | 2026-11-29 20:46 | +530.00 UAH | tips | cat=job | acc=cash | src=app | id=lixkts
+op | 2026-11-30 17:43 | -411.42 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=PDH1E6oE0yLeFLOP | id=n88tlx
+balance | 2026-11-30 | account=mono | 19005.24 UAH | src=bank
+balance | 2026-11-30 | account=jar | 17000.00 UAH | src=bank
+op | 2026-12-01 11:03 | +5000.00 UAH | Переказ від батьків | cat=parents | acc=mono | src=bank | bank_id=fYNpia1sy3Uaz2V1 | id=6xfej9
+op | 2026-12-01 13:33 | -230.00 UAH | Проїзний студентський | cat=transport | acc=mono | src=bank | bank_id=5yJNsQMqnS3QDTBT | id=eu7v2g
+op | 2026-12-02 17:07 | -138.00 UAH | Аптека | cat=health | acc=mono | src=bank | bank_id=9ZyNnxFvB9Cn0feD | id=cvs5yz
+op | 2026-12-02 18:49 | -272.17 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=cfCVmA226vqfMHxX | id=y9ib8w
+op | 2026-12-03 10:51 | -250.00 UAH | Поповнення мобільного | cat=phone | acc=mono | src=bank | bank_id=7BPVbWnbdmjBIpNV | id=bqqymw
+op | 2026-12-03 19:26 | -410.81 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=THikfGJuSSPlrukm | id=hmeu1w
+op | 2026-12-03 19:51 | -188.00 UAH | Піцерія | cat=cafe | acc=mono | src=bank | bank_id=oy3BxLp_pkCY2Xfa | id=rs8ai5
+op | 2026-12-04 11:59 | -70.00 UAH | ксерокопії | cat=study | acc=cash | src=app | id=dirnag
+op | 2026-12-05 12:10 | +5436.00 UAH | Зарплата | cat=job | acc=mono | src=bank | bank_id=ETAjEa9Hi0s2ct_n | id=khctgi
+op | 2026-12-05 13:12 | -159.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=vjji2s
+transfer | 2026-12-05 20:10 | 2000.00 UAH | from=mono | to=jar | src=bank | id=1znu30
+op | 2026-12-06 21:14 | +400.00 UAH | tips | cat=job | acc=cash | src=app | id=vpk6hr
+op | 2026-12-06 23:16 | -170.31 UAH | Таксі | cat=transport | acc=mono | src=bank | bank_id=aDgPxU6lKYqxa0mB | id=r8gwcs
+op | 2026-12-07 17:14 | -155.00 UAH | Секонд-хенд | cat=clothes | acc=mono | src=bank | bank_id=Ptbb3bb9YdJ6yYYe | id=6y7dtw
+op | 2026-12-07 18:36 | -185.29 UAH | Продуктовий | cat=food | acc=mono | src=bank | bank_id=XU0mBfpIDpQMshtt | id=4jpqfp
+op | 2026-12-07 19:29 | -220.00 UAH | Кінотеатр | cat=fun | acc=mono | src=bank | bank_id=STbyBLcWPeQnef2V | id=jcp1e3
+op | 2026-12-08 08:35 | -75.00 UAH | Кав'ярня | cat=cafe | acc=mono | src=bank | bank_id=eeaWkCBwEbOKY2pg | id=02zoyr
+op | 2026-12-08 14:10 | -150.00 UAH | шаурма | cat=cafe | acc=cash | src=app | id=ta74b4
+op | 2026-12-08 19:20 | -314.80 UAH | Супермаркет | cat=food | acc=mono | src=bank | bank_id=lLA0wOD-rjrmzBvi | id=08eh6y

@@ -1,0 +1,141 @@
+/* Settings: grouped white cards like iOS Settings, rebuilt in our glass system. Tokens only. */
+
+.settings { display: grid; gap: 24px; max-width: 1320px; }
+.settings__head { display: grid; gap: 8px; padding: 4px 0 4px; min-width: 0; }
+.settings__title { overflow-wrap: anywhere; font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); font-weight: var(--w-light); letter-spacing: var(--track-display); line-height: var(--lh-title); }
+.settings__lede { color: var(--ink-2); font-size: var(--fs-body); max-width: 52ch; text-wrap: pretty; }
+.settings__grid { display: grid; gap: var(--gap); align-items: start; }
+.settings__col { display: grid; gap: var(--gap); min-width: 0; }
+@media (min-width: 1100px) {
+  .settings__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+/* card head with a round icon chip, like the references' card titles */
+.set-card { display: grid; gap: 16px; }
+.set-card__head { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.set-card__head .card__title { flex: 1; }
+.set-chip { display: inline-grid; place-items: center; flex: none; width: 24px; height: 24px; color: var(--ink-2); }
+.set-chip svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.set-card--danger .set-chip { color: var(--neg); }
+.set-card__body { display: grid; gap: 14px; min-width: 0; }
+
+/* rows: title + meta on the left, one action on the right */
+.set-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 16px; border-radius: var(--r-inner); background: var(--inset);
+}
+.set-row__text { min-width: 0; display: grid; gap: 2px; }
+.set-row__title { font-weight: var(--w-medium); color: var(--ink); overflow-wrap: anywhere; }
+.set-row__meta { font-size: var(--fs-sm); color: var(--ink-3); text-wrap: pretty; overflow-wrap: anywhere; }
+.set-row__action { flex: none; }
+
+.set-status { display: flex; align-items: baseline; gap: 10px; font-size: var(--fs-stat); font-weight: var(--w-regular); letter-spacing: var(--track-title); line-height: var(--lh-title); color: var(--ink); text-wrap: pretty; overflow-wrap: anywhere; }
+.set-note { font-size: var(--fs-sm); color: var(--ink-3); line-height: var(--lh-body); text-wrap: pretty; }
+.set-note a, .set-card .t-meta a { color: var(--accent); }
+.set-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.set-inline { display: flex; gap: 8px; align-items: center; }
+.set-inline .input { flex: 1; min-width: 0; }
+
+.set-dot { width: 10px; height: 10px; flex: none; align-self: center; border-radius: 50%; background: var(--ink-4); }
+.set-dot--ok { background: var(--pos-mark); box-shadow: 0 0 0 4px var(--pos-soft); }
+.set-dot--warm { background: var(--warm); }
+
+/* photo */
+.set-photo { display: flex; gap: 16px; align-items: flex-start; }
+.set-photo__img {
+  width: 88px; height: 88px; flex: none; border-radius: 50%; overflow: hidden;
+  display: grid; place-items: center;
+  background: var(--accent); color: var(--on-accent); font-size: 1.75rem; font-weight: var(--w-light);
+  box-shadow: 0 0 0 3px var(--card), 0 0 0 4px var(--line);
+}
+.set-photo__img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.set-photo__text { display: grid; gap: 4px; min-width: 0; flex: 1; align-self: center; }
+.set-photo__text .set-actions { margin-top: 8px; }
+.set-file { position: relative; cursor: pointer; }
+.set-file svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.set-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 16px; }
+.set-file:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.set-name { padding: 16px; border-radius: var(--r-inner); background: var(--inset); }
+.set-name .input { background: var(--card); }
+
+/* theme swatches */
+.set-swatches { display: flex; flex-wrap: wrap; gap: 12px; }
+.set-swatch {
+  display: grid; justify-items: center; gap: 8px;
+  min-width: 64px; padding: 8px 6px; border: 0; border-radius: var(--r-inner);
+  background: transparent; color: var(--ink-2); font-size: var(--fs-sm); font-weight: var(--w-medium);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+.set-swatch:active { transform: scale(0.97); }
+.set-swatch__dot {
+  width: 48px; height: 48px; border-radius: 50%;
+  background: conic-gradient(from 200deg, var(--a) 0 50%, var(--b) 50% 80%, var(--c) 80% 100%);
+  box-shadow: inset 0 0 0 1px var(--line), 0 0 0 3px var(--card);
+  transition: box-shadow var(--dur-ui) ease;
+}
+.set-swatch[data-theme-id='auto'] .set-swatch__dot {
+  background: linear-gradient(135deg, var(--card) 0 50%, var(--ink) 50% 100%);
+}
+.set-swatch[aria-checked='true'] { color: var(--ink); }
+.set-swatch[aria-checked='true'] .set-swatch__dot { box-shadow: inset 0 0 0 1px var(--line), 0 0 0 3px var(--card), 0 0 0 5px var(--accent); }
+
+/* paste from Claude */
+.set-paste { display: grid; gap: 8px; padding: 16px; border-radius: var(--r-inner); background: var(--inset); }
+.set-paste__area {
+  height: auto; min-height: 112px; background: var(--card); padding: 12px 14px; resize: vertical;
+  font-family: var(--font); font-size: 16px; line-height: 1.45;
+}
+.set-paste__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* danger */
+.set-btn--danger, .btn--dark.set-btn--danger { background: var(--neg-soft); color: color-mix(in srgb, var(--neg) 75%, var(--ink)); }
+.set-sheet .btn--dark.set-btn--danger { background: var(--neg); color: var(--on-accent); }
+.set-list { margin: 8px 0 12px; padding-left: 20px; display: grid; gap: 4px; color: var(--ink-2); }
+
+/* sheets */
+.set-sheet, .crop { display: grid; gap: 16px; }
+.set-sheet__body { display: grid; gap: 8px; color: var(--ink-2); line-height: var(--lh-body); }
+.set-sheet__body b { color: var(--ink); }
+.set-sheet__actions { display: flex; gap: 8px; justify-content: flex-end; }
+.set-sheet__actions .btn { flex: 1; }
+@media (min-width: 900px) { .set-sheet__actions .btn { flex: none; min-width: 120px; } }
+
+/* crop */
+.crop__stage { position: relative; width: var(--view); height: var(--view); margin: 0 auto; border-radius: 24px; overflow: hidden; background: var(--inset); touch-action: none; }
+.crop__canvas { width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.crop__canvas:active { cursor: grabbing; }
+.crop__ring {
+  position: absolute; inset: 0; pointer-events: none; border-radius: 24px;
+  background: radial-gradient(circle at center, transparent calc(var(--view) / 2 - 1px), color-mix(in srgb, var(--ink) 45%, transparent) calc(var(--view) / 2));
+}
+.crop__ring::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.9); }
+.crop__zoom { display: flex; align-items: center; gap: 12px; }
+.crop__zoom input { flex: 1; accent-color: var(--accent); height: 44px; }
+
+/* footer */
+.settings__foot { color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; padding: 8px 4px 16px; font-size: var(--fs-sm); }
+.settings__foot a { color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+@media (hover: hover) and (pointer: fine) { .settings__foot a:hover { color: var(--accent); } }
+
+@media (max-width: 520px) {
+  .set-row { padding: 12px 14px; gap: 12px; }
+  .set-actions .btn, .set-inline .btn { flex: none; }
+  .set-photo { gap: 14px; }
+  .set-photo__img { width: 72px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .set-swatch, .set-swatch__dot { transition: none; }
+}
+
+/* buttons that sit on an inset row take the card colour so they still read as buttons */
+.set-row .btn:not(.btn--primary):not(.btn--ghost),
+.set-name .btn:not(.btn--primary),
+.set-paste .btn:disabled { background: var(--card); }
+.set-paste .btn--primary:disabled { background: var(--accent); }
+
+/* narrow phones: text keeps a readable measure, the action drops under it instead of crushing it */
+.set-row { flex-wrap: wrap; }
+.set-row__text { flex: 1 1 11rem; }
+.set-row__title { overflow-wrap: break-word; }
+.set-status { min-width: 0; }
+.set-name .t-meta { overflow-wrap: anywhere; }
