@@ -464,7 +464,8 @@ export async function mountDashboard(el, opts) {
   form.addEventListener('submit', (ev) => {
     ev.preventDefault();
     const v = input.value.trim();
-    if (!v) { say('Type what you spent and the amount, like “coffee 4”.', 'error'); input.focus(); return; }
+    // an empty Add is answered by the red strike and "Just tell your AI", not by asking them to type (the owner, 9 Dec)
+    if (!v) { if (!form.classList.contains('is-struck')) showStrike(); return; }
     if (addText(v)) input.value = '';
   });
   input.addEventListener('input', () => { if (msg.dataset.tone === 'error') say(''); });
@@ -483,6 +484,23 @@ export async function mountDashboard(el, opts) {
   }
   drawStrike();
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(drawStrike); ro.observe(strike); offs.push(() => ro.disconnect()); }
+  // At rest the row looks normal. A real press on the field, the month or Add draws the strike and the note;
+  // typing hides them, and so do 6 s without typing; the next press draws them again. The press still does its job.
+  let strikeTimer = 0;
+  const hideStrike = () => { clearTimeout(strikeTimer); form.classList.remove('is-struck'); };
+  function showStrike() {
+    if (input.value.trim()) return; // they're already typing
+    form.classList.remove('is-struck');
+    void form.offsetWidth; // restart the draw on every press
+    drawStrike();
+    form.classList.add('is-struck');
+    clearTimeout(strikeTimer);
+    strikeTimer = setTimeout(hideStrike, 6000);
+  }
+  form.addEventListener('pointerdown', (e) => { if (e.isPrimary !== false && e.target.closest('.qa__bar, .qa__month, .qa__go')) showStrike(); });
+  form.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.qa__month, .qa__go')) showStrike(); });
+  input.addEventListener('input', () => { if (input.value.trim()) hideStrike(); });
+  offs.push(() => clearTimeout(strikeTimer));
 
   /* ---------------------------------------------------------------- month dropdown */
   function renderMonthPick() {
@@ -1236,7 +1254,7 @@ export async function mountDashboard(el, opts) {
   });
   offs.push(off);
 
-  if (focusInput) later.push(setTimeout(() => input.focus({ preventScroll: true }), 60));
+  // No autofocus on load (the owner, 9 Dec): the red strike on the quick-add row answers a real press only.
 
   return () => {
     offs.forEach((f) => { try { f(); } catch {} });
