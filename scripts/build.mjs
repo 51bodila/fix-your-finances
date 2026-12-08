@@ -86,7 +86,7 @@ fs.writeFileSync(path.join(DIST, '_headers'), `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://*.googleusercontent.com https://*.gstatic.com; font-src 'self'; connect-src 'self' https://www.googleapis.com https://docs.googleapis.com https://oauth2.googleapis.com https://accounts.google.com https://api.monobank.ua https://cdn.jsdelivr.net https://*.currency-api.pages.dev; frame-src https://docs.google.com https://drive.google.com https://accounts.google.com https://content.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src ${scriptSrc}; style-src 'self' 'unsafe-inline' https://accounts.google.com; img-src 'self' data: blob: https://*.googleusercontent.com https://*.gstatic.com; font-src 'self'; connect-src 'self' https://www.googleapis.com https://docs.googleapis.com https://oauth2.googleapis.com https://accounts.google.com https://api.monobank.ua https://cdn.jsdelivr.net https://*.currency-api.pages.dev https://api.frankfurter.dev https://api.frankfurter.app; frame-src https://docs.google.com https://drive.google.com https://accounts.google.com https://content.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 /sw.js
   Cache-Control: no-cache
 /start.md
