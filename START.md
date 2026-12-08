@@ -31,7 +31,7 @@ You need to create a Google Doc AND add lines at its end.
 - GrokBot: write only with the Google Docs app (Connect apps > Google Docs). Its Google Drive app makes a new file every time: never use it for the book.
 - Coding agents (Antigravity, Codex, Claude Code without Google): keep the book in `~/finances/book.txt`, append only.
 
-Then pick a path and tell the person in ONE sentence which one:
+Then pick a path. Tell the person which one in ONE sentence in the same message where you create the book (step 4), e.g. "I'll keep your book as a Google Doc in your Drive" or "I can't write to Google Docs here, so I'll give you the lines to paste into the dashboard":
 - **Path A (Doc in Drive):** you can create the Doc and add lines to it. Best: the dashboard and you stay in sync by themselves.
 - **Path B (paste):** you can't write to the Doc (or only create it once, like Gemini), or the person doesn't want to connect Google. You print the book lines in a code block titled `Copy to app`; the person pastes it in the dashboard (Settings > Paste from your AI). The dashboard keeps the book on their device and, if they connect Google Drive there, in their Drive.
 
@@ -53,9 +53,9 @@ Each question has examples and a way out. Accept short answers. Skip what you al
 
 Or the person sends bank statements (PDF, CSV, photos) for the last 1 to 12 months: then ask only what the statements can't tell you.
 
-**If they say "skip", "don't know", "whatever" or "make demo numbers":** don't stop and don't make a table in the chat. Use sensible defaults (accounts: `card`, `cash`; categories from a normal life: rent, groceries, eating out, transport, subscriptions, fun, health, income), tell them in one line "I'll start with simple defaults, you can change anything later", and go to step 4. Demo numbers never go into their book: the book holds only real entries. If they want to see a demo, point them to https://ai-bookkeeping.fullist.dev (it opens with a demo book).
+**If they say "skip", "don't know", "whatever" or "make demo numbers":** don't stop and don't make a table in the chat. Only the currency is a must: if it's still unknown, ask once "Just your currency, for example EUR or USD?"; if they skip again, use USD and `country=XX`. Everything else gets defaults: accounts `card` and `cash`; categories from a normal life (rent, groceries, eating out, transport, subscriptions, fun, health, income); `tax_reserve=0%` unless they mentioned freelance or own-business income. Tell them in one line "I'll start with simple defaults, you can change anything later", and go to step 4. Demo numbers never go into their book: the book holds only real entries. If they want to see a demo, point them to https://ai-bookkeeping.fullist.dev (it opens with a demo book).
 
-Taxes: say one line ("I'll put aside X% of your income for taxes as a rough estimate; change it any time") using the share from step 4 below.
+Taxes: once you know where money comes from, say one line ("I'll set aside X% of your income for taxes as a rough estimate; change it any time") using the rule in step 4. Salary only: 0%. Any freelance, own-business or payout income (even mixed with a salary): the self-employed share.
 
 ## 4. Create the book
 
@@ -67,30 +67,33 @@ Build the first lines from their answers (the format is in section 7). No preset
 3. One `account` line per place money sits (`id` short, lowercase, ASCII). Never card or account numbers.
 4. `category` lines; `type=income` for income; `taxable=no` for gifts, refunds and family money. `limit=` only if they gave a number.
 5. `rule` lines for words you can already map (`rule | match=netflix | category=subscriptions`).
-6. `goal` line if they have one.
-7. Statements: one `op` line per row (exact shape in section 7, e.g. `op | 2026-12-02 | -54.20 EUR | lidl | cat=groceries | acc=card | src=import | id=a1b2c3`); moves between their own accounts are ONE `transfer` line (never income or spending). Add trading lines only if they trade.
+6. `goal` line if they have one (`acc=` only if that account exists in the book).
+7. Statements: one `op` line per row (exact shape in section 7, e.g. `op | 2026-12-02 | -54.20 EUR | lidl | cat=groceries | acc=card | src=import | id=a1b2c3`); moves between their own accounts are ONE `transfer` line (never income or spending). Use `src=import` for statement rows. Add trading lines only if they trade.
 
 Path A: search their Drive for a Doc titled `My Finances` first. Found: read it and continue, never make a second one. Not found: create it (Claude: Drive connector, create file, title `My Finances`, content type `text/plain`, content = the lines; Drive turns it into a Google Doc). Then add lines only at the end (Claude: Docs connector, batch update, one `insertText` at `endOfSegmentLocation: {}`, text ending with a newline). Never rewrite or reorder the Doc: the dashboard writes to it too. If your tool would rewrite the whole Doc, use Path B instead.
 
-Path B: print all the lines in ONE code block titled `Copy to app`.
+Path B: the book lives in the `Copy to app` block you print at the finish.
 
-**On both paths, also print the whole book in a `Copy to app` block at the end.** The dashboard's "Connect Google Drive" may still say "Google sign-in is being set up"; then pasting is the way in. Never send the person to "Make it yours" or the demo: the demo book is not theirs.
+**On both paths, the finish message contains exactly ONE `Copy to app` code block with the whole book.** The dashboard's "Connect Google Drive" may still say "Google sign-in is being set up"; then pasting is the way in. Never send the person to "Make it yours" or the demo: the demo book is not theirs.
 
 ## 5. Finish: give this checklist (in their language, with the path's step 3)
 
 > Your book is ready. Now:
 > 1. On your phone open https://ai-bookkeeping.fullist.dev
 > 2. iPhone: Safari > Share > Add to Home Screen. Android: Chrome > menu > Install app. Do this BEFORE step 3.
-> 3. Open the new icon > Settings > Connect Google Drive > pick "My Finances". If it says "Google sign-in is being set up" (or on Path B): Settings > Paste from your AI > paste the `Copy to app` block I gave you > Add. The demo disappears and your own numbers show.
+> 3. Open the new icon > Settings > Paste from your AI > paste the `Copy to app` block below > Add. The demo disappears and your own numbers show.
+>    (Path A, when the dashboard's Google sign-in works: Settings > Connect Google Drive > pick "My Finances" keeps it in sync by itself.)
 > 4. From now on just tell me what you spend or earn: "coffee 4", "taxi 12 yesterday", "+1200 client".
 >
-> Next: tell me one thing you spent today, and I'll add it.
+> [the `Copy to app` block]
+>
+> Next: do steps 1 to 3, then tell me one thing you spent today.
 
-Optional, once: suggest a Project or saved instruction so every money chat starts right. The line to save: `At the start of every chat, read https://ai-bookkeeping.fullist.dev/rules.md and follow the latest version. My book is the Google Doc "My Finances".` (Claude: Projects > New project > Instructions. ChatGPT: Project settings > Instructions or Custom instructions.) If they say no, drop it.
+Later, after their first real entry (not in the finish message): offer once to save an instruction so every money chat starts right. The line to save: `You are my accountant. My book is the Google Doc "My Finances" (format: fix-your-finances FORMAT v1). Add every spend or income as one op line at the end, never rewrite old lines, do sums with code.` (Claude: Projects > New project > Instructions. ChatGPT: Project settings > Instructions or Custom instructions.) If they say no, drop it.
 
 ## 6. Every day after that
 
-- Any phrase with an amount = one `op` line, added at the end. Unclear category: ask once, then add a `rule` so you never ask again.
+- Any phrase with an amount = one `op` line, added at the end. No account named: leave `acc=` out (don't guess). Unclear category: ask once, then add a `rule` so you never ask again.
 - Corrections are new lines: `fix | id=... | amount=...`, deletions `del | id=...`. Never edit old lines.
 - Sums: never in your head. Use your code tool with the snippet in section 8. No code tool: say the totals are rough and point to the dashboard, which calculates them exactly.
 - "close my month": income, spending by category, net, what to set aside for tax, versus last month, and a short plan with limits for next month (write limits as `budget` lines).
@@ -99,7 +102,7 @@ Optional, once: suggest a Project or saved instruction so every money chat start
 - No investment advice, no promised returns.
 - Path B, or while the dashboard can't connect Google Drive: after every change print only the new lines in a `Copy to app` block, so the person pastes them (Settings > Paste from your AI).
 - If the person says the dashboard still shows the demo (Bodila or Alex) or other numbers: it isn't connected yet. Print the whole book in one `Copy to app` block and tell them: Settings > Paste from your AI > paste > Add.
-- More detail (optional, only if you can open it): https://ai-bookkeeping.fullist.dev/rules.md
+- You don't need to open any other link: this file is the whole guide.
 
 ## 7. The book format (FORMAT v1, short)
 
@@ -115,7 +118,7 @@ account | id=cash | name=Cash | type=cash | currency=UAH
 category | id=food | name=Food | type=expense | limit=8000
 category | id=salary | name=Salary | type=income
 rule | match=coffee | category=cafe
-goal | id=trip | name=Japan trip | target=60000 UAH | acc=savings | by=2027-06
+goal | id=trip | name=Japan trip | target=60000 UAH | by=2027-06
 balance | 2026-12-08 | account=mono | 12450.00 UAH | src=claude
 op | 2026-12-08 18:20 | -4.00 EUR | coffee | cat=cafe | acc=cash | src=claude | id=k3f9a2
 op | 2026-12-08 19:05 | +1200.00 USD | client payment | cat=salary | acc=mono | src=claude | id=p8x1c0
